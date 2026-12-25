@@ -62,6 +62,13 @@ ol li,ul li{margin:7px 0}code{background:var(--card);padding:1px 6px;border-radi
   <li><b>Triple-click</b> the code so the whole thing is selected (it's about 40 characters, often with dashes), copy it, switch back to the Your Budget tab, paste it, and click <b>Connect</b>. Double-clicking only selects part of it.</li>
   </ol>
   The chip at the top changes to <b>Synced</b>.</li>
+<li><b>Optional, like YNAB 4:</b> if the Dropbox program is installed on this computer, you can skip the Dropbox sign-in on the computer and save straight into your Dropbox folder:
+  <ol type="a">
+  <li>In <b>Settings</b>, under <b>Or use the Dropbox folder on this computer</b>, click <b>Choose Dropbox folder</b>.</li>
+  <li>Go to your <b>Dropbox</b> folder, then <b>Apps</b>, then your app's folder (for example <b>Pinho Budget</b>), and click <b>Select Folder</b>. If that folder isn't there yet, connect with the sign-in above once first, and Dropbox will create it.</li>
+  <li>When the browser asks, click <b>Edit files</b> or <b>Allow</b>. If it offers <b>Allow on every visit</b>, choose that, so you aren't asked each time.</li>
+  </ol>
+  The chip at the top then says <b>Synced via Dropbox folder</b>. The Dropbox program does the syncing, and your phone keeps using its own sign-in. Both share the same file, <code>allot-budget.json</code>. This needs Chrome or Edge.</li>
 <li><b>Bring in your YNAB 4 history:</b> click <b>Import</b>, then <b>Choose .ynab4 folder</b> (your budget folder, usually in Documents › YNAB), or <b>Choose backup files</b> and select all your <code>.y4backup</code> files. Check the summary and click <b>Import these files</b>. It uploads to Dropbox by itself.</li>
 </ol>
 <div class="box">Keep the <b>Your Budget</b> folder where it is once you've started. The app also keeps a copy of your budget in the browser, and that copy is tied to the folder's location. If you ever move it, just connect Dropbox again and your budget comes back.</div>
@@ -97,6 +104,71 @@ ol li,ul li{margin:7px 0}code{background:var(--card);padding:1px 6px;border-radi
 <li><b>One shared budget</b> (for example a couple): both people connect the <b>same</b> Dropbox account.</li>
 <li>If you only send the plain zip, they can paste your App key into the Settings box once instead. The key isn't a password; it only identifies the app.</li>
 </ul>
+
+<h2 id="receipts">Receipts and payees</h2>
+<h3>Scan a receipt</h3>
+<ol>
+<li>Go to <b>Transactions</b> and tap <b>Scan receipt</b>. On an iPhone choose <b>Take Photo</b> (or pick one from your Photo Library).</li>
+<li>Hold the receipt flat, fill the frame, and use good light.</li>
+<li>The app reads it on your phone and opens a new transaction with its best guesses: the <b>payee</b> (matched to one you've used before when possible), the <b>total</b>, the <b>date</b>, and the <b>category and account</b> you usually use at that store. It tells you which fields it guessed.</li>
+<li>Check the guesses, fix anything that's wrong, and tap <b>Save</b>. The photo stays attached.</li>
+</ol>
+<p class="t">The first scan downloads the reader (about 6 MB, once per device), so it needs an internet connection. Faded or crumpled receipts may not read well. You can always type the details yourself.</p>
+<h3>Attach a photo to any transaction</h3>
+<p>Open a transaction and tap <b>Add receipt photo</b>. Photos are saved in <b>Dropbox › Apps › your app's folder › receipts</b>, separately from the budget, and open on every device. Transactions with a photo show a small <b>receipt</b> tag.</p>
+<h3>Hide one-time payees</h3>
+<p>Go to <b>Settings › Manage payees</b>. Tap <b>Hide</b> next to a payee you won't use again, or use <b>Hide … not used in 12 months</b> to clean up in one step. Hidden payees stop appearing as suggestions, and their old transactions keep their names. To bring one back, tick <b>Show hidden</b> and tap <b>Show</b>, or just type the name in a new transaction.</p>
+
+<h2 id="banks">Checking against your bank</h2>
+<h3>Import a bank file</h3>
+<ol>
+<li>On your bank's website, find <b>Download transactions</b> or <b>Export</b>. Choose <b>Quicken (QFX)</b>, <b>Money (OFX)</b> or <b>CSV</b>. Capital One, American Express and Chase all offer these. For Venmo, use <b>Statements › Download CSV</b>.</li>
+<li>In the app, go to <b>Import</b>, pick the account, and choose the file.</li>
+<li>Check the preview. The app skips transactions you already have, matches bank descriptions like "KROGER #412 LIVONIA MI" to payees you use, and fills in their usual category. Tap <b>Add transactions</b>.</li>
+<li>When you rename a payee or pick a category for an imported transaction, the app remembers it for the next import.</li>
+</ol>
+<h3>Reconcile an account</h3>
+<ol>
+<li>Go to <b>Transactions</b>, choose the account, and tap <b>Reconcile</b>. If the account has a bank website set, <b>Check at bank</b> opens it.</li>
+<li>Type the balance your bank shows, and tap <b>Check</b>.</li>
+<li>If it matches, tap <b>Mark reconciled</b>. If it's off, the app shows by how much. Look for a missing or doubled transaction, or tap the circles to mark ones the bank has cleared. You can also add an adjustment.</li>
+</ol>
+<p class="t">QFX and OFX files include the bank's balance, so reconcile opens by itself right after an import with that balance filled in.</p>
+
+<h2 id="categories">Adding, renaming and deleting categories</h2>
+<p>On the <b>Budget</b> page, tap <b>+ Category</b> to add one, or <b>Edit categories</b> to show <b>Rename / move</b> and <b>Delete</b> buttons next to every category and group. When you delete a category that has transactions or money, the app asks which category to move them to, so nothing is lost. Deleting a group moves its categories to another group. You can always tap <b>Undo</b> right after.</p>
+
+<h2 id="reports">Exploring Reports</h2>
+<p>Everything in <b>Reports</b> can be tapped to dig deeper:</p>
+<ul>
+<li>Tap a <b>month</b> to see that month. Its <b>Income</b> and <b>Spending</b> buttons open the matching transactions.</li>
+<li>Spending starts by <b>category group</b>. Tap a group to see its <b>categories</b>, a category to see its <b>payees</b>, and a payee to open those exact transactions. The trail at the top (for example <b>June 2016 › Everyday Expenses › Groceries</b>) takes you back up.</li>
+<li>Tap a <b>net worth</b> month to see each account's balance at the end of that month, then tap an account to open it.</li>
+<li>Use <b>‹ Earlier</b> and <b>Later ›</b> to look at past years, back to your YNAB 4 history.</li>
+</ul>
+
+<h2 id="pictures">Changing the pictures</h2>
+<p>The pictures are ordinary image files in the <b>Your Budget</b> folder, so you can swap in your own photos. Keep the same file name, use a square photo (any size works; about 300×300 pixels is plenty), and save it as PNG.</p>
+<ul><li><code>win.png</code>: shown in Reports when income beats spending for a month</li><li><code>dog-mini.png</code>: next to categories that are on budget</li><li><code>cat-mini.png</code> and <code>cat-alert.png</code>: over budget</li><li><code>logo-96.png</code>: the logo at the top of the app</li></ul>
+<p class="t">After swapping, update the website the usual way (upload the files to GitHub) so phones get the new pictures too.</p>
+
+<h2 id="update">Updating to a new version</h2>
+<p>When you get a new <code>Your-Budget-app.zip</code>, update the computer and the website the same way every time. Your budget is safe in Dropbox throughout.</p>
+<h3>Computer</h3>
+<ol>
+<li>Close the Your Budget tab in your browser.</li>
+<li>Delete the old <b>Your Budget</b> folder in Documents.</li>
+<li>Unzip the new zip into Documents, in the same place, so you get a new <b>Your Budget</b> folder.</li>
+<li>Open <code>index.html</code> in Chrome or Edge, or use your bookmark. If Settings shows <b>Connect Dropbox</b>, connect once more. Your budget comes back from Dropbox.</li>
+</ol>
+<h3>Website (for iPhones)</h3>
+<ol>
+<li>Unzip the new zip anywhere and open the <b>Your Budget</b> folder.</li>
+<li>On GitHub, open your repository and click <b>Add file › Upload files</b>.</li>
+<li>Select <b>everything</b> in the folder (Ctrl+A) and drag it all onto the page. Files with the same names are replaced, and new ones are added. Check that all 16 files are listed.</li>
+<li>Click <b>Commit changes</b>. Wait about 2 minutes.</li>
+<li>On each iPhone, close Your Budget completely (swipe it away) and open it again. If you don't see the change, close and reopen once more.</li>
+</ol>
 
 <h2>If something goes wrong</h2>
 <ul>
