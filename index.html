@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Budget</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#00a86b">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Your Budget">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0b0b,#e6f3ec);--mute:light-dark(#5b6862,#97b0a4);--em:#00a86b;--emi:light-dark(#00754a,#3fd49a);--pink:light-dark(#ffd6e0,#4a1f2a);--pinki:light-dark(#9b1238,#ffb3c6);--card:light-dark(#f4f7f5,#0a2219);--line:light-dark(#e2e7e4,#173528);--zero:light-dark(#eceeed,#163026)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0}h2{font-size:clamp(26px,4vw,38px);font-weight:800}h3{font-size:18px;font-weight:600}
+button,input,select{font:inherit;color:inherit}input,select{font-size:16px}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.scroll,pre{overflow-x:auto}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) max(16px,calc((100% - 1240px)/2)) 10px;border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.brand{font-weight:800;font-size:22px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.brand i{display:inline-block;width:22px;height:22px;background:var(--em);border-radius:4px;box-shadow:6px -6px 0 -2px var(--pink)}
+.chip{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--card);color:var(--mute);white-space:nowrap}
+.chip.ok{color:var(--emi)}.chip.bad{background:var(--pink);color:var(--pinki)}
+.grow{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:8px;font-weight:600;background:var(--card);border:1px solid var(--line)}
+.btn.pri{background:var(--em);color:#fff;border-color:var(--em)}
+.btn.dang{background:var(--pink);color:var(--pinki);border-color:transparent}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+nav.tabs{display:flex;gap:4px;padding:0 max(16px,calc((100% - 1240px)/2));border-bottom:1px solid var(--line)}
+nav.tabs .sm-l{display:none}nav.tabs button{min-height:48px;padding:0 14px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
+nav.tabs button[aria-current=page]{color:var(--ink);border-color:var(--em)}
+main{max-width:1272px;margin:0 auto;padding:20px 16px 110px}
+@media(max-width:720px){nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--bg);border-top:2px solid var(--ink);border-bottom:0;justify-content:space-around;padding:0 4px env(safe-area-inset-bottom)}nav.tabs button{flex:1;padding:0 2px;font-size:13px;border-bottom:0;border-top:3px solid transparent}nav.tabs button[aria-current=page]{border-top-color:var(--em)}nav.tabs .sm-l{display:inline}nav.tabs .lg-l{display:none}.top .hide-s{display:none}.top{flex-wrap:nowrap;gap:8px}.brand{font-size:19px;gap:6px;flex:none}.brand img{width:30px!important;height:30px!important}.top .chip{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}.top .btn.sm{flex:none;padding:0 10px}}
+</style>
+<header class="top">
+  <div class="brand"><img src="icons/logo-96.png" alt="" width="34" height="34" style="border-radius:8px;display:block">Your Budget</div>
+  <span class="chip" id="sync">Loading…</span>
+  <span class="grow"></span>
+  <button class="btn sm" id="installBtn" hidden>Install app</button>
+  <button class="btn sm" id="undoBtn" disabled title="Undo (Ctrl+Z)">Undo</button>
+</header>
+<nav class="tabs" id="nav" aria-label="Sections">
+  <button data-v="budget">Budget</button>
+  <button data-v="tx"><span class="lg-l">Transactions</span><span class="sm-l">Register</span></button>
+  <button data-v="accounts">Accounts</button>
+  <button data-v="reports">Reports</button>
+  <button data-v="import">Import</button>
+  <button data-v="settings">Settings</button>
+</nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border:2px solid var(--ink);border-radius:10px;overflow:hidden;margin-bottom:20px}
+.hero .tbb{background:var(--em);color:#fff;padding:22px}
+.hero .tbb.neg{background:var(--pink);color:var(--pinki)}
+.hero .big{font-size:clamp(34px,6vw,52px);font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.hero .det{padding:16px 22px;display:grid;gap:6px;font-size:15px;align-content:center}
+.hero .det div{display:flex;justify-content:space-between;gap:10px}
+.mnav{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.mnav h2{flex:1;text-align:center}
+.mnav .btn{min-width:44px;padding:0}
+@media(max-width:640px){.hero{grid-template-columns:1fr}}
+.bgrid{width:100%;border-collapse:collapse}
+.bgrid th{font-size:13px;color:var(--mute);font-weight:500;text-align:right;padding:6px 8px}
+.bgrid th:first-child{text-align:left}
+.bgrid td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.bgrid td:first-child{text-align:left;white-space:normal;width:44%}
+.bgrid tr.g td{background:var(--card);font-weight:700;border-bottom:2px solid var(--line);padding-block:8px}
+.bgrid .cn{text-align:left;padding:6px 0;min-height:36px;font-weight:500}
+.bgrid .cn small{display:none;color:var(--mute);font-weight:400}
+.bgrid input{width:110px;text-align:right;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.pill{display:inline-block;min-width:90px;padding:4px 10px;border-radius:99px;font-weight:600;background:var(--zero);color:var(--mute)}
+.pill.pos{background:color-mix(in srgb,var(--em) 18%,transparent);color:var(--emi)}
+.pill.neg{background:var(--pink);color:var(--pinki)}
+.pill.conf::after{content:" →";}
+@media(max-width:600px){.bgrid .act{display:none}.bgrid .cn small{display:block}.bgrid input{width:88px}.pill{min-width:0}}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.warn{background:var(--pink);color:var(--pinki);padding:10px 14px;border-radius:8px;margin-bottom:14px;font-weight:500}
+.note{color:var(--mute);font-size:14px}
+</style>
+<main id="view" aria-live="polite"><p class="note">Loading your budget…</p></main>
+
+<style>
+dialog{border:2px solid var(--ink);border-radius:12px;padding:0;width:min(520px,calc(100% - 24px));background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0 / .45)}
+dialog form{padding:20px;display:grid;gap:12px}
+dialog label{display:grid;gap:4px;font-size:14px;font-weight:500}
+dialog input:not([type=checkbox]),dialog select{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);width:100%}
+dialog .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+dialog .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:6px}
+.cb{display:flex!important;grid-template-columns:none;align-items:center;gap:8px;flex-direction:row}
+.cb input{width:20px;height:20px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;display:flex;gap:12px;align-items:center;z-index:50;max-width:calc(100% - 24px)}
+.toast button{color:var(--em);font-weight:700;min-height:36px}
+</style>
+<dialog id="dlg"><form id="dlgf"></form></dialog>
+<div class="toast" id="toast" hidden></div>
+
+<script src="config.js"></script>
+<script src="jszip.min.js" defer></script>
+<script>
+{
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-5);
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const curM=()=>today().slice(0,7);
+const addM=(m,k)=>{let [y,mo]=m.split('-').map(Number);let t=y*12+(mo-1)+k;return Math.floor(t/12)+'-'+pad(t%12+1)};
+const mName=(m,s)=>{const [y,mo]=m.split('-').map(Number);return new Date(y,mo-1,1).toLocaleDateString(undefined,{month:s?'short':'long',year:'numeric'})};
+const fDate=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})};
+const clone=o=>o==null?o:JSON.parse(JSON.stringify(o));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let fm=null,fmCur='';
+const money=c=>{const cur=S.meta?.cur||'USD';if(cur!==fmCur){try{fm=new Intl.NumberFormat(undefined,{style:'currency',currency:cur})}catch{fm=new Intl.NumberFormat(undefined,{style:'currency',currency:'USD'})}fmCur=cur}return fm.format((c||0)/100)};
+const plain=c=>((c||0)/100).toFixed(2);
+const parseAmt=s=>{s=String(s||'').replace(/[^\d.+\-]/g,'');const p=s.match(/[+-]?[\d.]+/g)||[];return Math.round(p.reduce((t,x)=>t+(parseFloat(x)||0),0)*100)};
+const CREDIT=new Set(['credit','loc']);
+const TYPES={checking:'Checking',savings:'Savings',cash:'Cash',credit:'Credit card',loc:'Line of credit',asset:'Other asset',liability:'Other liability',invest:'Investment',loan:'Loan / mortgage'};
+
+/* ---------- state ---------- */
+let S={meta:null,months:{}};
+let V={v:'budget',month:curM(),acct:'',q:'',limit:200,showHidden:false};
+let C=null;               // computed
+let TXI=new Map();        // tx id -> month
+let loaded=false;
+const undoStack=[];
+
+const getDoc=id=>id==='meta'?S.meta:S.months[id.slice(2)];
+const setDoc=(id,v)=>{if(id==='meta')S.meta=v;else{const m=id.slice(2);if(v)S.months[m]=v;else delete S.months[m]}};
+const ensureM=m=>S.months[m]||(S.months[m]={t:{},b:{},o:{}});
+const mid=m=>'m_'+m;
+let CM=null,AM=null;
+const catMap=()=>CM||(CM=(()=>{const r=new Map();(S.meta?.groups||[]).forEach(g=>g.cats.forEach(c=>r.set(c.id,{...c,g})));return r})());
+const acctMap=()=>AM||(AM=new Map((S.meta?.accounts||[]).map(a=>[a.id,a])));
+function getTx(id){const m=TXI.get(id);return m?S.months[m]?.t?.[id]:null}
+
+/* ---------- compute ---------- */
+function recompute(){
+  CM=null;AM=null;TXI=new Map();
+  for(const [m,doc] of Object.entries(S.months))for(const id in (doc.t||{}))TXI.set(id,m);
+  if(!S.meta){C=null;return}
+  const A=acctMap(),ms=Object.keys(S.months).sort();
+  const act={},cash={},inc={},delta={},bal={},clr={};let uncat=0;
+  for(const m of ms){
+    for(const tx of Object.values(S.months[m].t||{})){
+      bal[tx.a]=(bal[tx.a]||0)+tx.v;if(tx.cl)clr[tx.a]=(clr[tx.a]||0)+tx.v;
+      delta[m]=(delta[m]||0)+tx.v;
+      const a=A.get(tx.a);if(!a||a.off)continue;
+      const parts=tx.sp&&tx.sp.length?tx.sp:[{c:tx.c,v:tx.v}];
+      for(const p of parts){
+        if(!p.c){const ox=p.x||tx.x,other=ox&&A.get(ox);if(!other||other.off){if(p.v)uncat++}continue}
+        if(p.c==='inc'){inc[m]=(inc[m]||0)+p.v;continue}
+        if(p.c==='incn'){const n=addM(m,1);inc[n]=(inc[n]||0)+p.v;continue}
+        (act[m]||(act[m]={}))[p.c]=(act[m][p.c]||0)+p.v;
+        if(!CREDIT.has(a.type)&&p.v<0)(cash[m]||(cash[m]={}))[p.c]=(cash[m][p.c]||0)+p.v;
+      }
+    }
+  }
+  const first=ms[0]&&ms[0]<curM()?ms[0]:curM();
+  const last=[ms.at(-1)||first,curM(),V.month].sort().at(-1);
+  const cats=[...catMap().keys()];
+  const carry={},conf={},R={};let cumInc=0,cumBud=0,cumOver=0,prevOver=0;
+  for(let m=first;m<=last;m=addM(m,1)){
+    const mb=S.months[m]?.b||{},mo=S.months[m]?.o||{},rows={};let over=0,bsum=0;
+    for(const v of Object.values(mb))bsum+=v;
+    for(const c of cats){
+      if(c in mo)conf[c]=!!mo[c];
+      const b=mb[c]||0,a=act[m]?.[c]||0,av=(carry[c]||0)+b+a;
+      rows[c]={b,a,av,conf:!!conf[c]};
+      if(av<0&&!conf[c]){over+=Math.max(0,Math.min(-av,-(cash[m]?.[c]||0)));carry[c]=0}else carry[c]=av;
+    }
+    cumInc+=inc[m]||0;cumBud+=bsum;
+    R[m]={rows,inc:inc[m]||0,bud:bsum,overPrev:prevOver,tbb:cumInc-cumBud-cumOver,over};
+    cumOver+=over;prevOver=over;
+  }
+  C={R,bal,clr,act,inc,delta,first,last,uncat};
+}
+
+/* ---------- mutations / undo ---------- */
+function canEdit(){if(!loaded){toast('Still loading your budget — try again in a moment.');return false}if(syncing&&!SY.linked){toast('Finishing the first sync — try again in a moment.');return false}return true}
+function mut(ids,fn,label){
+  if(!canEdit())return false;
+  ids=[...new Set(ids)];const prev={};ids.forEach(id=>prev[id]=clone(getDoc(id)));
+  fn();undoStack.push({prev,label});if(undoStack.length>60)undoStack.shift();
+  ids.forEach(markDirty);recompute();render();if(label)toast(label,true);return true;
+}
+function undo(){
+  const u=undoStack.pop();if(!u)return;
+  for(const [id,v] of Object.entries(u.prev)){setDoc(id,clone(v));markDirty(id)}
+  recompute();render();toast('Undone: '+(u.label||'last change'));
+}
+
+/* ---------- device storage (IndexedDB) ---------- */
+const IDB={d:null,
+  open(){return this.d||(this.d=new Promise((res,rej)=>{const r=indexedDB.open('allot',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))},
+  async get(k){const d=await this.open();return new Promise((res,rej)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})},
+  async set(k,v){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})},
+  async del(k){const d=await this.open();return new Promise(res=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').delete(k);t.oncomplete=()=>res();t.onerror=()=>res()})}
+};
+let stamps={},changeSeq=0,localChanged=false,saveT=0;
+function markDirty(id){stamps[id]=Date.now();changeSeq++;localChanged=true;clearTimeout(saveT);saveT=setTimeout(saveLocal,250);scheduleSync(2500);status()}
+async function saveLocal(){clearTimeout(saveT);try{await IDB.set('state',{meta:S.meta,months:S.months,stamps,pending:localChanged})}catch(e){toast('Couldn’t save on this device ('+(e?.name||'storage error')+').')}}
+
+/* ---------- Dropbox sync ---------- */
+// The whole budget lives in one JSON file in the app's own Dropbox folder.
+// Each piece (meta + one per month) carries a "last changed" time; when two
+// devices both changed things, the newer version of each piece wins.
+const DBX_FILE='/allot-budget.json';
+let lostConn=false,connErr='',AUTH=null,SY={rev:null,last:0,linked:false},syncing=false,syncErr='',syncT=0,localKey='';
+const appKey=()=>localKey||((window.ALLOT_CONFIG&&window.ALLOT_CONFIG.dropboxAppKey)||'').trim();
+function scheduleSync(ms){clearTimeout(syncT);if(AUTH)syncT=setTimeout(sync,ms)}
+const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const redirectUri=()=>location.origin+location.pathname;
+async function startConnect(useCode){
+  if(location.protocol==='file:')useCode=true; // Dropbox can't send the sign-in back to a file on the computer
+  const key=appKey();if(!key){toast('Add your Dropbox app key first — see Settings.');return}
+  if(!window.crypto?.subtle){toast('Open the app from its https:// web address to connect Dropbox.');return}
+  let pk=await IDB.get('pkce').catch(()=>null);
+  if(!pk||pk.key!==key||Date.now()-(pk.t||0)>15*60000){
+    pk={ver:b64u(crypto.getRandomValues(new Uint8Array(48))),st:b64u(crypto.getRandomValues(new Uint8Array(12))),key,t:Date.now()};
+    await IDB.set('pkce',pk);
+  }
+  const {ver,st}=pk;
+  const ch=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ver)));
+  const p=new URLSearchParams({client_id:key,response_type:'code',code_challenge:ch,code_challenge_method:'S256',token_access_type:'offline'});
+  if(!useCode){p.set('redirect_uri',redirectUri());p.set('state',st)}
+  const url='https://www.dropbox.com/oauth2/authorize?'+p;
+  if(useCode)codeDialog(url);else location.href=url;
+}
+function codeDialog(url){
+  openDlg(`<h3>Connect Dropbox</h3>
+  <p style="margin:0"><b>1.</b> Open the Dropbox page, sign in, and tap <b>Allow</b>.</p>
+  <a class="btn pri" href="${esc(url)}" target="_blank" rel="noopener" style="text-decoration:none;justify-self:start">Open Dropbox sign-in</a>
+  <p style="margin:0"><b>2.</b> Dropbox then shows a long code. <b>Triple-click</b> it so the whole code is selected, copy it, come back to this tab, and paste it here.</p>
+  <label>Code from Dropbox<input name="code" id="dbx-code" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+  <p class="note" style="margin:0">If Dropbox shows an error instead of a code, the app key in config.js may be wrong. Check it against the App key on your Dropbox app's Settings page.</p>
+  <div class="acts"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri" value="ok">Connect</button></div>`,
+  fd=>{const c=String(fd.get('code')||'').replace(/\s+/g,'');
+    if(c.length<30){toast('That code looks cut short ('+c.length+' characters). Dropbox codes are about 40 characters. Triple-click the code on the Dropbox page to select all of it, then copy and paste again.');return false}
+    finishConnect(c,true)});
+}
+async function finishConnect(code,useCode){
+  try{
+    const pk=await IDB.get('pkce');if(!pk)throw new Error('Start the connection again from Settings.');
+    const body=new URLSearchParams({code,grant_type:'authorization_code',client_id:appKey(),code_verifier:pk.ver});
+    if(!useCode)body.set('redirect_uri',redirectUri());
+    const r=await fetch('https://api.dropboxapi.com/oauth2/token',{method:'POST',body});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.refresh_token){
+      const d=String(j.error_description||j.error||'no details');
+      const hint=/client_id/i.test(d)?'Dropbox doesn’t recognise the app key. Use “Use a different app key” below and paste the App key from your Dropbox app’s Settings page.':/expired|doesn.t exist/i.test(d)?'Dropbox didn’t recognise that code. Usually part of it was missed when copying, or it was already used. Get a fresh one, triple-click to select the whole code, and paste it right away.'
+        :/verifier/i.test(d)?'That code came from an older sign-in. Click Connect Dropbox, then Open Dropbox sign-in, and use the new code.'
+        :/client|app/i.test(d)?'Dropbox doesn’t recognise the app key. Check it matches the App key on your Dropbox app’s Settings page.':'';
+      throw new Error((hint?hint+' ':'')+'(Dropbox said: '+d+')');
+    }
+    AUTH={access:j.access_token,exp:Date.now()+(j.expires_in||14400)*1000,refresh:j.refresh_token};
+    try{const a=await fetch('https://api.dropboxapi.com/2/users/get_current_account',{method:'POST',headers:{Authorization:'Bearer '+AUTH.access,'Content-Type':'application/json'},body:'null'});if(a.ok){const aj=await a.json();AUTH.name=aj.name?.display_name||'';AUTH.email=aj.email||''}}catch{}
+    await IDB.set('auth',AUTH);await IDB.del('pkce');lostConn=false;await IDB.del('lost');
+    SY={rev:null,last:0,linked:false};await IDB.set('sync',SY);
+    toast('Dropbox connected');V.v='settings';render();sync();
+  }catch(e){const m=String(e?.message||'');toast(/fetch|network/i.test(m)?'Couldn’t reach Dropbox. Check your internet connection and try again.':m||'Couldn’t connect to Dropbox.');connErr=m;if(V.v==='settings')render()}
+}
+async function token(){
+  if(!AUTH)throw{auth:1};
+  if(AUTH.access&&AUTH.exp-60000>Date.now())return AUTH.access;
+  const r=await fetch('https://api.dropboxapi.com/oauth2/token',{method:'POST',body:new URLSearchParams({grant_type:'refresh_token',refresh_token:AUTH.refresh,client_id:appKey()})});
+  if(r.status===400||r.status===401){AUTH=null;lostConn=true;await IDB.del('auth');await IDB.set('lost',true);throw{auth:1}}
+  if(!r.ok)throw new Error('token '+r.status);
+  const j=await r.json();AUTH.access=j.access_token;AUTH.exp=Date.now()+(j.expires_in||14400)*1000;await IDB.set('auth',AUTH);return AUTH.access;
+}
+async function dbxFail(r,what){
+  let t='';try{t=await r.text()}catch{}
+  let sum='';try{sum=JSON.parse(t).error_summary||''}catch{sum=t.slice(0,160)}
+  const e=new Error(what+' '+r.status);e.dbx=sum;e.status=r.status;throw e;
+}
+async function api(url,opts,again=true){
+  const t=await token();
+  const r=await fetch(url,{...opts,headers:{...(opts.headers||{}),Authorization:'Bearer '+t}});
+  if(r.status===401&&again){AUTH.exp=0;return api(url,opts,false)}
+  return r;
+}
+const fileBody=()=>{const docs={meta:S.meta};for(const [m,d] of Object.entries(S.months))docs[mid(m)]=d;return{app:'Allot',version:2,saved:new Date().toISOString(),docs,stamps}};
+function mergeRemote(R,forceRemote){
+  const rd=R?.docs||{},rs=R?.stamps||{};
+  if(forceRemote){S.meta=rd.meta?clone(rd.meta):null;S.months={};for(const [id,d] of Object.entries(rd))if(id.startsWith('m_')&&d)S.months[id.slice(2)]=clone(d);stamps={...rs};return true}
+  let changed=false;
+  for(const id of new Set([...Object.keys(rs),...Object.keys(stamps)])){
+    const r=rs[id]||0,l=stamps[id]||0;
+    if(r>l){
+      if(id==='meta')S.meta=rd.meta?clone(rd.meta):null;
+      else if(id.startsWith('m_')){if(rd[id])S.months[id.slice(2)]=clone(rd[id]);else delete S.months[id.slice(2)]}
+      stamps[id]=r;changed=true;
+    }
+  }
+  return changed;
+}
+function linkChoice(remote){
+  return new Promise(res=>{
+    let done=false;const fin=v=>{if(!done){done=true;res(v)}};
+    const when=remote?.saved?new Date(remote.saved).toLocaleString():'earlier';
+    openDlg(`<h3>Which budget should this device use?</h3><p style="margin:0">This device already has a budget, and your Dropbox has one too (saved ${esc(when)}).</p>
+    <div class="acts" style="flex-direction:column;align-items:stretch"><button class="btn pri" value="remote">Use the budget in Dropbox (replace this device)</button><button class="btn" value="local">Use this device’s budget (replace Dropbox)</button></div>`,
+    (fd,act)=>{fin(act==='local'?'local':'remote')});
+    $('#dlg').addEventListener('close',()=>fin(null),{once:true});
+  });
+}
+async function sync(){
+  if(!AUTH){status();return}
+  if(syncing){scheduleSync(1500);return}
+  if(!navigator.onLine){syncErr='Offline — will sync later';status();return}
+  syncing=true;status();
+  try{
+    for(let attempt=0;attempt<4;attempt++){
+      const mr=await api('https://api.dropboxapi.com/2/files/get_metadata',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:DBX_FILE})});
+      let rev=null;
+      if(mr.ok)rev=(await mr.json()).rev;else if(mr.status!==409)await dbxFail(mr,'check');
+      else{const t=await mr.clone().text();if(!/not_found/.test(t)){const e=new Error('check 409');e.dbx=t.slice(0,160);throw e}}
+      if(rev&&rev!==SY.rev){
+        const dr=await api('https://content.dropboxapi.com/2/files/download',{method:'POST',headers:{'Dropbox-API-Arg':JSON.stringify({path:DBX_FILE})}});
+        if(!dr.ok)await dbxFail(dr,'download');
+        const remote=JSON.parse(await dr.text());
+        const rsT=remote.stamps||{};
+        const sameBudget=Object.keys(rsT).some(id=>stamps[id]&&stamps[id]===rsT[id]);  // shares edit history = same budget
+        if(!SY.linked&&S.meta&&!sameBudget){
+          const pick=await linkChoice(remote);
+          if(!pick){syncErr='Sync paused — tap Sync now to choose';syncing=false;status();return}
+          if(pick==='remote'){mergeRemote(remote,true);localChanged=false}
+          else{const now=Date.now();for(const id of Object.keys(remote.stamps||{}))stamps[id]=now;stamps.meta=now;for(const m of Object.keys(S.months))stamps[mid(m)]=now;localChanged=true;changeSeq++}
+        }else mergeRemote(remote);
+        SY.linked=true;SY.rev=rev;undoStack.length=0;await saveLocal();softRender();
+      }
+      SY.linked=true;
+      if(!localChanged&&(rev||!S.meta))break;
+      const seq=changeSeq;
+      const ur=await api('https://content.dropboxapi.com/2/files/upload',{method:'POST',headers:{'Content-Type':'application/octet-stream','Dropbox-API-Arg':JSON.stringify({path:DBX_FILE,mode:rev?{'.tag':'update',update:rev}:{'.tag':'add'},autorename:false,mute:true})},body:JSON.stringify(fileBody())});
+      if(ur.ok){SY.rev=(await ur.json()).rev;if(seq===changeSeq)localChanged=false;await saveLocal();if(localChanged)continue;break}
+      if(ur.status===409){SY.rev=null;continue}   // someone else saved first: download, merge, try again
+      await dbxFail(ur,'upload');
+    }
+    SY.last=Date.now();syncErr='';
+  }catch(e){
+    const d=String(e?.dbx||'');
+    if(e&&e.auth)syncErr='Dropbox connection ended — connect again in Settings';
+    else if(/missing_scope|scope/i.test(d))syncErr='Dropbox file permissions are off. In your Dropbox app’s Permissions tab tick files.metadata.read, files.content.read and files.content.write, click Submit, then Reset Dropbox connection here and connect again.';
+    else if(/disallowed|app_folder|not_permitted|restricted/i.test(d))syncErr='Dropbox refused access to the app folder ('+d+'). Reset the connection and connect again.';
+    else if(e?.status===401||e?.status===403)syncErr='Dropbox refused access ('+(d||e.status)+'). Reset the connection and connect again.';
+    else if(d)syncErr='Dropbox error: '+d;
+    else syncErr='Couldn’t reach Dropbox. Check your internet connection — will retry';
+    if(!(e&&e.auth)&&!/scope|refused/i.test(syncErr))scheduleSync(30000);
+  }
+  syncing=false;try{await IDB.set('sync',SY)}catch{}status();if(V.v==='settings')softRender();
+}
+async function disconnect(){
+  try{if(AUTH)await api('https://api.dropboxapi.com/2/auth/token/revoke',{method:'POST'})}catch{}
+  AUTH=null;SY={rev:null,last:0,linked:false};await IDB.del('auth');await IDB.set('sync',SY);render();toast('Dropbox disconnected. Your budget stays on this device.');
+}
+const ago=t=>{const s=(Date.now()-t)/1000;return s<60?'just now':s<3600?Math.round(s/60)+' min ago':s<86400?Math.round(s/3600)+' h ago':new Date(t).toLocaleDateString()};
+function status(){
+  const el=$('#sync');let t,cls='';
+  if(!loaded)t='Loading…';
+  else if(!AUTH){t=lostConn?'Dropbox connection ended — connect again in Settings':'This device only';cls='bad'}
+  else if(syncing)t='Syncing…';
+  else if(syncErr){t=syncErr.length>48?'Sync problem — see Settings':syncErr;cls='bad'}
+  else if(localChanged)t='Waiting to sync…';
+  else{t='Synced'+(SY.last?' '+ago(SY.last):'');cls='ok'}
+  el.textContent=t;el.className='chip '+cls;
+  $('#undoBtn').disabled=!undoStack.length;
+}
+let renderPending=false;
+function softRender(){
+  const a=document.activeElement;
+  if(a&&$('#view').contains(a)&&/INPUT|SELECT/.test(a.tagName)){if(!renderPending){renderPending=true;a.addEventListener('blur',()=>{renderPending=false;softRender()},{once:true})}return}
+  if($('#dlg').open){renderPending=true;return}
+  recompute();render();
+}
+async function boot(){
+  render();
+  try{
+    const st=await IDB.get('state');if(st){S.meta=st.meta||null;S.months=st.months||{};stamps=st.stamps||{};localChanged=!!st.pending}
+    AUTH=await IDB.get('auth')||null;SY=await IDB.get('sync')||SY;localKey=await IDB.get('appkey')||'';lostConn=!!(await IDB.get('lost'));
+  }catch(e){toast('This browser blocked storage, so changes won’t be kept. Turn off private browsing or try another browser.')}
+  loaded=true;recompute();render();status();
+  const q=new URLSearchParams(location.search);
+  if(q.get('code')){const pk=await IDB.get('pkce').catch(()=>null);history.replaceState(null,'',redirectUri());if(pk&&q.get('state')===pk.st)await finishConnect(q.get('code'),false);else toast('That Dropbox sign-in expired. Connect again from Settings.')}
+  else if(q.get('error')){history.replaceState(null,'',redirectUri());toast('Dropbox connection was cancelled.')}
+  if(AUTH)sync();
+  addEventListener('online',()=>{syncErr='';sync()});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync();else if(localChanged)saveLocal()});
+  setInterval(()=>{if(document.visibilityState==='visible'&&AUTH&&!syncing)sync()},60000);
+  setInterval(status,30000);
+  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+let installEvt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;const b=$('#installBtn');b.hidden=false;b.onclick=async()=>{installEvt.prompt();await installEvt.userChoice.catch(()=>{});installEvt=null;b.hidden=true}});
+
+/* ---------- toast & dialogs ---------- */
+let toastT=0;
+function toast(msg,withUndo){
+  const t=$('#toast');t.innerHTML='<span></span>'+(withUndo?'<button type="button" id="tUndo">Undo</button>':'');
+  t.firstChild.textContent=msg;t.hidden=false;
+  if(withUndo)$('#tUndo').onclick=()=>{undo();t.hidden=true};
+  clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,5000);
+}
+let dlgSubmit=null;
+function openDlg(html,onSubmit,setup){
+  const f=$('#dlgf');f.innerHTML=html;dlgSubmit=onSubmit;
+  const d=$('#dlg');if(!d.open)d.showModal();setup&&setup(f);
+  const first=f.querySelector('input:not([type=hidden]),select');first&&first.focus();
+}
+function closeDlg(){const d=$('#dlg');if(d.open)d.close();if(renderPending){renderPending=false;softRender()}}
+$('#dlgf').addEventListener('submit',e=>{e.preventDefault();const r=dlgSubmit?dlgSubmit(new FormData(e.target),e.submitter?.value):true;if(r!==false)closeDlg()});
+$('#dlg').addEventListener('click',e=>{if(e.target.dataset.close!==undefined)closeDlg()});
+$('#dlg').addEventListener('close',()=>{if(renderPending){renderPending=false;softRender()}});
+function confirmDlg(title,body,ok,cb,danger){
+  openDlg(`<h3>${esc(title)}</h3><p style="margin:0">${esc(body)}</p><div class="acts"><button type="button" class="btn" data-close>Cancel</button><button class="btn ${danger?'dang':'pri'}" value="ok">${esc(ok)}</button></div>`,()=>{cb()});
+}
+
+/* ---------- views ---------- */
+function render(){
+  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===V.v?'page':'false'));
+  const el=$('#view');
+  if(!loaded){el.innerHTML='<p class="note">Loading your budget…</p>';return}
+  if(!S.meta&&V.v!=='import'&&V.v!=='settings'){el.innerHTML=welcome();return}
+  if(!C)recompute();
+  el.innerHTML=({budget:vBudget,tx:vTx,accounts:vAccounts,reports:vReports,import:vImport,settings:vSettings}[V.v]||vBudget)();
+  status();
+}
+function welcome(){
+  return `<style>.wel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:2px solid var(--ink);border-radius:10px;overflow:hidden}.wel>div{padding:28px}.wel .a{background:var(--em);color:#fff}.wel .b{background:var(--pink);color:var(--pinki)}.wel h2{margin-bottom:12px}.wel p{max-width:46ch}@media(max-width:640px){.wel{grid-template-columns:1fr}}</style>
+  <div class="wel"><div class="a"><h2>Bring your YNAB 4 history</h2><p>Import your YNAB 4 backups, from 2015 to now. The app reads your accounts, categories, monthly budgets, splits and transfers, then keeps them on this device and, once you connect Dropbox in Settings, on all your devices.</p><button class="btn" data-act="go" data-v="import" style="background:#fff;color:#00754a;border-color:#fff">Import YNAB 4 files</button></div>
+  <div class="b"><h2>Or start fresh</h2><p>Begin with a starter set of categories. Add your accounts, then give every dollar a job.</p><button class="btn" data-act="fresh" style="background:var(--bg);color:var(--ink)">Start a new budget</button></div></div>`;
+}
+function vBudget(){
+  const r=C.R[V.month]||{rows:{},inc:0,bud:0,overPrev:0,tbb:0};
+  const tbbNeg=r.tbb<0;
+  let h=`<div class="mnav"><button class="btn" data-act="mon" data-k="-1" aria-label="Previous month">‹</button><h2>${esc(mName(V.month))}</h2><button class="btn" data-act="mon" data-k="1" aria-label="Next month">›</button></div>
+  <div style="text-align:center;margin-bottom:12px">${V.month!==curM()?'<button class="btn sm" data-act="mon" data-k="0">Back to this month</button>':''}</div>
+  <section class="hero"><div class="tbb ${tbbNeg?'neg':''}"><div>${tbbNeg?'Over-assigned':'Ready to assign'}</div><div class="big" id="tbbBig">${esc(money(r.tbb))}</div><div style="opacity:.9;font-size:14px">${tbbNeg?'You’ve assigned more than you have. Take money back from a category.':'Give each of these dollars a job.'}</div></div>
+  <div class="det"><div><span>Income this month</span><b>${esc(money(r.inc))}</b></div><div><span>Assigned this month</span><b>${esc(money(-r.bud))}</b></div><div><span>Overspent last month</span><b>${esc(money(-r.overPrev))}</b></div></div></section>`;
+  if(C.uncat)h+=`<div class="warn">${C.uncat} transaction${C.uncat>1?'s need':' needs'} a category. <button class="btn sm" data-act="uncat">Show them</button></div>`;
+  h+=`<div class="tools"><button class="btn sm" data-act="addgroup">+ Category group</button><button class="btn sm" data-act="copylast">Copy last month’s amounts</button><label class="btn sm" style="gap:8px"><input type="checkbox" data-act="hid" ${V.showHidden?'checked':''}> Show hidden</label></div>
+  <table class="bgrid"><thead><tr><th>Category</th><th>Assigned</th><th class="act">Activity</th><th>Available</th></tr></thead><tbody>`;
+  for(const g of S.meta.groups){
+    const cats=g.cats.filter(c=>V.showHidden||!c.hidden);if(g.hidden&&!V.showHidden)continue;
+    let tb=0,ta=0,tv=0;cats.forEach(c=>{const x=r.rows[c.id];if(x){tb+=x.b;ta+=x.a;tv+=x.av}});
+    h+=`<tr class="g"><td><button class="cn" data-act="editgroup" data-id="${esc(g.id)}">${esc(g.name)}</button> <button class="btn sm" data-act="addcat" data-id="${esc(g.id)}" aria-label="Add category to ${esc(g.name)}">+</button></td><td>${esc(money(tb))}</td><td class="act">${esc(money(ta))}</td><td>${esc(money(tv))}</td></tr>`;
+    for(const c of cats){
+      const x=r.rows[c.id]||{b:0,a:0,av:0};
+      const cls=x.av>0?'pos':x.av<0?'neg':'';
+      h+=`<tr><td><button class="cn" data-act="editcat" data-id="${esc(c.id)}">${esc(c.name)}${c.hidden?' (hidden)':''}<small>Activity ${esc(money(x.a))}</small></button></td>
+      <td><input id="b-${esc(c.id)}" data-cat="${esc(c.id)}" inputmode="decimal" value="${x.b?plain(x.b):''}" placeholder="0.00" aria-label="Assigned to ${esc(c.name)}"></td>
+      <td class="act"><button data-act="catx" data-id="${esc(c.id)}">${esc(money(x.a))}</button></td>
+      <td><button class="pill ${cls} ${x.av<0&&x.conf?'conf':''}" data-act="avail" data-id="${esc(c.id)}" title="${x.av<0?(x.conf?'Overspending rolls into next month in this category':'Overspending comes out of next month’s Ready to assign'):''}">${esc(money(x.av))}</button></td></tr>`;
+    }
+  }
+  return h+'</tbody></table><p class="note">Tip: type math like 120+35 in an Assigned box. Tap an Available amount to choose how overspending carries over.</p>';
+}
+function catLabel(tx,p){
+  const c=p?p.c:tx.c;
+  if(!p&&tx.sp&&tx.sp.length)return 'Split ('+tx.sp.length+')';
+  if(c==='inc')return 'Income: this month';if(c==='incn')return 'Income: next month';
+  const ox=p?p.x:tx.x;
+  if(!c&&ox){const a=acctMap().get(ox);return 'Transfer: '+(a?a.name:'account')}
+  if(!c)return '⚠ Needs category';
+  const k=catMap().get(c);return k?k.g.name+': '+k.name:'(deleted category)';
+}
+let txRows=[];
+function filteredTx(){
+  const A=acctMap(),q=V.q.trim().toLowerCase();const out=[];
+  for(const m of Object.keys(S.months))for(const [id,tx] of Object.entries(S.months[m].t||{})){
+    if(V.acct&&tx.a!==V.acct)continue;
+    if(V.cat&&!(tx.c===V.cat||tx.sp?.some(p=>p.c===V.cat)))continue;
+    if(V.catMonth&&!tx.d.startsWith(V.catMonth))continue;
+    if(V.onlyUncat){const o=tx.x&&A.get(tx.x);const a=A.get(tx.a);if(!a||a.off)continue;const parts=tx.sp?.length?tx.sp:[{c:tx.c}];if(!parts.some(p=>!p.c)||(o&&!o.off))continue}
+    if(q&&!((tx.p||'')+' '+(tx.m||'')+' '+catLabel(tx)+' '+plain(Math.abs(tx.v))).toLowerCase().includes(q))continue;
+    out.push({id,...tx});
+  }
+  return out.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
+}
+function vTx(){
+  const A=acctMap(),list=filteredTx();txRows=list;
+  const accts=S.meta.accounts.filter(a=>!a.closed||a.id===V.acct);
+  let h=`<style>.txt{width:100%;border-collapse:collapse}.txt th{text-align:left;font-size:13px;color:var(--mute);font-weight:500;padding:6px 8px}.txt td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.txt tr{cursor:pointer}.txt tr:hover td{background:var(--card)}.txt .amt{text-align:right;font-weight:600;white-space:nowrap}.txt .in{color:var(--emi)}.txt .nc{color:var(--pinki)}.cl{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}.cl.on{background:var(--em);border-color:var(--em)}.cl.rec{background:var(--ink);border-color:var(--ink)}.fl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.fl select,.fl input{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}.fl input{flex:1 1 200px}.txt .meta{display:none}
+  @media(max-width:600px){.txt thead{display:none}.txt tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"p a c" "m m c";column-gap:12px;row-gap:2px;padding:10px 4px;border-bottom:1px solid var(--line)}.txt td{border:0;padding:0}.txt .dk{display:none}.txt .py{grid-area:p;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.txt .amt{grid-area:a}.txt .clc{grid-area:c;align-self:center}.txt .meta{grid-area:m;display:grid;font-size:13px;color:var(--mute)}.txt .meta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.txt .cl{width:28px;height:28px}}</style>
+  <div class="mnav" style="justify-content:space-between"><h2 style="text-align:left">${V.acct?esc(A.get(V.acct)?.name||'Account'):'All transactions'}</h2><button class="btn pri" data-act="newtx">+ Add</button></div>`;
+  if(V.acct)h+=`<p style="margin:4px 0 12px">Balance <b>${esc(money(C.bal[V.acct]))}</b> <span class="note">· cleared ${esc(money(C.clr[V.acct]))}</span></p>`;
+  h+=`<div class="fl"><select id="fAcct" aria-label="Account"><option value="">All accounts</option>${accts.map(a=>`<option value="${esc(a.id)}" ${a.id===V.acct?'selected':''}>${esc(a.name)}</option>`).join('')}</select><input id="fQ" type="search" placeholder="Search payee, memo, category, amount" value="${esc(V.q)}" aria-label="Search">${V.cat||V.onlyUncat?`<button class="btn sm" data-act="clearf">Clear category filter ×</button>`:''}</div>`;
+  if(!list.length)return h+'<p class="note">No transactions yet.</p>';
+  h+=`<table class="txt" id="txlist"><thead><tr><th>Date</th><th>Account</th><th>Payee</th><th>Category</th><th>Memo</th><th class="meta"></th><th style="text-align:right">Amount</th><th>Cleared</th></tr></thead><tbody>`;
+  h+=list.slice(0,V.limit).map(t=>{const lab=catLabel(t);return `<tr data-act="edittx" data-id="${esc(t.id)}"><td class="dk">${esc(fDate(t.d))}</td><td class="dk">${esc(A.get(t.a)?.name||'')}</td><td class="py">${esc(t.p||'(no payee)')}</td><td class="dk ${lab.startsWith('⚠')?'nc':''}">${esc(lab)}</td><td class="dk">${esc(t.m||'')}</td><td class="meta"><span>${esc(fDate(t.d))} · ${esc(A.get(t.a)?.name||'')}</span><span class="${lab.startsWith('⚠')?'nc':''}">${esc(lab)}${t.m?' · '+esc(t.m):''}</span></td><td class="amt ${t.v>0?'in':''}">${esc(money(t.v))}</td><td class="clc"><button class="cl ${t.cl===2?'rec':t.cl?'on':''}" data-act="clr" data-id="${esc(t.id)}" aria-label="${t.cl===2?'Reconciled':t.cl?'Cleared':'Not cleared'}"></button></td></tr>`}).join('');
+  h+='</tbody></table>';
+  if(list.length>V.limit)h+=`<p><button class="btn" data-act="more">Show more (${list.length-V.limit} older)</button></p>`;
+  return h;
+}
+function vAccounts(){
+  const groups=[['Budget accounts',a=>!a.off&&!a.closed],['Tracking accounts (off budget)',a=>a.off&&!a.closed],['Closed',a=>a.closed]];
+  let net=0;S.meta.accounts.forEach(a=>net+=C.bal[a.id]||0);
+  let h=`<style>.ac{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin:10px 0 24px}.ac button{text-align:left;border:2px solid var(--ink);border-radius:10px;padding:14px;display:grid;gap:2px;background:var(--bg)}.ac .bal{font-size:24px;font-weight:800}.ac .neg{color:var(--pinki)}</style>
+  <div class="mnav" style="justify-content:space-between"><h2 style="text-align:left">Accounts</h2><button class="btn pri" data-act="addacct">+ Account</button></div><p>Net worth <b style="font-size:22px">${esc(money(net))}</b></p>`;
+  for(const [title,f] of groups){const L=S.meta.accounts.filter(f);if(!L.length)continue;
+    h+=`<h3>${title}</h3><div class="ac">${L.map(a=>`<button data-act="openacct" data-id="${esc(a.id)}"><span class="note">${esc(TYPES[a.type]||a.type)}</span><b>${esc(a.name)}</b><span class="bal ${(C.bal[a.id]||0)<0?'neg':''}">${esc(money(C.bal[a.id]))}</span><span class="note">Cleared ${esc(money(C.clr[a.id]))}</span></button>`).join('')}</div>`}
+  if(!S.meta.accounts.length)h+='<p class="note">Add your checking, savings, cash and credit card accounts to get started.</p>';
+  return h;
+}
+function vReports(){
+  const end=curM();
+  const months=[];for(let i=11;i>=0;i--)months.push(addM(end,-i));
+  const rows=months.map(m=>{const sp=-Object.values(C.act[m]||{}).reduce((a,b)=>a+b,0);return{m,inc:C.inc[m]||0,sp}});
+  const mx=Math.max(1,...rows.map(r=>Math.max(r.inc,r.sp)));
+  const sel=V.rmonth||end;const cm=catMap();
+  const cats=Object.entries(C.act[sel]||{}).map(([c,v])=>({c,v:-v})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,12);
+  const cmx=Math.max(1,...cats.map(x=>x.v));
+  let nw=0;const allM=Object.keys(C.delta).sort();const nwS=[];let i=0;
+  const nm=[];for(let k=23;k>=0;k--)nm.push(addM(end,-k));
+  for(const m of nm){while(i<allM.length&&allM[i]<=m){nw+=C.delta[allM[i]];i++}nwS.push({m,v:nw})}
+  const nmx=Math.max(1,...nwS.map(x=>Math.abs(x.v)));
+  const tot=rows.reduce((a,r)=>({i:a.i+r.inc,s:a.s+r.sp}),{i:0,s:0});
+  return `<style>.rp{display:grid;gap:28px}.bars{display:grid;gap:6px}.br{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px}.br .tr{display:grid;gap:2px}.br i{display:block;height:10px;border-radius:3px;background:var(--em)}.br i.s{background:var(--pinki)}.br i.n{background:var(--ink)}.kp{display:flex;gap:24px;flex-wrap:wrap}.kp b{display:block;font-size:30px;font-weight:800}.lg{display:flex;gap:14px;font-size:14px}.lg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;background:var(--em);vertical-align:-1px}.lg span.s::before{background:var(--pinki)}</style>
+  <div class="rp"><section><h2>${tot.i>=tot.s?'You earned more than you spent':'You spent more than you earned'} over the last 12 months</h2>
+  <div class="kp" style="margin:14px 0"><div>Income<b>${esc(money(tot.i))}</b></div><div>Spending<b>${esc(money(tot.s))}</b></div><div>Difference<b>${esc(money(tot.i-tot.s))}</b></div></div>
+  <div class="lg"><span>Income</span><span class="s">Spending</span></div>
+  <div class="bars" style="margin-top:8px">${rows.map(r=>`<button class="br" data-act="rmonth" data-m="${r.m}" style="text-align:left"><span>${esc(mName(r.m,1))}</span><span class="tr"><i style="width:${r.inc/mx*100}%"></i><i class="s" style="width:${Math.max(0,r.sp)/mx*100}%"></i></span><span class="note">${esc(money(r.inc-r.sp))}</span></button>`).join('')}</div></section>
+  <section><h3 style="margin-bottom:10px">Where the money went in ${esc(mName(sel))}</h3><div class="bars">${cats.length?cats.map(x=>{const k=cm.get(x.c);return `<div class="br" style="grid-template-columns:minmax(0,180px) minmax(0,1fr) auto"><span>${esc(k?k.name:'(deleted)')}</span><span class="tr"><i class="s" style="width:${x.v/cmx*100}%"></i></span><span>${esc(money(x.v))}</span></div>`}).join(''):'<p class="note">No spending this month.</p>'}</div></section>
+  <section><h3 style="margin-bottom:10px">Net worth, last 24 months</h3><div class="bars">${nwS.filter((x,j)=>j%2===1||j===nwS.length-1).map(x=>`<div class="br"><span>${esc(mName(x.m,1))}</span><span class="tr"><i class="${x.v<0?'s':'n'}" style="width:${Math.abs(x.v)/nmx*100}%"></i></span><span>${esc(money(x.v))}</span></div>`).join('')}</div></section></div>`;
+}
+let pending=null,csvPending=null;
+function vImport(){
+  const accts=(S.meta?.accounts||[]).filter(a=>!a.closed);
+  return `<style>.imp{display:grid;gap:18px}.box{border:2px solid var(--ink);border-radius:10px;padding:20px;display:grid;gap:10px}.box.hl{background:var(--em);color:#fff;border-color:var(--em)}.box.hl .note{color:#e4fff2}.fbtn{position:relative;overflow:hidden}.fbtn input{position:absolute;inset:0;opacity:0;cursor:pointer}.box ol{margin:0;padding-left:20px}.res{background:var(--bg);color:var(--ink);border-radius:8px;padding:14px}.prog{height:8px;background:var(--zero);border-radius:4px;overflow:hidden}.prog i{display:block;height:100%;background:var(--em)}</style>
+  <div class="imp"><section class="box hl"><h2>Import from YNAB 4</h2>
+  <p style="margin:0">Pick every backup you have — select them all at once. The app combines them, keeping the newest version of each item, so history from 2015 to today comes through even if no single file holds all of it.</p>
+  <ol><li>Find your budget folder, usually <b>Documents › YNAB › <i>Your budget</i>.ynab4</b>. On a Mac, right-click it and choose Show Package Contents.</li><li>Choose the whole folder (on a computer), or pick the <b>.y4backup</b>, <b>Budget.yfull</b> and <b>.ydiff</b> files, or a <b>.zip</b> of the folder (works on phones).</li></ol>
+  <div class="tools"><span class="btn fbtn" style="background:#fff;color:#00754a;border-color:#fff">Choose backup files<input type="file" id="ynFiles" multiple accept=".y4backup,.yfull,.ydiff,.zip,.json,.ynab4,application/zip,application/json,application/octet-stream"></span><span class="btn fbtn" style="background:transparent;color:#fff;border-color:#fff">Choose .ynab4 folder<input type="file" id="ynDir" webkitdirectory multiple></span></div>
+  <div id="ynOut">${pending?ynPreview():''}</div></section>
+  <section class="box"><h3>Bank file (CSV)</h3><p class="note" style="margin:0">Download transactions from your bank as CSV. The app finds the date, description and amount columns and skips ones you already have.</p>
+  ${accts.length?`<label style="display:grid;gap:4px;max-width:360px">Into account<select id="csvAcct" style="min-height:44px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg)">${accts.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('')}</select></label><span class="btn fbtn" style="justify-self:start">Choose CSV file<input type="file" id="csvFile" accept=".csv,text/csv"></span><div id="csvOut">${csvPending?csvPreview():''}</div>`:'<p class="note">Add an account first.</p>'}</section>
+  <section class="box"><h3>Your own backup</h3><p class="note" style="margin:0">With Dropbox connected your budget syncs automatically. For extra safety, keep a copy as a file now and then.</p>
+  <div class="tools"><button class="btn" data-act="dlbackup" ${S.meta?'':'disabled'}>Download backup</button><button class="btn" data-act="cpbackup" ${S.meta?'':'disabled'}>Copy backup text</button><span class="btn fbtn">Restore from backup<input type="file" id="rsFile" accept=".json,application/json"></span></div></section></div>`;
+}
+function syncSection(){
+  if(!appKey())return `<p>Sync needs a Dropbox app key. Whoever set up this app for your family adds it to <b>config.js</b> (see the setup guide). If you have the key, you can paste it here for this device.</p><div class="tools"><input id="keyIn" placeholder="Dropbox app key" autocomplete="off" style="min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)"><button class="btn" data-act="savekey">Save key</button></div>`;
+  if(!AUTH)return `<p>Keep your budget in your own Dropbox, so it stays in sync on your phone, tablet and computer. The app can only see its own folder in your Dropbox (<b>Apps › ${esc(window.ALLOT_CONFIG?.dropboxFolderName||'Allot')}</b>).</p><div class="tools">${location.protocol==='file:'?'<button class="btn pri" data-act="dbxcode">Connect Dropbox</button>':'<button class="btn pri" data-act="dbxconnect">Connect Dropbox</button><button class="btn" data-act="dbxcode">Connect with a code instead</button>'}</div><p class="note">Use “with a code” if the normal sign-in doesn’t come back to this app, which can happen in an iPhone home-screen app.</p>${connErr?`<p class="warn">Last try: ${esc(connErr)}</p>`:''}<div class="tools"><button class="btn sm" data-act="dbxreset">Reset Dropbox connection</button><button class="btn sm" data-act="newkey">Use a different app key</button></div><p class="note">App key in use: <code>${esc(appKey())}</code></p>`;
+  return `<p>Connected to Dropbox${AUTH.name?' as <b>'+esc(AUTH.name)+'</b>':''}${AUTH.email?' ('+esc(AUTH.email)+')':''}.${SY.last?' Last synced '+esc(ago(SY.last))+'.':''}</p>${syncErr?`<p class="warn">${esc(syncErr)}</p>`:''}<div class="tools"><button class="btn pri" data-act="dbxsync">Sync now</button><button class="btn" data-act="dbxoff">Disconnect</button><button class="btn" data-act="dbxreset">Reset Dropbox connection</button></div><p class="note">Everyone who signs in with the same Dropbox account shares one budget; a different Dropbox account keeps a separate budget. Dropbox keeps earlier versions of the file, so you can roll back from dropbox.com if needed.</p>`;
+}
+function vSettings(){
+  const curs=['USD','CAD','GBP','EUR','AUD','NZD','JPY','CHF','SEK','NOK','DKK','MXN','BRL','INR','ZAR','SGD','HKD','PHP'];
+  const cur=S.meta?.cur||'USD';if(!curs.includes(cur))curs.unshift(cur);
+  const txN=TXI.size,mN=Object.keys(S.months).length;
+  return `<style>.st{display:grid;gap:18px;max-width:640px}.st label{display:grid;gap:4px;font-weight:500}.st select{min-height:44px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);max-width:240px}</style>
+  <div class="st"><h2>Settings</h2>
+  ${S.meta?`<label>Currency<select id="curSel">${curs.map(c=>`<option ${c===cur?'selected':''}>${c}</option>`).join('')}</select></label>`:''}
+  <section><h3>Sync with Dropbox</h3>${syncSection()}</section>
+  <section><h3>Install on this device</h3><p><b>iPhone / iPad:</b> open this page in Safari, tap Share, then <b>Add to Home Screen</b>.<br><b>Android:</b> Chrome menu ⋮ › <b>Add to Home screen</b> or Install app.<br><b>Windows / Mac:</b> in Chrome or Edge, click the install icon at the right of the address bar. On a Mac in Safari: File › <b>Add to Dock</b>.</p><p class="note">${txN.toLocaleString()} transactions across ${mN} months on this device.</p></section>
+  <section><h3>Danger zone</h3><p class="note">Erase everything here and in your Dropbox copy. Download a backup first if you might want it back.</p><button class="btn dang" data-act="erase" ${S.meta?'':'disabled'}>Erase budget</button></section></div>`;
+}
+
+/* ---------- actions ---------- */
+const STARTER=[['Monthly bills',['Rent / mortgage','Electricity','Water','Phone','Internet','Insurance']],['Everyday',['Groceries','Dining out','Transportation','Household','Personal care']],['True expenses',['Car maintenance','Medical','Clothing','Gifts','Annual subscriptions']],['Savings goals',['Emergency fund','Vacation','Car replacement']],['Just for fun',['Entertainment','Hobbies']]];
+function freshMeta(){return{v:1,cur:'USD',accounts:[],groups:STARTER.map(([n,cs])=>({id:uid(),name:n,cats:cs.map(c=>({id:uid(),name:c}))})),created:today()}}
+function catOptions(sel,withIncome=true){
+  let h=`<option value="">— Choose category —</option>`;
+  if(withIncome)h+=`<optgroup label="Income"><option value="inc" ${sel==='inc'?'selected':''}>Income for this month</option><option value="incn" ${sel==='incn'?'selected':''}>Income for next month</option></optgroup>`;
+  for(const g of S.meta.groups)h+=`<optgroup label="${esc(g.name)}">${g.cats.filter(c=>!c.hidden||c.id===sel).map(c=>`<option value="${esc(c.id)}" ${c.id===sel?'selected':''}>${esc(c.name)}</option>`).join('')}</optgroup>`;
+  return h;
+}
+function acctOptions(sel,excl){return S.meta.accounts.filter(a=>(!a.closed||a.id===sel)&&a.id!==excl).map(a=>`<option value="${esc(a.id)}" ${a.id===sel?'selected':''}>${esc(a.name)}${a.off?' (tracking)':''}</option>`).join('')}
+function payees(){const s=new Set();for(const m of Object.values(S.months))for(const t of Object.values(m.t||{}))if(t.p)s.add(t.p);return [...s].sort().slice(0,2000)}
+
+function txDialog(id){
+  if(!S.meta.accounts.length){toast('Add an account first.');V.v='accounts';render();return}
+  const tx=id?getTx(id):null;const pair=tx?.pr?getTx(tx.pr):null;
+  const isT=!!(tx&&tx.x);const kind=isT?'transfer':tx?(tx.v>0?'in':'out'):'out';
+  const from=isT?(tx.v<0?tx.a:tx.x):(tx?.a||V.acct||S.meta.accounts.find(a=>!a.closed)?.id);
+  const to=isT?(tx.v<0?tx.x:tx.a):'';
+  const split=tx?.sp?.length;
+  const lastPayeeCat=new Map();
+  openDlg(`<h3>${tx?'Edit':'New'} transaction</h3>
+  <label>Type<select name="kind" id="f-kind" ${split?'disabled':''}><option value="out" ${kind==='out'?'selected':''}>Money out</option><option value="in" ${kind==='in'?'selected':''}>Money in</option><option value="transfer" ${kind==='transfer'?'selected':''}>Transfer between accounts</option></select></label>
+  <div class="row"><label>Date<input type="date" name="d" id="f-date" required value="${esc(tx?.d||today())}"></label><label>Amount<input name="v" id="f-amt" inputmode="decimal" required ${split?'readonly':''} value="${tx?plain(Math.abs(tx.v)):''}" placeholder="0.00"></label></div>
+  <label><span id="l-acct">${kind==='transfer'?'From account':'Account'}</span><select name="a" id="f-acct">${acctOptions(from)}</select></label>
+  <label id="w-to" ${kind==='transfer'?'':'hidden'}>To account<select name="to" id="f-to">${acctOptions(to)}</select></label>
+  <label id="w-payee" ${kind==='transfer'?'hidden':''}>Payee<input name="p" id="f-payee" list="plist" autocomplete="off" value="${esc(tx?.p||'')}"><datalist id="plist">${payees().map(p=>`<option value="${esc(p)}">`).join('')}</datalist></label>
+  ${split?`<div><b>Split</b>${tx.sp.map(p=>`<div class="note">${esc(catLabel(tx,p))} · ${esc(money(p.v))}${p.m?' · '+esc(p.m):''}</div>`).join('')}</div>`:`<label id="w-cat">Category<span class="note" id="n-cat" ${kind==='transfer'?'':'hidden'}>Only needed when moving money to or from a tracking account</span><select name="c" id="f-cat">${catOptions(tx?.c||'')}</select></label>`}
+  <label>Memo<input name="m" id="f-memo" value="${esc(tx?.m||'')}"></label>
+  <label class="cb"><input type="checkbox" name="cl" id="f-cl" ${tx?.cl?'checked':''}> Cleared by the bank</label>
+  <div class="acts">${tx?'<button class="btn dang" value="del" formnovalidate style="margin-right:auto">Delete</button>':''}<button type="button" class="btn" data-close>Cancel</button><button class="btn pri" value="save">Save</button></div>`,
+  (fd,act)=>{
+    if(act==='del'){const ids=[mid(TXI.get(id))];if(pair)ids.push(mid(TXI.get(tx.pr)));
+      mut(ids,()=>{delete S.months[TXI.get(id)].t[id];if(pair)delete S.months[TXI.get(tx.pr)].t[tx.pr]},'Transaction deleted');return}
+    const d=fd.get('d'),v=parseAmt(fd.get('v')),k=split?(tx.v>0?'in':'out'):fd.get('kind'),a=fd.get('a');
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){toast('Choose a date.');return false}
+    if(!split&&!v){toast('Enter an amount.');return false}
+    const cl=fd.get('cl')?(tx?.cl===2?2:1):0,memo=String(fd.get('m')||'').trim();
+    const ids=[mid(d.slice(0,7))];if(tx)ids.push(mid(TXI.get(id)));if(pair)ids.push(mid(TXI.get(tx.pr)));
+    if(k==='transfer'){
+      const t2=fd.get('to');if(!t2||t2===a){toast('Choose two different accounts.');return false}
+      const A=acctMap();
+      const idA=tx&&tx.v<0?id:(tx&&pair?tx.pr:uid()),idB=tx&&tx.v>=0?id:(tx&&pair?tx.pr:uid());
+      mut(ids,()=>{
+        if(tx){delete S.months[TXI.get(id)].t[id];if(pair)delete S.months[TXI.get(tx.pr)].t[tx.pr]}
+        const M=ensureM(d.slice(0,7));
+        const offSplit=A.get(a)?.off!==A.get(t2)?.off;
+        M.t[idA]={d,a,p:'Transfer : '+(A.get(t2)?.name||''),c:null,m:memo,v:-Math.abs(v),cl,x:t2,pr:idB};
+        M.t[idB]={d,a:t2,p:'Transfer : '+(A.get(a)?.name||''),c:null,m:memo,v:Math.abs(v),cl,x:a,pr:idA};
+        if(offSplit){const onSide=A.get(a)?.off?idB:idA;M.t[onSide].c=fd.get('c')||null;}
+      },tx?'Transfer updated':'Transfer added');
+      return;
+    }
+    const nid=tx&&!pair?id:uid();
+    mut(ids,()=>{
+      let keep=null;
+      if(tx){keep=S.months[TXI.get(id)].t[id];delete S.months[TXI.get(id)].t[id];if(pair)delete S.months[TXI.get(tx.pr)].t[tx.pr]}
+      const nt={d,a,p:String(fd.get('p')||'').trim(),c:split?null:(fd.get('c')||null),m:memo,v:split?keep.v:(k==='in'?Math.abs(v):-Math.abs(v)),cl};
+      if(split)nt.sp=keep.sp;
+      ensureM(d.slice(0,7)).t[nid]=nt;
+    },tx?'Transaction updated':'Transaction added');
+  },
+  f=>{
+    const kindSel=f.querySelector('#f-kind');
+    kindSel&&kindSel.addEventListener('change',()=>{const t=kindSel.value==='transfer';f.querySelector('#w-to').hidden=!t;f.querySelector('#w-payee').hidden=t;const nc=f.querySelector('#n-cat');if(nc)nc.hidden=!t;f.querySelector('#l-acct').textContent=t?'From account':'Account';const c=f.querySelector('#f-cat');if(c&&kindSel.value==='in'&&!c.value)c.value='inc'});
+    const py=f.querySelector('#f-payee'),cs=f.querySelector('#f-cat');
+    py&&cs&&py.addEventListener('change',()=>{if(cs.value)return;const n=py.value.trim();let best=null;for(const m of Object.keys(S.months).sort().reverse()){for(const t of Object.values(S.months[m].t))if(t.p===n&&t.c){best=t.c;break}if(best)break}if(best)cs.value=best});
+  });
+}
+function acctDialog(id){
+  const a=id?S.meta.accounts.find(x=>x.id===id):null;
+  const used=a&&[...TXI.keys()].some(t=>getTx(t)?.a===id);
+  openDlg(`<h3>${a?'Edit account':'New account'}</h3>
+  <label>Name<input name="n" id="a-name" required value="${esc(a?.name||'')}" placeholder="e.g. Everyday checking"></label>
+  <label>Type<select name="t" id="a-type">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${a?.type===k?'selected':''}>${v}</option>`).join('')}</select></label>
+  ${a?'':`<div class="row"><label>Current balance<input name="b" id="a-bal" inputmode="decimal" placeholder="0.00"></label><label>As of<input type="date" name="d" id="a-date" value="${today()}"></label></div><p class="note" style="margin:0">For a credit card, enter what you owe as a negative number, like -450.</p>`}
+  <label class="cb"><input type="checkbox" name="off" id="a-off" ${a?.off?'checked':''}> Tracking only (off budget, e.g. investments, mortgage)</label>
+  ${a?`<label class="cb"><input type="checkbox" name="closed" id="a-closed" ${a.closed?'checked':''}> Closed</label>`:''}
+  <div class="acts">${a?`<button class="btn" value="view" formnovalidate style="margin-right:auto">View transactions</button>${used?'':'<button class="btn dang" value="del" formnovalidate>Delete</button>'}`:''}<button type="button" class="btn" data-close>Cancel</button><button class="btn pri" value="save">Save</button></div>`,
+  (fd,act)=>{
+    if(act==='view'){V.v='tx';V.acct=id;V.cat=null;V.onlyUncat=false;render();return}
+    if(act==='del'){mut(['meta'],()=>{S.meta.accounts=S.meta.accounts.filter(x=>x.id!==id)},'Account deleted');return}
+    const n=String(fd.get('n')).trim();if(!n)return false;
+    const t=fd.get('t'),off=!!fd.get('off');
+    if(a){mut(['meta'],()=>{const x=S.meta.accounts.find(y=>y.id===id);Object.assign(x,{name:n,type:t,off,closed:!!fd.get('closed')})},'Account saved');return}
+    const nid=uid(),b=parseAmt(fd.get('b')),d=fd.get('d')||today();
+    mut(['meta',mid(d.slice(0,7))],()=>{S.meta.accounts.push({id:nid,name:n,type:t,off});if(b){ensureM(d.slice(0,7)).t[uid()]={d,a:nid,p:'Starting balance',c:off?null:(b>0?'inc':null),m:'',v:b,cl:1}}},'Account added');
+    if(b<0&&!off&&!CREDIT.has(t))toast('Account added. Assign a category to its negative starting balance in Transactions.');
+  });
+}
+function catDialog(id){
+  const cm=catMap(),c=cm.get(id);if(!c)return;
+  const g=c.g,idx=g.cats.findIndex(x=>x.id===id);
+  const used=[...TXI.keys()].some(t=>{const x=getTx(t);return x.c===id||x.sp?.some(p=>p.c===id)});
+  openDlg(`<h3>Category</h3><label>Name<input name="n" id="c-name" required value="${esc(c.name)}"></label>
+  <label>Group<select name="g" id="c-group">${S.meta.groups.map(x=>`<option value="${esc(x.id)}" ${x.id===g.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+  <label class="cb"><input type="checkbox" name="h" id="c-hid" ${c.hidden?'checked':''}> Hidden</label>
+  <div class="tools"><button class="btn sm" value="up" formnovalidate ${idx===0?'disabled':''}>Move up</button><button class="btn sm" value="down" formnovalidate ${idx===g.cats.length-1?'disabled':''}>Move down</button><button class="btn sm" value="txs" formnovalidate>View transactions</button></div>
+  <div class="acts">${used?'':'<button class="btn dang" value="del" formnovalidate style="margin-right:auto">Delete</button>'}<button type="button" class="btn" data-close>Cancel</button><button class="btn pri" value="save">Save</button></div>`,
+  (fd,act)=>{
+    const G=()=>S.meta.groups.find(x=>x.cats.some(y=>y.id===id));
+    if(act==='txs'){V.v='tx';V.acct='';V.cat=id;V.catMonth=null;V.onlyUncat=false;render();return}
+    if(act==='up'||act==='down'){mut(['meta'],()=>{const gg=G(),i=gg.cats.findIndex(y=>y.id===id),j=i+(act==='up'?-1:1);[gg.cats[i],gg.cats[j]]=[gg.cats[j],gg.cats[i]]});return}
+    if(act==='del'){mut(['meta'],()=>{const gg=G();gg.cats=gg.cats.filter(y=>y.id!==id)},'Category deleted');return}
+    const n=String(fd.get('n')).trim();if(!n)return false;
+    mut(['meta'],()=>{const gg=G(),cat=gg.cats.find(y=>y.id===id);cat.name=n;cat.hidden=!!fd.get('h')||undefined;const tg=fd.get('g');if(tg!==gg.id){gg.cats=gg.cats.filter(y=>y.id!==id);S.meta.groups.find(x=>x.id===tg).cats.push(cat)}},'Category saved');
+  });
+}
+function groupDialog(id){
+  const g=id?S.meta.groups.find(x=>x.id===id):null;const i=g?S.meta.groups.indexOf(g):-1;
+  openDlg(`<h3>${g?'Category group':'New category group'}</h3><label>Name<input name="n" id="g-name" required value="${esc(g?.name||'')}"></label>
+  ${g?`<label class="cb"><input type="checkbox" name="h" id="g-hid" ${g.hidden?'checked':''}> Hide whole group</label><div class="tools"><button class="btn sm" value="up" formnovalidate ${i===0?'disabled':''}>Move up</button><button class="btn sm" value="down" formnovalidate ${i===S.meta.groups.length-1?'disabled':''}>Move down</button></div>`:''}
+  <div class="acts">${g&&!g.cats.length?'<button class="btn dang" value="del" formnovalidate style="margin-right:auto">Delete</button>':''}<button type="button" class="btn" data-close>Cancel</button><button class="btn pri" value="save">Save</button></div>`,
+  (fd,act)=>{
+    if(act==='up'||act==='down'){mut(['meta'],()=>{const j=i+(act==='up'?-1:1),G=S.meta.groups;[G[i],G[j]]=[G[j],G[i]]});return}
+    if(act==='del'){mut(['meta'],()=>{S.meta.groups=S.meta.groups.filter(x=>x.id!==id)},'Group deleted');return}
+    const n=String(fd.get('n')).trim();if(!n)return false;
+    if(g)mut(['meta'],()=>{const x=S.meta.groups.find(y=>y.id===id);x.name=n;x.hidden=!!fd.get('h')||undefined},'Group saved');
+    else mut(['meta'],()=>S.meta.groups.push({id:uid(),name:n,cats:[]}),'Group added');
+  });
+}
+function newCatDialog(gid){
+  openDlg(`<h3>New category</h3><label>Name<input name="n" id="nc-name" required></label><div class="acts"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri" value="save">Add</button></div>`,
+  fd=>{const n=String(fd.get('n')).trim();if(!n)return false;mut(['meta'],()=>S.meta.groups.find(g=>g.id===gid).cats.push({id:uid(),name:n}),'Category added')});
+}
+function availDialog(cid){
+  const r=C.R[V.month]?.rows[cid];const c=catMap().get(cid);if(!r||!c)return;
+  openDlg(`<h3>${esc(c.name)} · ${esc(mName(V.month))}</h3><p style="margin:0">Available: <b>${esc(money(r.av))}</b></p>
+  <label>If this category is overspent<select name="o" id="o-mode"><option value="0" ${r.conf?'':'selected'}>Take it from next month’s Ready to assign</option><option value="1" ${r.conf?'selected':''}>Keep it in this category next month</option></select></label>
+  <p class="note" style="margin:0">This choice carries forward to later months until you change it.</p>
+  <div class="tools">${r.av!==0?`<button class="btn sm" value="zero" formnovalidate>${r.av<0?'Cover the overspending':'Move it all back to Ready to assign'}</button>`:''}<button class="btn sm" value="txs" formnovalidate>View this month’s transactions</button></div>
+  <div class="acts"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri" value="save">Save</button></div>`,
+  (fd,act)=>{
+    if(act==='txs'){V.v='tx';V.acct='';V.cat=cid;V.catMonth=V.month;V.onlyUncat=false;render();return}
+    if(act==='zero'){mut([mid(V.month)],()=>{const M=ensureM(V.month);const nb=(M.b[cid]||0)-r.av;if(nb)M.b[cid]=nb;else delete M.b[cid]},'Budget adjusted');return}
+    const o=fd.get('o')==='1';if(o===r.conf)return;
+    mut([mid(V.month)],()=>{ensureM(V.month).o[cid]=o?1:0},'Overspending setting saved');
+  });
+}
+
+/* ---------- YNAB 4 import ---------- */
+const verP=v=>{const m=String(v||'').match(/([A-Za-z]+)-(\d+)\s*$/);return m?[m[1],+m[2]]:['',0]};
+const nameTs=n=>{const m=String(n).match(/(\d{4})-(\d{2})-(\d{2})T(\d{2})-(\d{2})-(\d{2})/);return m?Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5],+m[6]):0};
+async function readYnabFiles(files){
+  const out=$('#ynOut');const docs=[];let n=0;
+  const list=[...files].filter(f=>/\.(y4backup|yfull|ydiff|zip|json|ynab4)$/i.test(f.name));
+  if(!list.length){out.innerHTML='<div class="res">No YNAB 4 files found in that selection. Look for files ending in .y4backup, .yfull or .ydiff.</div>';return}
+  for(const f of list){
+    n++;out.innerHTML=`<div class="res">Reading ${n} of ${list.length}: ${esc(f.name)}…<div class="prog"><i style="width:${n/list.length*100}%"></i></div></div>`;
+    try{await readOne(f.name,new Uint8Array(await f.arrayBuffer()),docs,nameTs(f.name)||f.lastModified||0)}catch(e){console.warn(f.name,e)}
+  }
+  if(!docs.length){out.innerHTML='<div class="res">Those files couldn’t be read as YNAB 4 data. Try the Budget.yfull file inside the data folders, or a .y4backup.</div>';return}
+  pending=buildFromYnab(docs);out.innerHTML=ynPreview();
+}
+async function readOne(name,bytes,docs,ts){
+  if(bytes[0]===0x50&&bytes[1]===0x4b){
+    if(!window.JSZip)throw new Error('zip support did not load');
+    const z=await JSZip.loadAsync(bytes);
+    for(const e of Object.values(z.files)){if(e.dir||/__MACOSX/.test(e.name))continue;if(/\.(y4backup|yfull|ydiff|json|zip|ynab4)$/i.test(e.name))await readOne(e.name,await e.async('uint8array'),docs,nameTs(e.name)||ts||e.date?.getTime?.()||0)}
+    return;
+  }
+  let txt=new TextDecoder().decode(bytes);if(txt.charCodeAt(0)===0xfeff)txt=txt.slice(1);
+  const t=txt.trimStart();if(t[0]!=='{'&&t[0]!=='[')return;
+  const j=JSON.parse(t);
+  if(j&&(j.transactions||j.accounts||j.masterCategories||j.items))docs.push({name,j,ts});
+}
+function buildFromYnab(docs){
+  const E=new Map();let order=0;
+  const put=(type,e,extra)=>{if(!e||!e.entityId)return;const [dv,v]=verP(e.entityVersion);const k=type+'|'+e.entityId;const o=E.get(k);order++;
+    // same device: higher edit number wins; different devices: the newer backup (processed later) wins
+    if(!o||(o.dv===dv?v>=o.v:true))E.set(k,{type,dv,v,ord:order,e:extra?{...e,...extra}:e})};
+  docs.sort((a,b)=>a.ts-b.ts);
+  let locale='';
+  for(const {j} of docs){
+    if(j.budgetMetaData?.currencyLocale)locale=j.budgetMetaData.currencyLocale;
+    (j.accounts||[]).forEach(e=>put('account',e));
+    (j.payees||[]).forEach(e=>put('payee',e));
+    (j.masterCategories||[]).forEach(mc=>{put('master',mc);(mc.subCategories||[]).forEach(sc=>put('cat',sc,{masterCategoryId:sc.masterCategoryId||mc.entityId}))});
+    (j.transactions||[]).forEach(e=>put('tx',e));
+    (j.monthlyBudgets||[]).forEach(mb=>{const m=String(mb.month||'').slice(0,7);(mb.monthlySubCategoryBudgets||[]).forEach(b=>put('mcb',b,{_m:m}))});
+    (j.items||[]).forEach(it=>{const t=it.entityType;
+      if(t==='account')put('account',it);else if(t==='payee')put('payee',it);else if(t==='masterCategory'){put('master',it);(it.subCategories||[]).forEach(sc=>put('cat',sc,{masterCategoryId:sc.masterCategoryId||it.entityId}))}
+      else if(t==='category')put('cat',it);else if(t==='transaction')put('tx',it);
+      else if(t==='monthlyCategoryBudget'){const m=(String(it.parentMonthlyBudgetId||it.entityId).match(/\d{4}-\d{2}/)||[''])[0];put('mcb',it,{_m:m})}
+      else if(t==='monthlyBudget')(it.monthlySubCategoryBudgets||[]).forEach(b=>put('mcb',b,{_m:String(it.month||'').slice(0,7)}));
+    });
+  }
+  const by=t=>[...E.values()].filter(x=>x.type===t&&!x.e.isTombstone).map(x=>x.e);
+  const tmap={Checking:'checking',Savings:'savings',Cash:'cash',CreditCard:'credit',LineOfCredit:'loc',Paypal:'checking',MerchantAccount:'checking',InvestmentAccount:'invest',Mortgage:'loan',OtherAsset:'asset',OtherLiability:'liability'};
+  const accounts=by('account').sort((a,b)=>(a.sortableIndex||0)-(b.sortableIndex||0)).map(a=>({id:a.entityId,name:a.accountName||'Account',type:tmap[a.accountType]||'checking',off:a.onBudget===false,closed:!!a.hidden}));
+  const P=new Map(by('payee').map(p=>[p.entityId,p.name]));
+  const masters=by('master').sort((a,b)=>(a.sortableIndex||0)-(b.sortableIndex||0));
+  const allNames=new Map([...E.values()].filter(x=>x.type==='cat').map(x=>[x.e.entityId,x.e.name]));
+  const groups=masters.filter(m=>!/__Hidden__/.test(m.entityId)).map(m=>({id:m.entityId,name:m.name||'Group',cats:[]}));
+  const hidG={id:'MasterCategory/__Hidden__',name:'Hidden categories',hidden:true,cats:[]};
+  const GI=new Map(groups.map(g=>[g.id,g]));
+  by('cat').sort((a,b)=>(a.sortableIndex||0)-(b.sortableIndex||0)).forEach(c=>{
+    let g=GI.get(c.masterCategoryId);const hid=/__Hidden__/.test(c.masterCategoryId||'')||!g;
+    (hid?hidG:g).cats.push({id:c.entityId,name:c.name||'Category',...(hid?{hidden:true}:{})});
+  });
+  if(hidG.cats.length)groups.push(hidG);
+  const CS=new Set(groups.flatMap(g=>g.cats.map(c=>c.id)));
+  const mapC=c=>{if(!c)return null;if(/__ImmediateIncome__/.test(c))return 'inc';if(/__DeferredIncome__/.test(c))return 'incn';if(/__Split__/.test(c))return null;return c};
+  const months={};const M=m=>months[m]||(months[m]={t:{},b:{},o:{}});
+  const txs=by('tx');const TI=new Map(txs.map(t=>[t.entityId,t]));const SI=new Map();txs.forEach(t=>(t.subTransactions||[]).forEach(s=>SI.set(s.entityId,t)));const AS=new Set(accounts.map(a=>a.id));
+  let minD='9999',maxD='0000',skipped=0;
+  for(const t of txs){
+    if(!t.date||!AS.has(t.accountId)){skipped++;continue}
+    const d=String(t.date).slice(0,10);const amt=Math.round((+t.amount||0)*100);
+    const cl=t.cleared==='Reconciled'?2:t.cleared==='Cleared'?1:0;
+    const o={d,a:t.accountId,p:P.get(t.payeeId)||'',c:mapC(t.categoryId),m:t.memo||'',v:amt,cl};
+    if(t.transferTransactionId){const other=TI.get(t.transferTransactionId)||SI.get(t.transferTransactionId);if(other&&AS.has(other.accountId)){o.x=other.accountId;if(TI.has(t.transferTransactionId))o.pr=other.entityId;if(!o.p)o.p='Transfer : '+(accounts.find(a=>a.id===other.accountId)?.name||'')}}
+    const subs=(t.subTransactions||[]).filter(s=>!s.isTombstone);
+    if(/__Split__/.test(t.categoryId||'')||subs.length){o.c=null;o.sp=subs.map(s=>{const ot=s.transferTransactionId&&TI.get(s.transferTransactionId);return{c:mapC(s.categoryId),v:Math.round((+s.amount||0)*100),...(s.memo?{m:s.memo}:{}),...(ot&&AS.has(ot.accountId)?{x:ot.accountId}:{})}})}
+    if(o.c&&o.c!=='inc'&&o.c!=='incn'&&!CS.has(o.c)){hidG.cats.push({id:o.c,name:allNames.get(o.c)||'Unknown category',hidden:true});CS.add(o.c);if(!groups.includes(hidG))groups.push(hidG)}
+    if(!o.m)delete o.m;if(!o.x){delete o.x;delete o.pr}
+    M(d.slice(0,7)).t[t.entityId]=o;if(d<minD)minD=d;if(d>maxD)maxD=d;
+  }
+  let mb=0;
+  for(const b of by('mcb')){const m=b._m;if(!/^\d{4}-\d{2}$/.test(m)||!b.categoryId)continue;const v=Math.round((+b.budgeted||0)*100);
+    if(v){M(m).b[b.categoryId]=v;mb++}
+    if(b.overspendingHandling==='Confined')M(m).o[b.categoryId]=1;else if(b.overspendingHandling==='AffectsBuffer')M(m).o[b.categoryId]=0;}
+  const curByLoc={en_US:'USD',en_CA:'CAD',fr_CA:'CAD',en_GB:'GBP',en_AU:'AUD',en_NZ:'NZD',en_IE:'EUR',de_DE:'EUR',fr_FR:'EUR',es_ES:'EUR',it_IT:'EUR',nl_NL:'EUR',de_AT:'EUR',fi_FI:'EUR',pt_PT:'EUR',en_ZA:'ZAR',en_IN:'INR',ja_JP:'JPY',sv_SE:'SEK',nb_NO:'NOK',da_DK:'DKK',de_CH:'CHF',es_MX:'MXN',pt_BR:'BRL',en_SG:'SGD',en_PH:'PHP'};
+  const big=Object.entries(months).filter(([,v])=>JSON.stringify(v).length>240000).map(([m])=>m);
+  return{meta:{v:1,cur:curByLoc[locale]||S.meta?.cur||'USD',accounts,groups,created:today(),importedFrom:'YNAB 4'},months,stats:{files:docs.length,acc:accounts.length,cats:CS.size,tx:txs.length-skipped,minD,maxD,mb,big}};
+}
+function ynPreview(){
+  const s=pending.stats;
+  return `<div class="res"><h3 style="margin-bottom:6px">Ready to import</h3><p style="margin:0 0 8px">${s.files} file${s.files>1?'s':''} combined: <b>${s.tx.toLocaleString()}</b> transactions${s.tx?` from <b>${esc(fDate(s.minD))}</b> to <b>${esc(fDate(s.maxD))}</b>`:''}, ${s.acc} accounts, ${s.cats} categories and ${s.mb.toLocaleString()} monthly budget amounts. Currency: ${esc(pending.meta.cur)} (change it later in Settings).</p>
+  ${s.big.length?`<p class="warn" style="margin:0 0 8px">${s.big.length} month(s) are very large and may not sync: ${s.big.map(esc).join(', ')}.</p>`:''}
+  ${S.meta?'<p class="note" style="margin:0 0 8px">This replaces the budget you have here now, on every device.</p>':''}
+  <div class="tools"><button class="btn pri" data-act="doimport">Import these files</button><button class="btn" data-act="cancelimport">Cancel</button></div></div>`;
+}
+async function commitImport(data,label){
+  if(!canEdit())return;
+  const old=Object.keys(S.months).map(mid);
+  S.meta=data.meta;S.months=data.months;undoStack.length=0;
+  ['meta',...old,...Object.keys(data.months).map(mid)].forEach(markDirty);
+  recompute();V.month=curM();V.v='budget';await saveLocal();render();toast(label+(AUTH?' — syncing to Dropbox':''));scheduleSync(300);
+}
+
+/* ---------- CSV import ---------- */
+function parseCSV(text){
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<text.length;i++){const ch=text[i];
+    if(q){if(ch==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}
+    else if(ch==='"')q=true;else if(ch===','){row.push(f);f=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=ch}
+  if(f||row.length){row.push(f);rows.push(row)}
+  return rows.filter(r=>r.some(x=>x.trim()));
+}
+function normDate(s){s=String(s).trim();let m;
+  if(m=s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/))return m[1]+'-'+pad(+m[2])+'-'+pad(+m[3]);
+  if(m=s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})/)){let y=+m[3];if(y<100)y+=2000;let a=+m[1],b=+m[2];if(a>12)[a,b]=[b,a];return y+'-'+pad(a)+'-'+pad(b)}
+  return null}
+function readCSV(text,acct){
+  const rows=parseCSV(text);if(rows.length<2)return null;
+  const H=rows[0].map(h=>h.trim().toLowerCase());
+  const fi=re=>H.findIndex(h=>re.test(h));
+  const di=fi(/date/),pi=fi(/payee|description|name|merchant|details|narrative/),ai=fi(/^amount|amount$|^amt/),oi=fi(/debit|withdraw|outflow|money out/),ii=fi(/credit|deposit|inflow|money in/),mi=fi(/memo|note|reference/);
+  if(di<0||(ai<0&&oi<0&&ii<0))return{err:'Couldn’t find date and amount columns. Headers found: '+rows[0].join(', ')};
+  const have=new Set();for(const m of Object.values(S.months))for(const t of Object.values(m.t))if(t.a===acct)have.add(t.d+'|'+t.v);
+  const list=[];let dup=0,bad=0;
+  for(const r of rows.slice(1)){const d=normDate(r[di]);if(!d){bad++;continue}
+    let v=0;if(ai>=0){const s=String(r[ai]);v=parseAmt(s);if(/^\s*\(.*\)\s*$/.test(s))v=-Math.abs(v)}else{v=parseAmt(r[ii]||'')-Math.abs(parseAmt(r[oi]||''))}
+    if(!v){bad++;continue}const k=d+'|'+v;if(have.has(k)){dup++;continue}have.add(k);
+    list.push({d,a:acct,p:(pi>=0?r[pi]:'').trim().slice(0,120),c:null,v,cl:1,...(mi>=0&&r[mi]?.trim()?{m:r[mi].trim().slice(0,200)}:{})})}
+  return{list,dup,bad};
+}
+function csvPreview(){const c=csvPending;if(c.err)return `<div class="warn">${esc(c.err)}</div>`;
+  const sign=c.list.reduce((a,t)=>a+t.v,0);
+  return `<p><b>${c.list.length}</b> new transactions (net ${esc(money(sign))}). ${c.dup?c.dup+' already in your budget were skipped. ':''}${c.bad?c.bad+' rows couldn’t be read. ':''}They’ll arrive without categories so you can assign them.</p>${c.list.length?'<div class="tools"><button class="btn pri" data-act="docsv">Add transactions</button><button class="btn" data-act="cancelcsv">Cancel</button></div>':''}`}
+
+/* ---------- backups ---------- */
+const backupJSON=()=>JSON.stringify({app:'Allot',version:1,exported:new Date().toISOString(),meta:S.meta,months:S.months});
+
+/* ---------- events ---------- */
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;V.v=b.dataset.v;if(V.v!=='tx'){V.cat=null;V.onlyUncat=false;V.catMonth=null}V.limit=200;render();scrollTo(0,0)});
+$('#undoBtn').onclick=undo;
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName)&&!$('#dlg').open){e.preventDefault();undo()}});
+const view=$('#view');
+view.addEventListener('click',async e=>{
+  const el=e.target.closest('[data-act]');if(!el||el.tagName==='INPUT')return;const a=el.dataset.act,id=el.dataset.id;
+  if(a==='go'){V.v=el.dataset.v;render()}
+  else if(a==='fresh'){if(!canEdit())return;S.meta=freshMeta();markDirty('meta');recompute();V.v='accounts';render();acctDialog()}
+  else if(a==='mon'){const k=+el.dataset.k;V.month=k?addM(V.month,k):curM();recompute();render()}
+  else if(a==='addgroup')groupDialog();
+  else if(a==='editgroup')groupDialog(id);
+  else if(a==='addcat')newCatDialog(id);
+  else if(a==='editcat')catDialog(id);
+  else if(a==='avail')availDialog(id);
+  else if(a==='catx'){V.v='tx';V.acct='';V.cat=id;V.catMonth=V.month;V.onlyUncat=false;render()}
+  else if(a==='uncat'){V.v='tx';V.acct='';V.cat=null;V.onlyUncat=true;render()}
+  else if(a==='clearf'){V.cat=null;V.onlyUncat=false;V.catMonth=null;render()}
+  else if(a==='copylast'){const p=S.months[addM(V.month,-1)]?.b||{};const cur=S.months[V.month]?.b||{};const add=Object.entries(p).filter(([c])=>!cur[c]);if(!add.length){toast('Nothing to copy — every category already has an amount or last month was empty.');return}mut([mid(V.month)],()=>{const M=ensureM(V.month);add.forEach(([c,v])=>M.b[c]=v)},'Copied '+add.length+' amounts from last month')}
+  else if(a==='newtx')txDialog();
+  else if(a==='edittx'){if(e.target.closest('[data-act=clr]'))return;txDialog(id)}
+  else if(a==='clr'){e.stopPropagation();const m=TXI.get(id);if(!m)return;mut([mid(m)],()=>{const t=S.months[m].t[id];t.cl=t.cl?0:1})}
+  else if(a==='more'){V.limit+=300;render()}
+  else if(a==='addacct')acctDialog();
+  else if(a==='openacct')acctDialog(id);
+  else if(a==='rmonth'){V.rmonth=el.dataset.m;render()}
+  else if(a==='doimport'){const p=pending;pending=null;commitImport({meta:p.meta,months:p.months},'YNAB 4 budget imported')}
+  else if(a==='cancelimport'){pending=null;render()}
+  else if(a==='docsv'){const c=csvPending;csvPending=null;const ms=[...new Set(c.list.map(t=>t.d.slice(0,7)))];mut(ms.map(mid),()=>c.list.forEach(t=>ensureM(t.d.slice(0,7)).t[uid()]=t),c.list.length+' transactions added');}
+  else if(a==='cancelcsv'){csvPending=null;render()}
+  else if(a==='dlbackup'){const name='Your Budget backup '+today()+'.json',blob=new Blob([backupJSON()],{type:'application/json'});
+    try{const f=new File([blob],name,{type:'application/json'});if(/iPhone|iPad|Android/.test(navigator.userAgent)&&navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(err){if(err?.name==='AbortError')return}
+    const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=name;document.body.append(l);l.click();setTimeout(()=>{URL.revokeObjectURL(u);l.remove()},2000)}
+  else if(a==='dbxconnect')startConnect(false);
+  else if(a==='dbxcode')startConnect(true);
+  else if(a==='dbxsync'){syncErr='';sync()}
+  else if(a==='newkey')openDlg(`<h3>Use a different app key</h3><p style="margin:0">Copy the <b>App key</b> (not the App secret) from your Dropbox app’s Settings page at dropbox.com/developers/apps.</p><label>App key<input name="k" id="nk-in" autocomplete="off" autocapitalize="off" spellcheck="false" required></label><div class="acts"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri" value="ok">Save key</button></div>`,fd=>{const v=String(fd.get('k')||'').trim();if(!/^[a-z0-9]{8,30}$/i.test(v)){toast('That doesn’t look like a Dropbox app key.');return false}localKey=v;IDB.set('appkey',v);IDB.del('pkce');connErr='';render();toast('App key saved. Click Connect Dropbox.')});
+  else if(a==='dbxreset')confirmDlg('Reset the Dropbox connection?','This forgets the Dropbox sign-in on this device so you can connect fresh. Your budget stays on this device and in Dropbox.','Reset',async()=>{AUTH=null;connErr='';syncErr='';SY={rev:null,last:0,linked:false};await IDB.del('auth');await IDB.del('pkce');await IDB.set('sync',SY);render();toast('Connection reset. Click Connect Dropbox to start again.')});
+  else if(a==='dbxoff')confirmDlg('Disconnect Dropbox?','This device stops syncing. Your budget stays here and in Dropbox.','Disconnect',disconnect);
+  else if(a==='savekey'){const v=$('#keyIn').value.trim();if(!/^[a-z0-9]{8,30}$/i.test(v)){toast('That doesn’t look like a Dropbox app key.');return}localKey=v;await IDB.set('appkey',v);render();toast('App key saved on this device.')}
+  else if(a==='cpbackup'){try{await navigator.clipboard.writeText(backupJSON());toast('Backup copied. Paste it into a note or file to keep it.')}catch{toast('Couldn’t copy here.')}}
+  else if(a==='erase'){confirmDlg('Erase your budget?','This removes every account, category and transaction on this device and, if connected, in Dropbox. It can’t be undone.','Erase everything',()=>{if(!canEdit())return;const ids=Object.keys(S.months).map(mid);S.months={};S.meta=null;['meta',...ids].forEach(markDirty);undoStack.length=0;recompute();V.v='budget';saveLocal();render();scheduleSync(300)},true)}
+});
+view.addEventListener('change',async e=>{
+  const t=e.target;
+  if(t.dataset.cat){const c=t.dataset.cat,v=parseAmt(t.value);const old=S.months[V.month]?.b?.[c]||0;if(v===old){t.value=v?plain(v):'';return}
+    mut([mid(V.month)],()=>{const M=ensureM(V.month);if(v)M.b[c]=v;else delete M.b[c]});return}
+  if(t.dataset.act==='hid'){V.showHidden=t.checked;render();return}
+  if(t.id==='fAcct'){V.acct=t.value;V.limit=200;render();return}
+  if(t.id==='curSel'){mut(['meta'],()=>S.meta.cur=t.value,'Currency changed');return}
+  if(t.id==='ynFiles'||t.id==='ynDir'){if(t.files?.length)await readYnabFiles(t.files);t.value='';return}
+  if(t.id==='csvFile'&&t.files?.[0]){const txt=await t.files[0].text();csvPending=readCSV(txt,$('#csvAcct').value)||{err:'That file looks empty.'};$('#csvOut').innerHTML=csvPreview();t.value='';return}
+  if(t.id==='rsFile'&&t.files?.[0]){try{const j=JSON.parse(await t.files[0].text());if(j.docs&&!j.months){j.meta=j.docs.meta;j.months={};for(const [k,d] of Object.entries(j.docs))if(k.startsWith('m_')&&d)j.months[k.slice(2)]=d}if(!j.meta||!j.months)throw 0;confirmDlg('Restore this backup?','Backup from '+(j.exported?new Date(j.exported).toLocaleString():'an earlier date')+'. '+'It replaces the budget on this device'+(AUTH?' and in Dropbox':'')+'.','Restore',()=>commitImport({meta:j.meta,months:j.months},'Backup restored'))}catch{toast('That isn’t a backup file from this app.')}t.value='';return}
+});
+let qT=0;
+view.addEventListener('input',e=>{if(e.target.id==='fQ'){clearTimeout(qT);const v=e.target.value;qT=setTimeout(()=>{V.q=v;V.limit=200;const pos=e.target.selectionStart;render();const n=$('#fQ');if(n){n.focus();n.setSelectionRange(pos,pos)}},250)}});
+view.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.cat){e.preventDefault();const ins=[...view.querySelectorAll('input[data-cat]')];const i=ins.indexOf(e.target);e.target.blur();(ins[i+1]&&$('#'+CSS.escape(ins[i+1].id)))?.focus()}});
+addEventListener('beforeunload',e=>{if(localChanged){saveLocal()}});
+
+boot();
+}
+</script>
+</body>
+</html>

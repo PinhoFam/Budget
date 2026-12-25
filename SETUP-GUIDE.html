@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Budget setup guide</title>
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#0b0b0b,#e6f3ec);--bg:light-dark(#fff,#04140d);--em:#00a86b;--emi:light-dark(#00754a,#3fd49a);--mute:light-dark(#5b6862,#97b0a4);--card:light-dark(#f4f7f5,#0a2219);--pink:light-dark(#ffd6e0,#4a1f2a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+main{max-width:780px;margin:0 auto;padding:28px 18px 70px}
+header{display:flex;gap:16px;align-items:center;margin-bottom:6px}header img{width:72px;height:72px;border-radius:16px}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.08;margin:0}h2{font-size:24px;margin:40px 0 8px;padding-top:14px;border-top:2px solid var(--ink)}h3{font-size:18px;margin:22px 0 4px}
+.lead{font-size:19px;margin-top:12px}.box{background:var(--card);border-radius:10px;padding:14px 18px;margin:14px 0}.warn{background:var(--pink)}
+ol li,ul li{margin:7px 0}code{background:var(--card);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0}
+.path a{border:2px solid var(--ink);border-radius:10px;padding:12px 14px;color:inherit;text-decoration:none;display:block}
+.path b{display:block;color:var(--emi);font-size:13px}.path span{font-weight:600}
+.t{font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body><main>
+<header><img src="icons/icon-192.png" alt=""><h1>Setting up Your Budget</h1></header>
+<p class="lead">Your budget is saved in your own Dropbox, so it stays the same on your computer and your phone. Setup happens once and takes about 20–30 minutes. After that, you just open the app.</p>
+
+<div class="path">
+<a href="#dropbox"><b>Part 1 · everyone</b><span>Get a Dropbox app key</span></a>
+<a href="#computer"><b>Part 2 · computer</b><span>Use it on Windows or Mac</span></a>
+<a href="#phone"><b>Part 3 · iPhone (optional)</b><span>Put it online and add it to your home screen</span></a>
+<a href="#family"><b>Part 4 · sharing</b><span>Let family members use it</span></a>
+</div>
+
+<div class="box"><b>Did someone send you this app?</b> Then it's already set up. Skip Part 1 and go straight to <a href="#computer">Part 2</a>. You only need your own Dropbox account (the free one is fine).</div>
+<div class="box"><b>Before you start:</b> have a Dropbox account (the free one is fine), and use <b>Chrome</b> or <b>Edge</b> on your computer. Unzip <code>Your-Budget-app.zip</code> into your <b>Documents</b> folder, not into Dropbox. You'll get a folder called <b>Your Budget</b>.</div>
+
+<h2 id="dropbox">Part 1 — Get a Dropbox app key</h2>
+<p>Only the person setting the app up for the first time does this part. The key lets the app ask Dropbox for permission to save your budget. You do it once, even if your whole family uses the app.</p>
+<ol>
+<li>Go to <b>dropbox.com/developers/apps</b> and sign in with your Dropbox account.<br><span class="t">If Dropbox asks you to verify your email first, open the email Dropbox sent you, click the link, then come back.</span></li>
+<li>Click <b>Create app</b>.</li>
+<li>Choose <b>Scoped access</b>, then <b>App folder</b>.</li>
+<li>Name it, for example <code>Your Budget Smith</code>. <span class="t">Names must be unique across Dropbox and can't contain the word "Dropbox". If it's taken, add a word or numbers.</span> Click <b>Create app</b>.</li>
+<li>Click the <b>Permissions</b> tab. Tick <code>files.metadata.read</code>, <code>files.content.write</code> and <code>files.content.read</code>. Scroll down and click <b>Submit</b>. <span class="t">Nothing is saved until you click Submit.</span></li>
+<li>Click the <b>Settings</b> tab:
+  <ul>
+  <li>Copy the <b>App key</b>, a short mix of letters and numbers. You don't need the App secret.</li>
+  <li>Check that <b>Allow public clients (Implicit Grant &amp; PKCE)</b> says <b>Allow</b>.</li>
+  <li>If family members will use their own Dropbox accounts, click <b>Enable additional users</b>.</li>
+  </ul></li>
+<li>Keep the App key handy. You'll paste it into the app in Part 2, so there's no file to edit.</li>
+</ol>
+
+<h2 id="computer">Part 2 — Use it on your computer</h2>
+<p>No website is needed for this part.</p>
+<ol>
+<li>In the <b>Your Budget</b> folder, right-click <code>index.html</code> and choose <b>Open with › Google Chrome</b> or <b>Microsoft Edge</b>.</li>
+<li>Bookmark the page, so you can open it the same way every time.</li>
+<li>Click <b>Settings</b> at the top.<br><b>If you see a box that says “Sync needs a Dropbox app key”:</b> paste the App key from Part 1 into it and click <b>Save key</b>. If you see a <b>Connect Dropbox</b> button instead, the key is already built in, so go to the next step.</li>
+<li>Click <b>Connect Dropbox</b>. A box opens:
+  <ol type="a">
+  <li>Click <b>Open Dropbox sign-in</b>. Dropbox opens in a new tab.</li>
+  <li>Click <b>Allow</b>. Dropbox shows <b>Access Code Generated</b> and a code.</li>
+  <li><b>Triple-click</b> the code so the whole thing is selected (it's about 40 characters, often with dashes), copy it, switch back to the Your Budget tab, paste it, and click <b>Connect</b>. Double-clicking only selects part of it.</li>
+  </ol>
+  The chip at the top changes to <b>Synced</b>.</li>
+<li><b>Bring in your YNAB 4 history:</b> click <b>Import</b>, then <b>Choose .ynab4 folder</b> (your budget folder, usually in Documents › YNAB), or <b>Choose backup files</b> and select all your <code>.y4backup</code> files. Check the summary and click <b>Import these files</b>. It uploads to Dropbox by itself.</li>
+</ol>
+<div class="box">Keep the <b>Your Budget</b> folder where it is once you've started. The app also keeps a copy of your budget in the browser, and that copy is tied to the folder's location. If you ever move it, just connect Dropbox again and your budget comes back.</div>
+
+<h2 id="phone">Part 3 — Put it on your iPhone</h2>
+<p>An iPhone can only add a home-screen app from a web address, so the folder needs to be online. GitHub Pages is free and has no time limit.</p>
+<h3>A. Put the folder online with GitHub Pages</h3>
+<ol>
+<li>Create a free account at <b>github.com</b>.</li>
+<li>Click <b>+</b> (top right) › <b>New repository</b>. Name it <code>budget</code>, choose <b>Public</b>, and click <b>Create repository</b>.</li>
+<li>On the next page, click <b>uploading an existing file</b>. Open your <b>Your Budget</b> folder, select <b>everything inside it</b> (including the <code>icons</code> folder), and drag it all onto the page. Click <b>Commit changes</b>.</li>
+<li>Go to the repository's <b>Settings</b> › <b>Pages</b>. Under <b>Build and deployment</b>, set Source to <b>Deploy from a branch</b>, Branch to <b>main</b> and <b>/ (root)</b>, then click <b>Save</b>.</li>
+<li>Wait a minute or two and refresh. GitHub shows your address, like <code>https://yourname.github.io/budget/</code>.</li>
+</ol>
+<p class="t">The site only holds the app's files. Budget numbers never go there; they go straight between each device and Dropbox. The app key in <code>config.js</code> is fine to be public, because it only identifies the app and can't open anyone's Dropbox.</p>
+<h3>B. Tell Dropbox about the address</h3>
+<ol>
+<li>Back on your Dropbox app's <b>Settings</b> tab, find <b>OAuth 2 › Redirect URIs</b>.</li>
+<li>Add your address, for example <code>https://yourname.github.io/budget/</code>, and click <b>Add</b>. Then add the same address ending in <code>index.html</code>: <code>https://yourname.github.io/budget/index.html</code>.</li>
+</ol>
+<h3>C. Add it to your iPhone</h3>
+<ol>
+<li>Open your address in <b>Safari</b>, not Chrome.</li>
+<li>Tap the <b>Share</b> button, then <b>Add to Home Screen</b>, then <b>Add</b>. The dog icon appears on your home screen.</li>
+<li>Open it from that icon, then go to <b>Settings › Connect Dropbox</b>, sign in and tap <b>Allow</b>. Your budget appears.</li>
+<li>If the sign-in doesn't come back to the app, use <b>Connect with a code instead</b>. Copy the code Dropbox shows and paste it in.</li>
+</ol>
+<p class="t">Prefer another host? Netlify (app.netlify.com/drop) and Cloudflare Pages also work: upload the folder there, then add that address in step B instead.</p>
+
+<h2 id="family">Part 4 — Share with family</h2>
+<ul>
+<li><b>Their own private budget:</b> send them your web address from Part 3, or a zip with your key built in (see the last section). They connect <b>their own</b> Dropbox account, and nobody else has to make a Dropbox app.</li>
+<li><b>One shared budget</b> (for example a couple): both people connect the <b>same</b> Dropbox account.</li>
+<li>If you only send the plain zip, they can paste your App key into the Settings box once instead. The key isn't a password; it only identifies the app.</li>
+</ul>
+
+<h2>If something goes wrong</h2>
+<ul>
+<li><b>"Sync needs a Dropbox app key" box:</b> paste the App key into it and click <b>Save key</b>. If you edited <code>config.js</code> and still see this, the file has a typo. See the last section.</li>
+<li><b>Dropbox shows an error page instead of a code:</b> the key doesn't match your Dropbox app's <b>App key</b>, or "Allow public clients" is off.</li>
+<li><b>"Invalid code" or "already used or has expired":</b> codes work once and expire within minutes. Click <b>Connect Dropbox</b> › <b>Open Dropbox sign-in</b> once more and paste the new code right away.</li>
+<li><b>Stuck, or something feels off:</b> Settings › <b>Reset Dropbox connection</b>, then connect again. Your budget is safe in Dropbox.</li>
+<li><b>Empty budget on a device:</b> connect Dropbox there and choose <b>Use the budget in Dropbox</b> if asked.</li>
+<li><b>Undo a big mistake:</b> Dropbox keeps earlier versions of <code>allot-budget.json</code> in <b>Apps › your app's name</b>. Right-click the file › <b>Version history</b>. The app's <b>Import › Download backup</b> also saves a copy any time.</li>
+</ul>
+
+<h2 id="config">Optional: build your key into the app for sharing</h2>
+<p>Only do this if you want to send the app to others with your key already inside, so they never see the key box. It means editing one small text file, <code>config.js</code>. Follow these steps exactly.</p>
+<h3>On Windows</h3>
+<ol>
+<li>Open the <b>Your Budget</b> folder. Right-click <code>config.js</code> › <b>Open with</b> › <b>Notepad</b>.<br><span class="t">Use Notepad, not WordPad or Word. Those add hidden formatting and won't save the file correctly. If Notepad isn't listed, choose "Choose another app" and pick Notepad.</span></li>
+<li>Press <b>Ctrl+A</b>, then <b>Delete</b>, so the file is empty.</li>
+<li>Type or paste exactly this, with your key between the first pair of quotes and your Dropbox app folder name between the second:
+<pre style="background:var(--card);padding:12px;border-radius:8px;overflow-x:auto"><code style="background:none">window.ALLOT_CONFIG = {
+  dropboxAppKey: "your-app-key",
+  dropboxFolderName: "Your app folder name"
+};</code></pre>
+Check: there's a comma after the first line in the middle, the last line is <code>};</code>, and every quote is a straight <code>"</code>.</li>
+<li>Press <b>Ctrl+S</b> to save. If a <b>Save As</b> window appears instead:
+  <ul><li><b>File name:</b> <code>config.js</code></li>
+  <li><b>Save as type:</b> <b>All files (*.*)</b>. This matters: with "Text documents" selected, Notepad saves it as <code>config.js.txt</code>, which the app can't find.</li>
+  <li><b>Encoding:</b> <b>UTF-8</b></li>
+  <li>Save it in the <b>Your Budget</b> folder. Click <b>Yes</b> to replace the old file.</li></ul></li>
+<li>Check it worked: open <code>index.html</code> › <b>Settings</b>. You should see <b>Connect Dropbox</b>, not the key box.</li>
+</ol>
+<h3>On a Mac</h3>
+<ol>
+<li>Right-click <code>config.js</code> › <b>Open With</b> › <b>TextEdit</b>.</li>
+<li>In TextEdit's menu choose <b>Format › Make Plain Text</b> if it's there. Then go to <b>Edit › Substitutions</b> and untick <b>Smart Quotes</b>, so your quotes stay straight.</li>
+<li>Replace everything with the text above, then press <b>Cmd+S</b>. If it asks, keep the name <code>config.js</code> and choose <b>Use .js</b>.</li>
+</ol>
+<h3>Then share it</h3>
+<p>Right-click the <b>Your Budget</b> folder › <b>Send to › Compressed (zipped) folder</b> (Mac: <b>Compress</b>). Send that zip to family by email or a shared drive.</p>
+</main></body></html>
