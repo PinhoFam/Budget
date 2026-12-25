@@ -240,7 +240,7 @@ const IDB={d:null,
   async del(k){const d=await this.open();return new Promise(res=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').delete(k);t.oncomplete=()=>res();t.onerror=()=>res()})}
 };
 let stamps={},changeSeq=0,localChanged=false,saveT=0;
-function markDirty(id){stamps[id]=Date.now();changeSeq++;localChanged=true;clearTimeout(saveT);saveT=setTimeout(saveLocal,250);scheduleSync(2500);status()}
+function markDirty(id){stamps[id]=Date.now();changeSeq++;localChanged=true;clearTimeout(saveT);saveT=setTimeout(saveLocal,250);scheduleSync(1000);status()}
 async function saveLocal(){clearTimeout(saveT);try{await IDB.set('state',{meta:S.meta,months:S.months,stamps,pending:localChanged})}catch(e){toast('Couldn’t save on this device ('+(e?.name||'storage error')+').')}}
 
 /* ---------- Dropbox sync ---------- */
@@ -495,8 +495,13 @@ async function boot(){
   else if(q.get('error')){history.replaceState(null,'',redirectUri());toast('Dropbox connection was cancelled.')}
   if(AUTH||DIR)sync();
   addEventListener('online',()=>{syncErr='';sync()});
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync();else if(localChanged)saveLocal()});
-  setInterval(()=>{if(document.visibilityState==='visible'&&(AUTH||DIR)&&!syncing)sync()},DIR?15000:60000);
+  // Leaving the app (home button, app switcher, locking the phone, closing the tab): save to Dropbox right away.
+  const leaving=()=>{if(!localChanged)return;saveLocal();clearTimeout(syncT);if(AUTH||DIR)sync()};
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){clearTimeout(syncT);sync()}else leaving()});
+  addEventListener('pagehide',leaving);
+  addEventListener('focus',()=>{if(!syncing&&(AUTH||DIR))sync()});
+  // While open: check for changes from your other devices.
+  setInterval(()=>{if(document.visibilityState==='visible'&&(AUTH||DIR)&&!syncing)sync()},DIR?15000:30000);
   setInterval(status,30000);
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
