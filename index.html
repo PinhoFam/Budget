@@ -47,7 +47,7 @@ nav.tabs{display:flex;gap:4px;padding:0 max(16px,calc((100% - 1240px)/2));border
 nav.tabs .sm-l{display:none}nav.tabs button{min-height:48px;padding:0 14px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
 nav.tabs button[aria-current=page]{color:var(--ink);border-color:var(--em)}
 main{max-width:1272px;margin:0 auto;padding:20px 16px 110px}
-@media(max-width:720px){nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--bg);border-top:2px solid var(--ink);border-bottom:0;justify-content:space-around;padding:0 4px env(safe-area-inset-bottom)}nav.tabs button{flex:1;padding:0 2px;font-size:13px;border-bottom:0;border-top:3px solid transparent}nav.tabs button[aria-current=page]{border-top-color:var(--em)}nav.tabs .sm-l{display:inline}nav.tabs .lg-l{display:none}.top .hide-s{display:none}.top{flex-wrap:nowrap;gap:8px}.brand{font-size:19px;gap:6px;flex:none}.brand img{width:42px!important;height:42px!important;border-radius:10px!important}.top .chip{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}.top .btn.sm{flex:none;padding:0 10px}}
+@media(max-width:720px){nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--bg);border-top:2px solid var(--ink);border-bottom:0;justify-content:space-around;padding:0 4px env(safe-area-inset-bottom)}nav.tabs button{flex:1;padding:0 2px;font-size:13px;border-bottom:0;border-top:3px solid transparent}nav.tabs button[aria-current=page]{border-top-color:var(--em)}nav.tabs .sm-l{display:inline}nav.tabs .lg-l{display:none}nav.tabs .desk-only{display:none}.top .hide-s{display:none}.top{flex-wrap:nowrap;gap:8px}.brand{font-size:19px;gap:6px;flex:none}.brand img{width:42px!important;height:42px!important;border-radius:10px!important}.top .chip{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}.top .btn.sm{flex:none;padding:0 10px}}
 </style>
 <header class="top">
   <div class="brand"><img src="logo-96.png" alt="" width="52" height="52" class="zoom tl" style="border-radius:12px;display:block">Your Budget</div>
@@ -61,6 +61,7 @@ main{max-width:1272px;margin:0 auto;padding:20px 16px 110px}
   <button data-v="tx"><span class="lg-l">Transactions</span><span class="sm-l">Register</span></button>
   <button data-v="accounts">Accounts</button>
   <button data-v="reports">Reports</button>
+  <button data-v="payees" class="desk-only">Payees</button>
   <button data-v="import">Import</button>
   <button data-v="settings">Settings</button>
 </nav>
@@ -108,6 +109,39 @@ dialog .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin
 .cb{display:flex!important;grid-template-columns:none;align-items:center;gap:8px;flex-direction:row}
 .cb input{width:20px;height:20px}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;display:flex;gap:12px;align-items:center;z-index:50;max-width:calc(100% - 24px)}
+#dlg .pa-wrap{position:relative;display:block}#dlg .pa-wrap input{width:100%}
+.pa-list{position:absolute;left:0;right:0;top:100%;z-index:60;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:290px;overflow:auto;margin-top:2px}
+.pa-o{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;min-height:44px;align-items:center;cursor:pointer;font-weight:400}.pa-o .note{font-size:13px;text-align:right}.pa-o.on,.pa-o:hover{background:var(--card)}
+.pa-hid{background:#fff4d6;color:#5a4300;border-radius:8px;padding:8px 10px}.pa-hid.flash{outline:2px solid #e0a800}
+.pb-add{position:fixed;left:14px;right:14px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:15;min-height:56px;border-radius:14px;background:var(--em);color:#fff;font-size:20px;font-weight:600;box-shadow:0 6px 18px rgb(0 0 0 / .22);display:flex;align-items:center;justify-content:center;gap:10px}
+.pb-add i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2.5px solid #fff;font-style:normal;font-size:20px;line-height:1}
+.pb-add small{display:block;font-size:12px;font-weight:500;opacity:.9;line-height:1.1}.pb-add span{text-align:left;line-height:1.15}
+.dlay{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}#view.has-sb{max-width:1580px}
+.sb{position:sticky;top:12px;overflow-x:hidden;display:flex;flex-direction:column;gap:2px;border:2px solid var(--ink);border-radius:12px;padding:8px;max-height:calc(100vh - 24px);overflow:auto;background:var(--bg)}
+.sb button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;border-radius:8px;padding:7px 10px;min-height:38px}
+.sb button span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sb button b{flex:none;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.sb button:hover{background:var(--card)}.sb button.on{background:var(--ink);color:var(--bg)}.sb button.on b{color:inherit}
+.sb .sb-top{font-weight:700;font-size:17px}.sb-sec{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+.sb .sb-h{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.03em;min-height:32px}.sb .sb-a{padding-left:18px;font-size:14px}.sb .sb-h span{white-space:normal}
+.sb .neg{color:var(--pinki)}.sb .on .neg{color:#ffb3c8}.sb .sb-add{margin-top:8px;justify-content:center}
+@media(max-width:999px){.dlay{display:block}.dlay>.sb{display:none}}
+.pa-top,.pr-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}.pa-top h2{font-size:26px}.pr-top h2{flex:1;text-align:center;font-size:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pa-h{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;background:color-mix(in srgb,var(--em) 12%,var(--bg));margin:10px -16px 0;padding:10px 16px;font-size:13px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--mute)}
+.pa-h small{display:block;text-transform:none;font-weight:500;letter-spacing:0}.pa-h .neg{color:var(--pinki)}
+.pa-row{display:flex;align-items:center;gap:8px;width:100%;min-height:54px;border-bottom:1px solid var(--line);text-align:left;padding:6px 0}.pa-row>span{flex:1;font-weight:600;font-size:17px;overflow-wrap:anywhere}.pa-row i{font-style:normal;color:var(--mute);font-size:22px}
+.pa-all>span{font-weight:800}.pill2{font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap;font-variant-numeric:tabular-nums}.pill2.neg{background:var(--pink);color:var(--pinki)}
+.bst{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:12px;overflow:hidden;margin:0 0 12px}
+.bst>div{padding:8px 12px;display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}.bst>div+div{border-left:1px solid var(--line)}
+.bst b{font-size:18px;text-transform:none;letter-spacing:0;font-variant-numeric:tabular-nums}.bst .pos{color:var(--emi)}.bst .neg{color:var(--pinki)}
+.bst .wk{grid-column:1/-1;flex-direction:row;justify-content:space-between;background:var(--em);color:#fff;border-left:0!important;padding:10px 14px;font-size:14px}.bst .wk b{font-size:28px;color:#fff}.bst .wk.neg{background:var(--pinki)}
+@media(min-width:601px){.bst{grid-template-columns:1fr 1fr 1.5fr;max-width:820px}.bst .wk{grid-column:auto;border-left:1px solid var(--line)!important;gap:10px}.bst .wk b{font-size:24px}.bst .wk span{white-space:nowrap}}
+.pr-tools{display:flex;gap:6px;margin:0 0 8px;flex-wrap:wrap}.pr-tools input{flex:1 1 140px;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.pr-d{background:color-mix(in srgb,var(--em) 12%,var(--bg));margin:0 -16px;padding:6px 16px;font-weight:700;font-size:15px}
+.pr-r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"c p v" "c s s";column-gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.pr-r .cl{grid-area:c;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);font-size:12px;font-weight:700;color:var(--mute);display:grid;place-items:center;line-height:1}.pr-r .cl.on{background:var(--em);border-color:var(--em);color:#fff}.pr-r .cl.rec{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pr-r .p{grid-area:p;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pr-r b{grid-area:v;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}.pr-r .pos{color:var(--emi)}.pr-r .neg{color:var(--pinki)}
+.pr-r .s{grid-area:s;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pr-r .s.nc{color:var(--pinki)}
+body:has(.pb-add) .toast{bottom:calc(132px + env(safe-area-inset-bottom))}
 .toast button{color:var(--em);font-weight:700;min-height:36px}
 </style>
 <dialog id="dlg"><form id="dlgf"></form></dialog>
@@ -253,7 +287,7 @@ const appKey=()=>localKey||((window.ALLOT_CONFIG&&window.ALLOT_CONFIG.dropboxApp
 function scheduleSync(ms){clearTimeout(syncT);if(AUTH||DIR)syncT=setTimeout(sync,ms)}
 const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const redirectUri=()=>location.origin+location.pathname;
-async function startConnect(useCode){
+async function startConnect(useCode,forceAccount){
   if(location.protocol==='file:')useCode=true; // Dropbox can't send the sign-in back to a file on the computer
   const key=appKey();if(!key){toast('Add your Dropbox app key first — see Settings.');return}
   if(!window.crypto?.subtle){toast('Open the app from its https:// web address to connect Dropbox.');return}
@@ -266,6 +300,7 @@ async function startConnect(useCode){
   const ch=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ver)));
   const p=new URLSearchParams({client_id:key,response_type:'code',code_challenge:ch,code_challenge_method:'S256',token_access_type:'offline'});
   if(!useCode){p.set('redirect_uri',redirectUri());p.set('state',st)}
+  if(forceAccount)p.set('force_reauthentication','true');
   const url='https://www.dropbox.com/oauth2/authorize?'+p;
   if(useCode)codeDialog(url);else location.href=url;
 }
@@ -299,6 +334,8 @@ async function finishConnect(code,useCode){
     try{const a=await fetch('https://api.dropboxapi.com/2/users/get_current_account',{method:'POST',headers:{Authorization:'Bearer '+AUTH.access,'Content-Type':'application/json'},body:'null'});if(a.ok){const aj=await a.json();AUTH.name=aj.name?.display_name||'';AUTH.email=aj.email||''}}catch{}
     await IDB.set('auth',AUTH);await IDB.del('pkce');lostConn=false;await IDB.del('lost');
     SY={rev:null,last:0,linked:false};await IDB.set('sync',SY);
+    const mv=await IDB.get('move').catch(()=>null);
+    if(mv){await finishMove(mv);V.v='settings';render();sync();return}
     toast('Dropbox connected');V.v='settings';render();sync();
   }catch(e){const m=String(e?.message||'');toast(/fetch|network/i.test(m)?'Couldn’t reach Dropbox. Check your internet connection and try again.':m||'Couldn’t connect to Dropbox.');connErr=m;if(V.v==='settings')render()}
 }
@@ -350,8 +387,46 @@ function linkChoice(remote){
 let DIR=null,dirPerm='',FSY={mtime:0,linked:false};
 const FOLDER_OK=typeof window.showDirectoryPicker==='function';
 const FILE_NAME='allot-budget.json';
+/* ---------- Move to a different Dropbox account ---------- */
+function receiptNames(){const out=new Set();for(const m of Object.values(S.months))for(const t of Object.values(m.t||{}))if(t.rc)out.add(t.rc);return [...out]}
+async function moveDialog(){
+  const names=receiptNames();
+  openDlg(`<h3>Move to a different Dropbox account</h3>
+  <p style="margin:0">This copies your budget${names.length?` and ${names.length} receipt photo${names.length===1?'':'s'}`:''} into another Dropbox account, then switches this device to it. The old account keeps its copy until you delete it.</p>
+  <ol style="margin:0;padding-left:20px"><li>Keep this app open while it collects your receipts.</li><li>Dropbox asks you to sign in. Use the <b>new</b> account.</li><li>Afterwards, connect your other devices to the new account too.</li></ol>
+  <div id="mv-prog"></div>
+  <div class="acts"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri" value="go">Start the move</button></div>`,
+  (fd,act)=>{if(act!=='go')return;startMove();return false});
+}
+async function startMove(){
+  const box=$('#mv-prog'),names=receiptNames();let got=0,missing=0;
+  const show=t=>{if(box)box.innerHTML=`<p class="note" style="margin:0">${t}</p>`};
+  if(localChanged&&(AUTH||DIR)){show('Saving your latest changes to the old account first…');await sync()}
+  for(const n of names){show(`Collecting receipts… ${got+missing+1} of ${names.length}`);const b=await RC.get(n);b?got++:missing++}
+  await IDB.set('move',{t:Date.now(),from:AUTH?.email||DIR?.name||'',receipts:names});
+  if(missing)toast(missing+' receipt photo'+(missing===1?'':'s')+' couldn’t be collected and won’t move.');
+  // forget the old account on this device, keep the budget
+  AUTH=null;DIR=null;dirPerm='';SY={rev:null,last:0,linked:false};FSY={mtime:0,linked:false};
+  await IDB.del('auth');await IDB.del('dir');await IDB.del('pkce');await IDB.set('sync',SY);await IDB.set('fsync',FSY);
+  localChanged=true;changeSeq++;for(const id of ['meta',...Object.keys(S.months).map(mid)])stamps[id]=Date.now();await saveLocal();
+  closeDlg();
+  if(FOLDER_OK&&location.protocol==='file:'){
+    openDlg(`<h3>Connect the new Dropbox</h3><p style="margin:0">Choose how this computer reaches the <b>new</b> account.</p>
+      <div class="acts" style="flex-direction:column;align-items:stretch"><button class="btn pri" value="signin">Sign in to the new Dropbox</button><button class="btn" value="folder">Use the new account’s Dropbox folder on this computer</button></div>
+      <p class="note" style="margin:0">Use the folder only if the Dropbox program here is already signed in to the new account.</p>`,
+      (fd,act)=>{if(act==='folder')setTimeout(chooseFolder,60);else setTimeout(()=>startConnect(true,true),60)});
+  }else startConnect(false,true);
+}
+async function finishMove(mv){
+  const cached=[];for(const n of (mv.receipts||[]))if(await IDB.get('rc:'+n).catch(()=>null))cached.push(n);
+  await IDB.set('rcq',cached);await IDB.del('move');
+  SY.linked=true;FSY.linked=true;   // this device's budget is the one being moved
+  localChanged=true;changeSeq++;await saveLocal();
+  toast('Moving your budget'+(cached.length?' and '+cached.length+' receipts':'')+' to the new Dropbox…');
+}
 async function useFolder(h,silent){
   DIR=h;FSY={mtime:0,linked:false};
+  const mv=await IDB.get('move').catch(()=>null);if(mv){await finishMove(mv);FSY.linked=true}
   try{await IDB.set('dir',h);await IDB.set('fsync',FSY)}catch{}
   dirPerm=await folderPerm(false);
   if(!silent)toast('Using your Dropbox folder: '+h.name);
@@ -506,6 +581,7 @@ async function boot(){
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 window.allotUseFolder=h=>useFolder(h,true);
+let wasPhone=matchMedia('(max-width:600px)').matches;addEventListener('resize',()=>{const p=matchMedia('(max-width:600px)').matches;if(p!==wasPhone)softRender();wasPhone=p});
 let installEvt=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;const b=$('#installBtn');b.hidden=false;b.onclick=async()=>{installEvt.prompt();await installEvt.userChoice.catch(()=>{});installEvt=null;b.hidden=true}});
 
@@ -613,18 +689,20 @@ async function scanReceipt(file){
   }catch(e){if(!cancelled){$('#dlg').close();toast(e?.message||'Couldn’t read that receipt. You can still add the transaction yourself.')}}
 }
 
+function payeeStats(){const st=new Map(),hp=new Set(S.meta?.hp||[]);for(const m of Object.values(S.months))for(const t of Object.values(m.t||{})){if(!t.p||t.x)continue;let i=st.get(t.p);if(!i){i={p:t.p,n:0,last:'',c:null,cd:'',hidden:hp.has(t.p)};st.set(t.p,i)}i.n++;if(t.d>i.last)i.last=t.d;if(t.c&&t.d>=i.cd){i.c=t.c;i.cd=t.d}}for(const p of hp)if(!st.has(p))st.set(p,{p,n:0,last:'',c:null,cd:'',hidden:true});return st}
+function catNameOf(c){if(!c)return '';if(c==='inc')return 'Income this month';if(c==='incn')return 'Income next month';const k=catMap().get(c);return k?cleanName(k.name):''}
 function vPayees(){
   const hp=new Set(S.meta.hp||[]),info=new Map();
   for(const m of Object.values(S.months))for(const t of Object.values(m.t||{})){if(!t.p||t.x)continue;const i=info.get(t.p)||{n:0,last:''};i.n++;if(t.d>i.last)i.last=t.d;info.set(t.p,i)}
   const q=(V.pq||'').toLowerCase();
   let list=[...info.entries()].filter(([p])=>(!q||p.toLowerCase().includes(q))&&(V.showHiddenP||!hp.has(p))).sort((a,b)=>a[0].localeCompare(b[0]));
   const cutoff=addM(curM(),-12)+'-01';const stale=[...info.entries()].filter(([p,i])=>!hp.has(p)&&i.last<cutoff).length;
-  const shown=list.slice(0,V.plimit||300);
+  const shown=list.slice(0,V.plimit||300);const PST=payeeStats();
   return `<style>.pl{width:100%;border-collapse:collapse}.pl td{padding:8px;border-bottom:1px solid var(--line)}.pl td:last-child{text-align:right}.pl .off td:first-child{color:var(--mute);text-decoration:line-through}.fl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.fl input[type=search]{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);flex:1 1 220px}</style>
-  <div class="mnav" style="justify-content:space-between"><h2 style="text-align:left">Payees</h2><button class="btn" data-act="go" data-v="settings">Back to Settings</button></div>
-  <p style="margin:4px 0">Hide payees you won’t use again, like a restaurant from one trip. Hidden payees stop appearing as suggestions. Their old transactions don’t change. Typing a hidden name in a new transaction brings it back.</p>
+  <div class="mnav" style="justify-content:space-between"><h2 style="text-align:left">Payees</h2></div>
+  <p style="margin:4px 0">Hide payees you won’t use again, like a restaurant from one trip. Hidden payees stop appearing as suggestions. Their old transactions don’t change. If you type a hidden payee in a transaction, the app asks before using it. Each payee remembers the category from its last transaction.</p>
   <div class="fl"><input type="search" id="pQ" placeholder="Search payees" value="${esc(V.pq||'')}" aria-label="Search payees"><label class="btn sm" style="gap:8px"><input type="checkbox" data-act="phid" ${V.showHiddenP?'checked':''}> Show hidden (${hp.size})</label>${stale?`<button class="btn sm" data-act="pstale">Hide ${stale} not used in 12 months</button>`:''}</div>
-  <table class="pl"><tbody>${shown.map(([p,i])=>`<tr class="${hp.has(p)?'off':''}"><td>${esc(p)}</td><td class="note">${i.n} × · last ${esc(fDate(i.last))}</td><td><button class="btn sm" data-act="ptog" data-p="${esc(p)}">${hp.has(p)?'Show':'Hide'}</button></td></tr>`).join('')}</tbody></table>
+  <table class="pl"><tbody>${shown.map(([p,i])=>`<tr class="${hp.has(p)?'off':''}"><td>${esc(p)}</td><td class="note">${i.n} × · last ${esc(fDate(i.last))}${PST.get(p)?.c?' · '+esc(catNameOf(PST.get(p).c)):''}</td><td><button class="btn sm" data-act="ptog" data-p="${esc(p)}">${hp.has(p)?'Show':'Hide'}</button></td></tr>`).join('')}</tbody></table>
   ${list.length>shown.length?`<p><button class="btn" data-act="pmore">Show more (${list.length-shown.length})</button></p>`:''}${!list.length?'<p class="note">No payees match.</p>':''}`;
 }
 
@@ -657,7 +735,9 @@ function render(){
   if(!loaded){el.innerHTML='<p class="note">Loading your budget…</p>';return}
   if(!S.meta&&V.v!=='import'&&V.v!=='settings'){el.innerHTML=welcome();return}
   if(!C)recompute();
-  el.innerHTML=({budget:vBudget,tx:vTx,accounts:vAccounts,reports:vReports,import:vImport,settings:vSettings,payees:vPayees}[V.v]||vBudget)();
+  const body=({budget:vBudget,tx:vTx,accounts:vAccounts,reports:vReports,import:vImport,settings:vSettings,payees:vPayees}[V.v]||vBudget)();
+  const sb=!isPhone()&&S.meta&&S.meta.accounts.length&&['budget','tx','accounts','reports'].includes(V.v)?sidebar():'';
+  el.classList.toggle('has-sb',!!sb);el.innerHTML=sb?`<div class="dlay">${sb}<div class="dmain">${body}</div></div>`:body;
   status();
 }
 function welcome(){
@@ -665,7 +745,148 @@ function welcome(){
   <div class="wel"><div class="a"><h2>Bring your YNAB 4 history</h2><p>Import your YNAB 4 backups, from 2015 to now. The app reads your accounts, categories, monthly budgets, splits and transfers, then keeps them on this device and, once you connect Dropbox in Settings, on all your devices.</p><button class="btn" data-act="go" data-v="import" style="background:#fff;color:#00754a;border-color:#fff">Import YNAB 4 files</button></div>
   <div class="b"><h2>Or start fresh</h2><p>Begin with a starter set of categories. Add your accounts, then give every dollar a job.</p><button class="btn" data-act="fresh" style="background:var(--bg);color:var(--ink)">Start a new budget</button></div></div>`;
 }
+function copyLast(){const p=S.months[addM(V.month,-1)]?.b||{};const cur=S.months[V.month]?.b||{};const add=Object.entries(p).filter(([c])=>!cur[c]);if(!add.length){toast('Nothing to copy — every category already has an amount or last month was empty.');return}mut([mid(V.month)],()=>{const M=ensureM(V.month);add.forEach(([c,v])=>M.b[c]=v)},'Copied '+add.length+' amounts from last month')}
+/* ---------- Account lists (YNAB 4 style sidebar + phone accounts) ---------- */
+const DEBT_TYPES=new Set(['loan','liability','loc','credit']);
+function acctSections(){
+  const A=S.meta.accounts,bal=a=>C.bal[a.id]||0;
+  const secs=[
+    {k:'bud',t:'Budget accounts',L:A.filter(a=>!a.off&&!a.closed)},
+    {k:'debt',t:'Loans & long-term debt',L:A.filter(a=>a.off&&!a.closed&&DEBT_TYPES.has(a.type))},
+    {k:'trk',t:'Tracking accounts',sub:'investments & other assets',L:A.filter(a=>a.off&&!a.closed&&!DEBT_TYPES.has(a.type))},
+    {k:'cls',t:'Closed accounts',L:A.filter(a=>a.closed)}
+  ];
+  secs.forEach(s=>s.tot=s.L.reduce((n,a)=>n+bal(a),0));
+  return secs.filter(s=>s.L.length);
+}
+const netWorthNow=()=>S.meta.accounts.reduce((n,a)=>n+(C.bal[a.id]||0),0);
+function openAcctReg(id){Object.assign(V,{v:'tx',acct:id||'',cat:null,onlyUncat:false,payee:null,catMonth:null,q:'',back:null,limit:100});recompute();render();scrollTo(0,0)}
+function sidebar(){
+  V.sbc=V.sbc||{cls:true};
+  const on=k=>V.v==='tx'&&V.acct===k;
+  let h=`<aside class="sb" aria-label="Accounts">
+  <button class="sb-top ${V.v==='budget'?'on':''}" data-act="go" data-v="budget"><span>Budget</span></button>
+  <button class="sb-top ${V.v==='reports'?'on':''}" data-act="go" data-v="reports"><span>Reports</span></button>
+  <button class="sb-top ${on('')?'on':''}" data-act="vacct" data-id=""><span>All accounts</span><b class="${netWorthNow()<0?'neg':''}">${esc(money(netWorthNow()))}</b></button>`;
+  for(const s of acctSections()){const shut=!!V.sbc[s.k];
+    h+=`<div class="sb-sec"><button class="sb-h" data-act="sbtog" data-k="${s.k}" aria-expanded="${!shut}"><span>${shut?'▸':'▾'} ${esc(s.t)}</span><b class="${s.tot<0?'neg':''}">${esc(money(s.tot))}</b></button>`;
+    if(!shut)h+=s.L.map(a=>`<button class="sb-a ${on(a.id)?'on':''}" data-act="vacct" data-id="${esc(a.id)}" title="${esc(a.name)}"><span>${esc(a.name)}</span><b class="${(C.bal[a.id]||0)<0?'neg':''}">${esc(money(C.bal[a.id]))}</b></button>`).join('');
+    h+='</div>'}
+  h+=`<button class="btn sm sb-add" data-act="addacct">+ Add account</button></aside>`;
+  return h;
+}
+function vAccountsPhone(){
+  const nw=netWorthNow();
+  let h=`<div class="pa-top"><h2>Accounts</h2><button class="btn sm" data-act="addacct">+ Account</button></div>
+  <button class="pa-row pa-all" data-act="vacct" data-id=""><span>All accounts</span><b class="pill2 ${nw<0?'neg':''}">${esc(money(nw))}</b><i>›</i></button>`;
+  for(const s of acctSections()){const shut=s.k==='cls'&&!V.showClosed;
+    h+=`<div class="pa-h"><span>${esc(s.t)}${s.sub?`<small>${esc(s.sub)}</small>`:''}</span><b class="${s.tot<0?'neg':''}">${esc(money(s.tot))}</b></div>`;
+    if(shut){h+=`<button class="pa-row" data-act="showclosed"><span class="note">Show ${s.L.length} closed account${s.L.length>1?'s':''}</span><i>›</i></button>`;continue}
+    h+=s.L.map(a=>`<button class="pa-row" data-act="vacct" data-id="${esc(a.id)}"><span>${esc(a.name)}</span><b class="pill2 ${(C.bal[a.id]||0)<0?'neg':''}">${esc(money(C.bal[a.id]))}</b><i>›</i></button>`).join('')}
+  if(!S.meta.accounts.length)h+='<p class="note" style="padding:12px">Add your checking, savings, cash and credit card accounts to get started.</p>';
+  h+=`<p class="note" style="padding:10px 14px">Tap an account to see its transactions and add the ones you missed from a statement. Loans and mortgages go under <b>Loans & long-term debt</b>: add an account with type “Loan / mortgage” or “Other liability” and check “Tracking only”.</p>`;
+  return h;
+}
+function balStrip(aid){
+  const bal=aid?(C.bal[aid]||0):netWorthNow(),clr=aid?(C.clr[aid]||0):S.meta.accounts.reduce((n,a)=>n+(C.clr[a.id]||0),0),un=bal-clr;
+  return `<div class="bst"><div><span>Cleared balance</span><b class="${clr<0?'neg':'pos'}">${esc(money(clr))}</b></div><div><span>Uncleared</span><b class="${un<0?'neg':un>0?'pos':''}">${esc(money(un))}</b></div><div class="wk ${bal<0?'neg':''}"><span>Working balance</span><b>${esc(money(bal))}</b></div></div>`;
+}
+function vTxPhone(){
+  const A=acctMap(),list=filteredTx();txRows=list;const AA=V.acct?A.get(V.acct):null,site=AA?bankSite(AA):null;
+  let h=`<div class="pr-top"><button class="btn sm" data-act="go" data-v="accounts">‹ Accounts</button><h2>${esc(AA?AA.name:'All accounts')}</h2>${AA?`<button class="btn sm" data-act="openacct" data-id="${esc(AA.id)}">Edit</button>`:'<span></span>'}</div>
+  ${balStrip(V.acct)}
+  <div class="pr-tools"><input id="fQ" type="search" placeholder="Search" value="${esc(V.q)}" aria-label="Search transactions"><label class="btn sm" style="position:relative;overflow:hidden">Scan receipt<input type="file" id="scanIn" accept="image/*" style="position:absolute;inset:0;opacity:0"></label>${AA?`<button class="btn sm" data-act="recon" data-id="${esc(AA.id)}">Reconcile</button>`:''}${site?`<a class="btn sm" href="${esc(site)}" target="_blank" rel="noopener" style="text-decoration:none">Bank</a>`:''}</div>
+  ${V.cat||V.onlyUncat||V.payee||V.catMonth?`<div class="pr-tools"><button class="btn sm" data-act="clearf">Clear filter ×</button>${V.back==='reports'?`<button class="btn sm" data-act="go" data-v="reports">‹ Reports</button>`:''}</div>`:''}`;
+  if(!list.length)h+='<p class="note" style="padding:12px">No transactions yet. Tap Add Transaction to enter one.</p>';
+  let last='';
+  for(const t of list.slice(0,V.limit)){
+    if(t.d!==last){last=t.d;h+=`<div class="pr-d">${esc(new Date(t.d+'T12:00').toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'}))}</div>`}
+    const lab=catLabel(t),sub=V.acct?lab:(A.get(t.a)?.name||'')+(lab?' · '+lab:'');
+    h+=`<div class="pr-r" data-act="edittx" data-id="${esc(t.id)}"><button class="cl ${t.cl===2?'rec':t.cl?'on':''}" data-act="clr" data-id="${esc(t.id)}" aria-label="${t.cl===2?'Reconciled':t.cl?'Cleared':'Not cleared'}">${t.cl===2?'R':'c'}</button><span class="p">${esc(t.p||'(no payee)')}${t.rc?' <span class="rtag">receipt</span>':''}</span><b class="${t.v>0?'pos':'neg'}">${esc(money(t.v))}</b><span class="s ${lab.startsWith('⚠')?'nc':''}">${esc(sub)}${t.m?' · '+esc(t.m):''}</span></div>`}
+  if(list.length>V.limit)h+=`<p style="padding:10px"><button class="btn" data-act="more" style="width:100%">Show more (${list.length-V.limit} older)</button></p>`;
+  h+=`<div style="height:90px"></div><button class="pb-add" data-act="newtx"><i aria-hidden="true">+</i><span>Add Transaction${AA?`<small>to ${esc(AA.name)}</small>`:''}</span></button>`;
+  return h;
+}
+/* ---------- Phone budget (YNAB 4 mobile style) ---------- */
+const isPhone=()=>matchMedia('(max-width:600px)').matches;
+const shownCatIds=()=>{const out=new Set();for(const g of S.meta.groups){if(g.hidden)continue;for(const c of g.cats)if(!c.hidden)out.add(c.id)}return out};
+function vBudgetPhone(){
+  const r=C.R[V.month]||{rows:{},tbb:0};const q=(V.cq||'').trim().toLowerCase();
+  let h=`<style>
+  .pb-top{position:sticky;top:0;z-index:5;background:var(--bg);margin:-20px -16px 0;padding:10px 12px 8px;border-bottom:1px solid var(--line)}
+  .pb-m{display:flex;align-items:center;gap:6px}.pb-m h2{flex:1;text-align:center;font-size:22px}.pb-m .btn{min-width:44px;padding:0}
+  .pb-s{margin-top:8px;width:100%;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px 12px;text-align:center}
+  .pb-g{display:flex;justify-content:space-between;align-items:center;background:color-mix(in srgb,var(--em) 12%,var(--bg));margin:0 -16px;padding:12px 16px;font-size:19px;color:var(--mute);border-bottom:1px solid var(--line)}
+  .pb-g b{font-weight:500;color:var(--mute)}
+  .pb-r{display:flex;align-items:center;gap:8px;width:100%;min-height:58px;padding:8px 0;border-bottom:1px solid var(--line);text-align:left}
+  .pb-r .n{flex:1;font-weight:700;font-size:17px;overflow-wrap:anywhere}.pb-r .ch{color:var(--mute);font-size:22px;line-height:1}
+  .pb-r .v{font-weight:700;font-size:17px;padding:3px 10px;border-radius:99px;white-space:nowrap}
+  .pb-r .v.pos{color:var(--emi)}.pb-r .v.neg{background:#d93f4c;color:#fff}.pb-r .v.zero{color:var(--emi)}
+  .pb-edit{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 10px}
+  .pb-over{display:flex;gap:10px;align-items:center;width:100%;margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--pink);color:var(--pinki);font-weight:600;text-align:left}
+  .pb-end{padding:18px 0 150px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  </style>
+  <div class="pb-top"><div class="pb-m"><button class="btn" data-act="mon" data-k="-1" aria-label="Previous month">‹</button><h2>${esc(mName(V.month))}</h2><button class="btn" data-act="mon" data-k="1" aria-label="Next month">›</button></div>
+  <input class="pb-s" id="cQ" type="search" placeholder="Search categories" value="${esc(V.cq||'')}" aria-label="Search categories">
+  ${V.editCats?'<div class="tools" style="margin:8px 0 0;justify-content:center"><span class="note">Editing: Hide or Delete categories and groups</span><button class="btn sm dang" data-act="editcats">Done</button></div>':''}</div>`;
+  const vis=shownCatIds();const overs=Object.entries(r.rows).filter(([c,x])=>x.av<0&&vis.has(c)).length;
+  if(overs&&!q)h+=`<button class="pb-over" data-act="overonly"><img src="cat-mini.png" alt="" width="32" height="32" style="border-radius:50%">${overs} categor${overs===1?'y is':'ies are'} over budget${V.overOnly?' · showing only those (tap to show all)':' · tap to show only those'}</button>`;
+  if(C.uncat&&!q)h+=`<button class="pb-over" data-act="uncat" style="background:var(--card);color:var(--ink)">${C.uncat} transaction${C.uncat>1?'s need':' needs'} a category ›</button>`;
+  let any=false;
+  for(const g of S.meta.groups){
+    if(g.hidden&&!V.showHidden)continue;
+    let cats=g.cats.filter(c=>V.showHidden||!c.hidden);
+    if(q)cats=cats.filter(c=>cleanName(c.name).toLowerCase().includes(q)||cleanName(g.name).toLowerCase().includes(q));
+    if(V.overOnly)cats=cats.filter(c=>(r.rows[c.id]?.av||0)<0);
+    if(!cats.length&&!(V.editCats&&!q))continue;any=true;
+    const tot=cats.reduce((a,c)=>a+(r.rows[c.id]?.av||0),0);
+    h+=`<div class="pb-g"><span>${esc(cleanName(g.name))}${g.hidden?' (hidden)':''}</span><b>${esc(money(tot))}</b></div>`;
+    if(V.editCats)h+=`<div class="pb-edit" style="padding-top:8px"><button class="btn sm" data-act="editgroup" data-id="${esc(g.id)}">Rename group</button><button class="btn sm" data-act="hidegroup" data-id="${esc(g.id)}">${g.hidden?'Show group':'Hide group'}</button><button class="btn sm dang" data-act="delgroup" data-id="${esc(g.id)}">Delete group</button></div>`;
+    for(const c of cats){
+      const x=r.rows[c.id]||{b:0,a:0,av:0};const cls=x.av<0?'neg':x.av>0?'pos':'zero';
+      const pic=x.av<0?'<img src="cat-mini.png" alt="" width="26" height="26" class="catmini zoom">':(x.b||x.a||x.av)?'<img src="dog-mini.png" alt="" width="26" height="26" class="catmini zoom">':'';
+      h+=`<button class="pb-r" data-act="pcat" data-id="${esc(c.id)}"><span class="n">${esc(cleanName(c.name))}${c.hidden?' <span class="note">(hidden)</span>':''}</span>${pic}<span class="v ${cls}">${esc(money(x.av))}</span><span class="ch" aria-hidden="true">›</span></button>`;
+      if(V.editCats)h+=`<div class="pb-edit"><button class="btn sm" data-act="editcat" data-id="${esc(c.id)}">Rename / move</button><button class="btn sm" data-act="hidecat" data-id="${esc(c.id)}">${c.hidden?'Show':'Hide'}</button><button class="btn sm dang" data-act="delcat" data-id="${esc(c.id)}">Delete</button></div>`;
+    }
+  }
+  if(!any)h+=`<p class="note" style="text-align:center;margin-top:20px">${q?'No categories match “'+esc(V.cq)+'”.':'No categories to show.'}</p>`;
+  h+=`<div class="pb-end"><button class="btn" data-act="ptools">Budget tools</button></div>
+  <button class="pb-add" data-act="newtx"><i aria-hidden="true">+</i>Add Transaction</button>`;
+  return h;
+}
+function phoneCatSheet(cid){
+  const c=catMap().get(cid);const x=C.R[V.month]?.rows[cid]||{b:0,a:0,av:0,conf:false};if(!c)return;
+  openDlg(`<h3>${esc(cleanName(c.name))}</h3><p class="note" style="margin:-6px 0 0">${esc(cleanName(c.g.name))} · ${esc(mName(V.month))}</p>
+  <div style="display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:17px"><span>Available</span><b style="color:${x.av<0?'var(--pinki)':'var(--emi)'}">${esc(money(x.av))}</b><span>Activity this month</span><span>${esc(money(x.a))}</span></div>
+  <label>Assigned this month<input name="b" id="pc-b" inputmode="decimal" value="${x.b?plain(x.b):''}" placeholder="0.00"></label>
+  <p class="note" style="margin:-6px 0 0">You can type math, like 120+35.</p>
+  <div class="tools" style="margin:0">${x.av<0?'<button class="btn sm pri" value="cover" formnovalidate>Cover overspending</button>':''}<button class="btn sm" value="txs" formnovalidate>Transactions</button><button class="btn sm" value="more" formnovalidate>Overspending options</button><button class="btn sm" value="edit" formnovalidate>Edit category</button></div>
+  <div class="acts"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri" value="save">Save</button></div>`,
+  (fd,act)=>{
+    if(act==='txs'){V.v='tx';V.acct='';V.cat=cid;V.catMonth=V.month;V.onlyUncat=false;V.payee=null;render();return}
+    if(act==='more'){setTimeout(()=>availDialog(cid),60);return}
+    if(act==='edit'){setTimeout(()=>catDialog(cid),60);return}
+    if(act==='cover'){mut([mid(V.month)],()=>{const M=ensureM(V.month);const nb=(M.b[cid]||0)-x.av;if(nb)M.b[cid]=nb;else delete M.b[cid]},'Covered '+cleanName(c.name));return}
+    const v=parseAmt(fd.get('b'));if(v===x.b)return;
+    mut([mid(V.month)],()=>{const M=ensureM(V.month);if(v)M.b[cid]=v;else delete M.b[cid]},cleanName(c.name)+' set to '+money(v));
+  });
+}
+function phoneTools(){
+  const r=C.R[V.month]||{tbb:0};
+  openDlg(`<h3>Budget tools</h3><p style="margin:0">Ready to assign in ${esc(mName(V.month))}: <b>${esc(money(r.tbb))}</b></p>
+  <div class="acts" style="flex-direction:column;align-items:stretch"><button class="btn pri" value="edit">${V.editCats?'Stop editing categories':'Edit categories (hide, rename, delete)'}</button><button class="btn" value="copy">Copy last month’s amounts</button><button class="btn" value="hid">${V.showHidden?'Don’t show hidden categories':'Show hidden categories'}</button><button class="btn" value="today">Go to this month</button><button type="button" class="btn" data-close>Close</button></div>`,
+  (fd,act)=>{
+    if(act==='addcat')setTimeout(newCatAnyDialog,60);
+    else if(act==='addgroup')setTimeout(()=>groupDialog(),60);
+    else if(act==='edit'){V.editCats=!V.editCats;render()}
+    else if(act==='copy')setTimeout(copyLast,60);
+    else if(act==='hid'){V.showHidden=!V.showHidden;render()}
+    else if(act==='today'){V.month=curM();recompute();render()}
+  });
+}
+
 function vBudget(){
+  if(isPhone())return vBudgetPhone();
   const r=C.R[V.month]||{rows:{},inc:0,bud:0,overPrev:0,tbb:0};
   const tbbNeg=r.tbb<0;
   let h=`<div class="mnav"><button class="btn" data-act="mon" data-k="-1" aria-label="Previous month">‹</button><h2>${esc(mName(V.month))}</h2><button class="btn" data-act="mon" data-k="1" aria-label="Next month">›</button></div>
@@ -673,7 +894,7 @@ function vBudget(){
   <section class="hero"><div class="tbb ${tbbNeg?'neg':''}"><div>${tbbNeg?'Over-assigned':'Ready to assign'}</div><div class="big" id="tbbBig">${esc(money(r.tbb))}</div><div style="opacity:.9;font-size:14px">${tbbNeg?'You’ve assigned more than you have. Take money back from a category.':'Give each of these dollars a job.'}</div></div>
   <div class="det"><div><span>Income this month</span><b>${esc(money(r.inc))}</b></div><div><span>Assigned this month</span><b>${esc(money(-r.bud))}</b></div><div><span>Overspent last month</span><b>${esc(money(-r.overPrev))}</b></div></div></section>`;
   if(DIR&&dirPerm!=='granted')h+=`<div class="warn" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>To sync, your browser needs your OK to use your Dropbox folder again.</span><button class="btn sm pri" data-act="dirallow">Allow folder access</button></div>`;
-  const overs=Object.entries(r.rows).filter(([,x])=>x.av<0);
+  const vis=shownCatIds();const overs=Object.entries(r.rows).filter(([c,x])=>x.av<0&&vis.has(c));
   if(overs.length){const cm=catMap();h+=`<div class="warn" style="display:flex;gap:12px;align-items:center;overflow-wrap:anywhere"><img src="cat-mini.png" alt="" width="44" height="44" class="zoom lc" style="border-radius:50%;flex:none"><span><b>${overs.length===1?'1 category is':overs.length+' categories are'} over budget</b> this month: ${overs.slice(0,3).map(([c,x])=>esc(cm.get(c)?.name||'?')+' ('+esc(money(-x.av))+')').join(', ')}${overs.length>3?' and '+(overs.length-3)+' more':''}. Tap its red amount to cover it.</span></div>`}
   if(C.uncat)h+=`<div class="warn">${C.uncat} transaction${C.uncat>1?'s need':' needs'} a category. <button class="btn sm" data-act="uncat">Show them</button></div>`;
   h+=`<div class="tools"><button class="btn sm pri" data-act="addcatany">+ Category</button><button class="btn sm ${V.editCats?'dang':''}" data-act="editcats">${V.editCats?'Done editing':'Edit categories'}</button><button class="btn sm" data-act="addgroup">+ Category group</button><button class="btn sm" data-act="copylast">Copy last month’s amounts</button><label class="btn sm" style="gap:8px"><input type="checkbox" data-act="hid" ${V.showHidden?'checked':''}> Show hidden</label></div>
@@ -681,11 +902,11 @@ function vBudget(){
   for(const g of S.meta.groups){
     const cats=g.cats.filter(c=>V.showHidden||!c.hidden);if(g.hidden&&!V.showHidden)continue;
     let tb=0,ta=0,tv=0;cats.forEach(c=>{const x=r.rows[c.id];if(x){tb+=x.b;ta+=x.a;tv+=x.av}});
-    h+=`<tr class="g"><td><button class="cn" data-act="editgroup" data-id="${esc(g.id)}">${esc(cleanName(g.name))}</button> <button class="btn sm" data-act="addcat" data-id="${esc(g.id)}" aria-label="Add category to ${esc(g.name)}">+</button>${V.editCats?` <button class="btn sm" data-act="editgroup" data-id="${esc(g.id)}">Rename</button> <button class="btn sm dang" data-act="delgroup" data-id="${esc(g.id)}">Delete</button>`:''}</td><td>${esc(money(tb))}</td><td class="act">${esc(money(ta))}</td><td>${esc(money(tv))}</td></tr>`;
+    h+=`<tr class="g"><td><button class="cn" data-act="editgroup" data-id="${esc(g.id)}">${esc(cleanName(g.name))}</button> <button class="btn sm" data-act="addcat" data-id="${esc(g.id)}" aria-label="Add category to ${esc(g.name)}">+</button>${V.editCats?` <button class="btn sm" data-act="editgroup" data-id="${esc(g.id)}">Rename</button> <button class="btn sm" data-act="hidegroup" data-id="${esc(g.id)}">${g.hidden?'Show':'Hide'}</button> <button class="btn sm dang" data-act="delgroup" data-id="${esc(g.id)}">Delete</button>`:''}</td><td>${esc(money(tb))}</td><td class="act">${esc(money(ta))}</td><td>${esc(money(tv))}</td></tr>`;
     for(const c of cats){
       const x=r.rows[c.id]||{b:0,a:0,av:0};
       const cls=x.av>0?'pos':x.av<0?'neg':'';
-      h+=`<tr><td><button class="cn" data-act="editcat" data-id="${esc(c.id)}">${esc(cleanName(c.name))}${c.hidden?' (hidden)':''}<small>Activity ${esc(money(x.a))}</small></button>${V.editCats?`<div class="tools" style="margin:2px 0 6px"><button class="btn sm" data-act="editcat" data-id="${esc(c.id)}">Rename / move</button><button class="btn sm dang" data-act="delcat" data-id="${esc(c.id)}">Delete</button></div>`:''}</td>
+      h+=`<tr><td><button class="cn" data-act="editcat" data-id="${esc(c.id)}">${esc(cleanName(c.name))}${c.hidden?' (hidden)':''}<small>Activity ${esc(money(x.a))}</small></button>${V.editCats?`<div class="tools" style="margin:2px 0 6px"><button class="btn sm" data-act="editcat" data-id="${esc(c.id)}">Rename / move</button><button class="btn sm" data-act="hidecat" data-id="${esc(c.id)}">${c.hidden?'Show':'Hide'}</button><button class="btn sm dang" data-act="delcat" data-id="${esc(c.id)}">Delete</button></div>`:''}</td>
       <td><input id="b-${esc(c.id)}" data-cat="${esc(c.id)}" inputmode="decimal" value="${x.b?plain(x.b):''}" placeholder="0.00" aria-label="Assigned to ${esc(c.name)}"></td>
       <td class="act"><button data-act="catx" data-id="${esc(c.id)}">${esc(money(x.a))}</button></td>
       <td>${x.av<0?'<img src="cat-mini.png" alt="Over budget" title="Over budget" width="26" height="26" class="catmini zoom">':(x.b||x.a||x.av)?'<img src="dog-mini.png" alt="On budget" title="On budget" width="26" height="26" class="catmini zoom">':''}<button class="pill ${cls} ${x.av<0&&x.conf?'conf':''}" data-act="avail" data-id="${esc(c.id)}" title="${x.av<0?(x.conf?'Overspending rolls into next month in this category':'Overspending comes out of next month’s Ready to assign'):''}">${esc(money(x.av))}</button></td></tr>`;
@@ -719,28 +940,31 @@ function filteredTx(){
   return out.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
 }
 function vTx(){
+  if(isPhone())return vTxPhone();
   const A=acctMap(),list=filteredTx();txRows=list;
   const accts=S.meta.accounts.filter(a=>!a.closed||a.id===V.acct);
-  let h=`<style>.txt{width:100%;border-collapse:collapse}.txt th{text-align:left;font-size:13px;color:var(--mute);font-weight:500;padding:6px 8px}.txt td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.txt tr{cursor:pointer}.txt tr:hover td{background:var(--card)}.txt .amt{text-align:right;font-weight:600;white-space:nowrap}.txt .in{color:var(--emi)}.txt .nc{color:var(--pinki)}.cl{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}.cl.on{background:var(--em);border-color:var(--em)}.cl.rec{background:var(--ink);border-color:var(--ink)}.fl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.fl select,.fl input{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}.fl input{flex:1 1 200px}.txt .meta{display:none}.rtag{font-size:12px;font-weight:600;color:var(--emi);background:color-mix(in srgb,var(--em) 14%,transparent);padding:1px 7px;border-radius:99px;vertical-align:1px}
+  let h=`<style>.txt{width:100%;border-collapse:collapse}.txt th{text-align:left;font-size:13px;color:var(--mute);font-weight:500;padding:6px 8px}.txt td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.txt td.dk:first-child{white-space:nowrap}.txt tr{cursor:pointer}.txt tr:hover td{background:var(--card)}.txt .amt{text-align:right;font-weight:600;white-space:nowrap}.txt .in{color:var(--emi)}.txt .nc{color:var(--pinki)}.cl{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}.cl.on{background:var(--em);border-color:var(--em)}.cl.rec{background:var(--ink);border-color:var(--ink)}.fl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.fl select,.fl input{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}.fl input{flex:1 1 200px}.txt .meta{display:none}.rtag{font-size:12px;font-weight:600;color:var(--emi);background:color-mix(in srgb,var(--em) 14%,transparent);padding:1px 7px;border-radius:99px;vertical-align:1px}
   @media(max-width:600px){.txt thead{display:none}.txt tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"p a c" "m m c";column-gap:12px;row-gap:2px;padding:10px 4px;border-bottom:1px solid var(--line)}.txt td{border:0;padding:0}.txt .dk{display:none}.txt .py{grid-area:p;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.txt .amt{grid-area:a}.txt .clc{grid-area:c;align-self:center}.txt .meta{grid-area:m;display:grid;font-size:13px;color:var(--mute)}.txt .meta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.txt .cl{width:28px;height:28px}}</style>
-  <div class="mnav" style="justify-content:space-between"><h2 style="text-align:left">${V.acct?esc(A.get(V.acct)?.name||'Account'):'All transactions'}</h2><div class="tools" style="margin:0"><label class="btn" style="position:relative;overflow:hidden">Scan receipt<input type="file" id="scanIn" accept="image/*" style="position:absolute;inset:0;opacity:0"></label><button class="btn pri" data-act="newtx">+ Add</button></div></div>`;
-  if(V.acct){const AA=A.get(V.acct),site=bankSite(AA);h+=`<div class="tools" style="align-items:center;margin:4px 0 12px"><span>Balance <b>${esc(money(C.bal[V.acct]))}</b> <span class="note">· cleared ${esc(money(C.clr[V.acct]))}${AA?.rec?' · reconciled '+esc(fDate(AA.rec.d)):''}</span></span><button class="btn sm" data-act="recon" data-id="${esc(V.acct)}">Reconcile</button>${site?`<a class="btn sm" href="${esc(site)}" target="_blank" rel="noopener" style="text-decoration:none">Check at bank</a>`:''}</div>`}
+  <div class="mnav" style="justify-content:space-between"><h2 style="text-align:left">${V.acct?esc(A.get(V.acct)?.name||'Account'):'All transactions'}</h2><div class="tools" style="margin:0"><label class="btn" style="position:relative;overflow:hidden">Scan receipt<input type="file" id="scanIn" accept="image/*" style="position:absolute;inset:0;opacity:0"></label><button class="btn pri" data-act="newtx">+ Add transaction</button></div></div>`;
+  h+=balStrip(V.acct);
+  if(V.acct){const AA=A.get(V.acct),site=bankSite(AA);h+=`<div class="tools" style="align-items:center;margin:4px 0 12px">${AA?.rec?`<span class="note">Reconciled ${esc(fDate(AA.rec.d))}</span>`:''}<button class="btn sm" data-act="openacct" data-id="${esc(V.acct)}">Edit account</button><button class="btn sm" data-act="recon" data-id="${esc(V.acct)}">Reconcile</button>${site?`<a class="btn sm" href="${esc(site)}" target="_blank" rel="noopener" style="text-decoration:none">Check at bank</a>`:''}</div>`}
   h+=`<div class="fl"><select id="fAcct" aria-label="Account"><option value="">All accounts</option>${accts.map(a=>`<option value="${esc(a.id)}" ${a.id===V.acct?'selected':''}>${esc(a.name)}</option>`).join('')}</select><input id="fQ" type="search" placeholder="Search payee, memo, category, amount" value="${esc(V.q)}" aria-label="Search">${V.cat||V.onlyUncat||V.payee||V.catMonth?`<button class="btn sm" data-act="clearf">Clear filter ×</button>`:''}${V.back==='reports'?`<button class="btn sm" data-act="go" data-v="reports">‹ Back to Reports</button>`:''}</div>${V.cat||V.payee||V.catMonth?`<p class="note" style="margin:-4px 0 10px">Showing ${esc([V.cat==='__income'?'income':V.cat==='__spend'?'spending':V.cat?cleanName(catMap().get(V.cat)?.name||''):'',V.payee||'',V.catMonth?mName(V.catMonth):''].filter(Boolean).join(' · '))}</p>`:''}`;
   if(!list.length)return h+'<p class="note">No transactions yet.</p>';
-  h+=`<table class="txt" id="txlist"><thead><tr><th>Date</th><th>Account</th><th>Payee</th><th>Category</th><th>Memo</th><th class="meta"></th><th style="text-align:right">Amount</th><th>Cleared</th></tr></thead><tbody>`;
-  h+=list.slice(0,V.limit).map(t=>{const lab=catLabel(t);return `<tr data-act="edittx" data-id="${esc(t.id)}"><td class="dk">${esc(fDate(t.d))}</td><td class="dk">${esc(A.get(t.a)?.name||'')}</td><td class="py">${esc(t.p||'(no payee)')}${t.rc?' <span class="rtag">receipt</span>':''}</td><td class="dk ${lab.startsWith('⚠')?'nc':''}">${esc(lab)}</td><td class="dk">${esc(t.m||'')}</td><td class="meta"><span>${esc(fDate(t.d))} · ${esc(A.get(t.a)?.name||'')}</span><span class="${lab.startsWith('⚠')?'nc':''}">${esc(lab)}${t.m?' · '+esc(t.m):''}</span></td><td class="amt ${t.v>0?'in':''}">${esc(money(t.v))}</td><td class="clc"><button class="cl ${t.cl===2?'rec':t.cl?'on':''}" data-act="clr" data-id="${esc(t.id)}" aria-label="${t.cl===2?'Reconciled':t.cl?'Cleared':'Not cleared'}"></button></td></tr>`}).join('');
+  h+=`<table class="txt" id="txlist"><thead><tr><th>Date</th>${V.acct?'':'<th>Account</th>'}<th>Payee</th><th>Category</th><th>Memo</th><th class="meta"></th><th style="text-align:right">Amount</th><th>Cleared</th></tr></thead><tbody>`;
+  h+=list.slice(0,V.limit).map(t=>{const lab=catLabel(t);return `<tr data-act="edittx" data-id="${esc(t.id)}"><td class="dk">${esc(fDate(t.d))}</td>${V.acct?'':`<td class="dk">${esc(A.get(t.a)?.name||'')}</td>`}<td class="py">${esc(t.p||'(no payee)')}${t.rc?' <span class="rtag">receipt</span>':''}</td><td class="dk ${lab.startsWith('⚠')?'nc':''}">${esc(lab)}</td><td class="dk">${esc(t.m||'')}</td><td class="meta"><span>${esc(fDate(t.d))} · ${esc(A.get(t.a)?.name||'')}</span><span class="${lab.startsWith('⚠')?'nc':''}">${esc(lab)}${t.m?' · '+esc(t.m):''}</span></td><td class="amt ${t.v>0?'in':''}">${esc(money(t.v))}</td><td class="clc"><button class="cl ${t.cl===2?'rec':t.cl?'on':''}" data-act="clr" data-id="${esc(t.id)}" aria-label="${t.cl===2?'Reconciled':t.cl?'Cleared':'Not cleared'}"></button></td></tr>`}).join('');
   h+='</tbody></table>';
   if(list.length>V.limit)h+=`<p><button class="btn" data-act="more">Show more (${list.length-V.limit} older)</button></p>`;
   return h;
 }
 function vAccounts(){
-  const groups=[['Budget accounts',a=>!a.off&&!a.closed],['Tracking accounts (off budget)',a=>a.off&&!a.closed],['Closed',a=>a.closed]];
+  if(isPhone())return vAccountsPhone();
+  const groups=acctSections().map(s=>[s.t+(s.sub?' ('+s.sub+')':'')+' · '+money(s.tot),a=>s.L.includes(a)]);
   let net=0;S.meta.accounts.forEach(a=>net+=C.bal[a.id]||0);
   let h=`<style>.ac{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin:10px 0 24px}.ac button{text-align:left;border:2px solid var(--ink);border-radius:10px;padding:14px;display:grid;gap:2px;background:var(--bg)}.ac .bal{font-size:24px;font-weight:800}.ac .neg{color:var(--pinki)}</style>
-  <p class="note" style="margin:0 0 8px">Tap an account to edit it, reconcile it against your bank, or set its bank website.</p>
+  <p class="note" style="margin:0 0 8px">Click an account to see its transactions. Use Edit on its page to rename it, set its bank website, or close it. Loans and mortgages show under Loans & long-term debt (account type “Loan / mortgage” or “Other liability”, tracking only).</p>
   <div class="mnav" style="justify-content:space-between"><h2 style="text-align:left">Accounts</h2><button class="btn pri" data-act="addacct">+ Account</button></div><p>Net worth <b style="font-size:22px">${esc(money(net))}</b></p>`;
   for(const [title,f] of groups){const L=S.meta.accounts.filter(f);if(!L.length)continue;
-    h+=`<h3>${title}</h3><div class="ac">${L.map(a=>`<button data-act="openacct" data-id="${esc(a.id)}"><span class="note">${esc(TYPES[a.type]||a.type)}</span><b>${esc(a.name)}</b><span class="bal ${(C.bal[a.id]||0)<0?'neg':''}">${esc(money(C.bal[a.id]))}</span><span class="note">Cleared ${esc(money(C.clr[a.id]))}${a.rec?' · reconciled '+esc(fDate(a.rec.d)):''}</span></button>`).join('')}</div>`}
+    h+=`<h3>${title}</h3><div class="ac">${L.map(a=>`<button data-act="vacct" data-id="${esc(a.id)}"><span class="note">${esc(TYPES[a.type]||a.type)}</span><b>${esc(a.name)}</b><span class="bal ${(C.bal[a.id]||0)<0?'neg':''}">${esc(money(C.bal[a.id]))}</span><span class="note">Cleared ${esc(money(C.clr[a.id]))}${a.rec?' · reconciled '+esc(fDate(a.rec.d)):''}</span></button>`).join('')}</div>`}
   if(!S.meta.accounts.length)h+='<p class="note">Add your checking, savings, cash and credit card accounts to get started.</p>';
   return h;
 }
@@ -833,14 +1057,14 @@ function folderSection(){
   if(!FOLDER_OK)return '';
   if(DIR)return `<section><h3>Dropbox folder on this computer</h3><p>Saving to <b>${esc(DIR.name||'your chosen folder')}</b> in your Dropbox folder, the way YNAB 4 did. The Dropbox program on this computer syncs it to your phone.${SY.last?' Last synced '+esc(ago(SY.last))+'.':''}</p>
     ${dirPerm!=='granted'?'<p class="warn">Your browser needs your OK to use this folder again. Click <b>Allow folder access</b>, then choose <b>Allow on every visit</b> if it asks.</p>':''}${syncErr&&dirPerm==='granted'?`<p class="warn">${esc(syncErr)}</p>`:''}
-    <div class="tools">${dirPerm!=='granted'?'<button class="btn pri" data-act="dirallow">Allow folder access</button>':'<button class="btn pri" data-act="dbxsync">Sync now</button>'}<button class="btn" data-act="dirpick">Choose a different folder</button><button class="btn" data-act="dirstop">Stop using folder</button></div></section>`;
+    <div class="tools">${dirPerm!=='granted'?'<button class="btn pri" data-act="dirallow">Allow folder access</button>':'<button class="btn pri" data-act="dbxsync">Sync now</button>'}<button class="btn" data-act="dirpick">Choose a different folder</button><button class="btn" data-act="dirstop">Stop using folder</button><button class="btn" data-act="dbxmove">Move to a different Dropbox</button></div></section>`;
   return `<section><h3>Or use the Dropbox folder on this computer (like YNAB 4)</h3><p>If the Dropbox program is installed here, the app can save straight into <b>Dropbox › Apps › ${esc(window.ALLOT_CONFIG?.dropboxFolderName||'your app folder')}</b> with no Dropbox sign-in. Your phone keeps using its own sign-in, and both share the same file.</p><div class="tools"><button class="btn" data-act="dirpick">Choose Dropbox folder</button></div></section>`;
 }
 function syncSection(){
   if(DIR)return '<p>This computer syncs through your Dropbox folder (see below).</p>';
   if(!appKey())return `<p>Sync needs a Dropbox app key. Whoever set up this app for your family adds it to <b>config.js</b> (see the setup guide). If you have the key, you can paste it here for this device.</p><div class="tools"><input id="keyIn" placeholder="Dropbox app key" autocomplete="off" style="min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)"><button class="btn" data-act="savekey">Save key</button></div>`;
   if(!AUTH)return `<p>Keep your budget in your own Dropbox, so it stays in sync on your phone, tablet and computer. The app can only see its own folder in your Dropbox (<b>Apps › ${esc(window.ALLOT_CONFIG?.dropboxFolderName||'Allot')}</b>).</p><div class="tools">${location.protocol==='file:'?'<button class="btn pri" data-act="dbxcode">Connect Dropbox</button>':'<button class="btn pri" data-act="dbxconnect">Connect Dropbox</button><button class="btn" data-act="dbxcode">Connect with a code instead</button>'}</div><p class="note">Use “with a code” if the normal sign-in doesn’t come back to this app, which can happen in an iPhone home-screen app.</p>${connErr?`<p class="warn">Last try: ${esc(connErr)}</p>`:''}<div class="tools"><button class="btn sm" data-act="dbxreset">Reset Dropbox connection</button><button class="btn sm" data-act="newkey">Use a different app key</button></div><p class="note">App key in use: <code>${esc(appKey())}</code></p>`;
-  return `<p>Connected to Dropbox${AUTH.name?' as <b>'+esc(AUTH.name)+'</b>':''}${AUTH.email?' ('+esc(AUTH.email)+')':''}.${SY.last?' Last synced '+esc(ago(SY.last))+'.':''}</p>${syncErr?`<p class="warn">${esc(syncErr)}</p>`:''}<div class="tools"><button class="btn pri" data-act="dbxsync">Sync now</button><button class="btn" data-act="dbxoff">Disconnect</button><button class="btn" data-act="dbxreset">Reset Dropbox connection</button></div><p class="note">Everyone who signs in with the same Dropbox account shares one budget; a different Dropbox account keeps a separate budget. Dropbox keeps earlier versions of the file, so you can roll back from dropbox.com if needed.</p>`;
+  return `<p>Connected to Dropbox${AUTH.name?' as <b>'+esc(AUTH.name)+'</b>':''}${AUTH.email?' ('+esc(AUTH.email)+')':''}.${SY.last?' Last synced '+esc(ago(SY.last))+'.':''}</p>${syncErr?`<p class="warn">${esc(syncErr)}</p>`:''}<div class="tools"><button class="btn pri" data-act="dbxsync">Sync now</button><button class="btn" data-act="dbxoff">Disconnect</button><button class="btn" data-act="dbxreset">Reset Dropbox connection</button><button class="btn" data-act="dbxmove">Move to a different Dropbox</button></div><p class="note">Everyone who signs in with the same Dropbox account shares one budget; a different Dropbox account keeps a separate budget. Dropbox keeps earlier versions of the file, so you can roll back from dropbox.com if needed.</p>`;
 }
 function vSettings(){
   const curs=['USD','CAD','GBP','EUR','AUD','NZD','JPY','CHF','SEK','NOK','DKK','MXN','BRL','INR','ZAR','SGD','HKD','PHP'];
@@ -868,6 +1092,28 @@ function catOptions(sel,withIncome=true){
 function acctOptions(sel,excl){return S.meta.accounts.filter(a=>(!a.closed||a.id===sel)&&a.id!==excl).map(a=>`<option value="${esc(a.id)}" ${a.id===sel?'selected':''}>${esc(a.name)}${a.off?' (tracking)':''}</option>`).join('')}
 function payees(){const hp=new Set(S.meta?.hp||[]);const s=new Set();for(const m of Object.values(S.months))for(const t of Object.values(m.t||{}))if(t.p&&!t.x&&!hp.has(t.p))s.add(t.p);return [...s].sort().slice(0,2000)}
 
+function payeeAhead(f,py,cs,PST,PSTx,editing){
+  const box=f.querySelector('#pa-list'),hw=f.querySelector('#w-phid'),ht=f.querySelector('#t-phid'),hc=f.querySelector('#f-usehid');
+  const active=[...PST.values()].filter(i=>!i.hidden).sort((a,b)=>(b.last>a.last)-(b.last<a.last)||b.n-a.n);
+  let items=[],sel=-1,autoCat=editing?null:(cs?.value||null);
+  const close=()=>{box.hidden=true;py.setAttribute('aria-expanded','false');sel=-1};
+  const draw=()=>{box.innerHTML=items.map((i,k)=>`<div class="pa-o${k===sel?' on':''}" role="option" data-k="${k}" aria-selected="${k===sel}"><span>${esc(i.p)}</span><span class="note">${esc(catNameOf(i.c))}</span></div>`).join('');box.hidden=!items.length;py.setAttribute('aria-expanded',String(!!items.length))};
+  const checkHidden=()=>{const i=PSTx.get(py.value.trim().toLowerCase());const show=!!(i&&i.hidden);hw.hidden=!show;if(show)ht.textContent='“'+i.p+'” is a hidden payee. Use it and make it active again?';else hc.checked=false};
+  const fill=i=>{if(!cs||!i||!i.c||cs.disabled)return;if(cs.value&&cs.value!==autoCat)return;if([...cs.options].some(o=>o.value===i.c)){cs.value=i.c;autoCat=i.c}};
+  const pick=i=>{py.value=i.p;close();fill(i);checkHidden()};
+  const search=()=>{const q=py.value.trim().toLowerCase();if(!q){items=[];close();checkHidden();return}
+    items=active.filter(i=>i.p.toLowerCase().startsWith(q)).slice(0,12);sel=items.length?0:-1;draw();checkHidden()};
+  py.addEventListener('input',search);
+  py.addEventListener('focus',()=>{if(py.value.trim()&&!editing)search()});
+  py.addEventListener('keydown',e=>{if(box.hidden)return;
+    if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(items.length-1,sel+1);draw()}
+    else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);draw()}
+    else if((e.key==='Enter'||e.key==='Tab')&&sel>=0){if(e.key==='Enter')e.preventDefault();pick(items[sel])}
+    else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}});
+  box.addEventListener('pointerdown',e=>{const o=e.target.closest('.pa-o');if(!o)return;e.preventDefault();pick(items[+o.dataset.k])});
+  py.addEventListener('blur',()=>setTimeout(()=>{close();const i=PSTx.get(py.value.trim().toLowerCase());if(i){if(!i.hidden)py.value=i.p;fill(i)}checkHidden()},120));
+  checkHidden();
+}
 function txDialog(id,pre){
   pre=pre||null;let rcBlob=pre?.blob||null,rcRemove=false,rcURL='';
   if(!S.meta.accounts.length){toast('Add an account first.');V.v='accounts';render();return}
@@ -876,13 +1122,14 @@ function txDialog(id,pre){
   const from=isT?(tx.v<0?tx.a:tx.x):(tx?.a||pre?.a||V.acct||S.meta.accounts.find(a=>!a.closed)?.id);
   const to=isT?(tx.v<0?tx.x:tx.a):'';
   const split=tx?.sp?.length;
-  const lastPayeeCat=new Map();
+  const PST=payeeStats(),PSTx=new Map();for(const i of PST.values()){const k=i.p.toLowerCase();const o=PSTx.get(k);if(!o||(o.hidden&&!i.hidden)||(o.hidden===i.hidden&&i.n>o.n))PSTx.set(k,i)}
   openDlg(`<h3>${tx?'Edit':'New'} transaction</h3>${pre?`<p class="warn" style="margin:0;background:var(--card);color:var(--ink)"><b>Best guesses from your receipt:</b> ${esc(pre.guessed.join(', ')||'nothing could be read, so please fill it in')}. Check them before saving.</p>`:''}
   <label>Type<select name="kind" id="f-kind" ${split?'disabled':''}><option value="out" ${kind==='out'?'selected':''}>Money out</option><option value="in" ${kind==='in'?'selected':''}>Money in</option><option value="transfer" ${kind==='transfer'?'selected':''}>Transfer between accounts</option></select></label>
   <div class="row"><label>Date<input type="date" name="d" id="f-date" required value="${esc(tx?.d||pre?.d||today())}"></label><label>Amount<input name="v" id="f-amt" inputmode="decimal" required ${split?'readonly':''} value="${tx?plain(Math.abs(tx.v)):pre?.v?plain(pre.v):''}" placeholder="0.00"></label></div>
   <label><span id="l-acct">${kind==='transfer'?'From account':'Account'}</span><select name="a" id="f-acct">${acctOptions(from)}</select></label>
   <label id="w-to" ${kind==='transfer'?'':'hidden'}>To account<select name="to" id="f-to">${acctOptions(to)}</select></label>
-  <label id="w-payee" ${kind==='transfer'?'hidden':''}>Payee<input name="p" id="f-payee" list="plist" autocomplete="off" value="${esc(tx?.p||pre?.p||'')}"><datalist id="plist">${payees().map(p=>`<option value="${esc(p)}">`).join('')}</datalist></label>
+  <label id="w-payee" ${kind==='transfer'?'hidden':''}>Payee<span class="pa-wrap"><input name="p" id="f-payee" autocomplete="off" autocapitalize="words" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="pa-list" aria-expanded="false" value="${esc(tx?.p||pre?.p||'')}"><div id="pa-list" class="pa-list" role="listbox" hidden></div></span></label>
+  <label class="cb pa-hid" id="w-phid" hidden><input type="checkbox" name="usehid" id="f-usehid"> <span id="t-phid"></span></label>
   ${split?`<div><b>Split</b>${tx.sp.map(p=>`<div class="note">${esc(catLabel(tx,p))} · ${esc(money(p.v))}${p.m?' · '+esc(p.m):''}</div>`).join('')}</div>`:`<label id="w-cat">Category<span class="note" id="n-cat" ${kind==='transfer'?'':'hidden'}>Only needed when moving money to or from a tracking account</span><select name="c" id="f-cat">${catOptions(tx?.c||pre?.c||'')}</select></label>`}
   <label>Memo<input name="m" id="f-memo" value="${esc(tx?.m||'')}"></label>
   ${isT?'':`<div id="w-rc"><div style="font-size:14px;font-weight:500;margin-bottom:4px">Receipt</div><div id="rc-box"></div></div>`}
@@ -911,13 +1158,16 @@ function txDialog(id,pre){
       return;
     }
     const nid=tx&&!pair?id:uid();
-    const pName=String(fd.get('p')||'').trim();const wasHidden=pName&&(S.meta.hp||[]).includes(pName);if(wasHidden)ids.push('meta');
+    let pName=String(fd.get('p')||'').trim();const exact=pName&&PSTx.get(pName.toLowerCase());if(exact)pName=exact.p;
+    const wasHidden=!!(exact&&exact.hidden);
+    if(wasHidden&&!fd.get('usehid')){const w=$('#w-phid');if(w){w.hidden=false;w.classList.add('flash')}toast('“'+pName+'” is a hidden payee. Check the box to use it.');return false}
+    if(wasHidden)ids.push('meta');
     const rcName=rcBlob?'r_'+nid+'_'+Date.now().toString(36)+'.jpg':null;
     mut(ids,()=>{
       if(wasHidden)S.meta.hp=S.meta.hp.filter(x=>x!==pName);
       let keep=null;
       if(tx){keep=S.months[TXI.get(id)].t[id];delete S.months[TXI.get(id)].t[id];if(pair)delete S.months[TXI.get(tx.pr)].t[tx.pr]}
-      const nt={d,a,p:String(fd.get('p')||'').trim(),c:split?null:(fd.get('c')||null),m:memo,v:split?keep.v:(k==='in'?Math.abs(v):-Math.abs(v)),cl};
+      const nt={d,a,p:pName,c:split?null:(fd.get('c')||null),m:memo,v:split?keep.v:(k==='in'?Math.abs(v):-Math.abs(v)),cl};
       if(split)nt.sp=keep.sp;
       if(rcName)nt.rc=rcName;else if(keep?.rc&&!rcRemove)nt.rc=keep.rc;
       if(keep?.ob)nt.ob=keep.ob;if(keep?.fid)nt.fid=keep.fid;
@@ -939,7 +1189,7 @@ function txDialog(id,pre){
     const kindSel=f.querySelector('#f-kind');
     kindSel&&kindSel.addEventListener('change',()=>{const t=kindSel.value==='transfer';f.querySelector('#w-to').hidden=!t;f.querySelector('#w-payee').hidden=t;const nc=f.querySelector('#n-cat');if(nc)nc.hidden=!t;f.querySelector('#l-acct').textContent=t?'From account':'Account';const c=f.querySelector('#f-cat');if(c&&kindSel.value==='in'&&!c.value)c.value='inc'});
     const py=f.querySelector('#f-payee'),cs=f.querySelector('#f-cat');
-    py&&cs&&py.addEventListener('change',()=>{if(cs.value)return;const n=py.value.trim();let best=null;for(const m of Object.keys(S.months).sort().reverse()){for(const t of Object.values(S.months[m].t))if(t.p===n&&t.c){best=t.c;break}if(best)break}if(best)cs.value=best});
+    py&&payeeAhead(f,py,cs,PST,PSTx,!!tx);
   });
 }
 function acctDialog(id){
@@ -1322,6 +1572,11 @@ view.addEventListener('click',async e=>{
   else if(a==='addcat')newCatDialog(id);
   else if(a==='addcatany')newCatAnyDialog();
   else if(a==='editcats'){V.editCats=!V.editCats;render()}
+  else if(a==='pcat')phoneCatSheet(id);
+  else if(a==='ptools')phoneTools();
+  else if(a==='overonly'){V.overOnly=!V.overOnly;render()}
+  else if(a==='hidecat'){const c=catMap().get(id);if(c)mut(['meta'],()=>{for(const g of S.meta.groups)for(const k of g.cats)if(k.id===id){if(k.hidden)delete k.hidden;else k.hidden=true}},(c.hidden?'Showing ':'Hid ')+cleanName(c.name)+(c.hidden?'':' (Show hidden brings it back)'))}
+  else if(a==='hidegroup'){const g=S.meta.groups.find(x=>x.id===id);if(g){const was=!!g.hidden;mut(['meta'],()=>{const x=S.meta.groups.find(y=>y.id===id);if(was)delete x.hidden;else x.hidden=true},(was?'Showing ':'Hid ')+cleanName(g.name)+(was?'':' (Show hidden brings it back)'))}}
   else if(a==='delcat')deleteCategory(id);
   else if(a==='delgroup')deleteGroup(id);
   else if(a==='editcat')catDialog(id);
@@ -1329,13 +1584,16 @@ view.addEventListener('click',async e=>{
   else if(a==='catx'){V.v='tx';V.acct='';V.cat=id;V.catMonth=V.month;V.onlyUncat=false;render()}
   else if(a==='uncat'){V.v='tx';V.acct='';V.cat=null;V.onlyUncat=true;render()}
   else if(a==='clearf'){V.cat=null;V.onlyUncat=false;V.catMonth=null;V.payee=null;V.back=null;render()}
-  else if(a==='copylast'){const p=S.months[addM(V.month,-1)]?.b||{};const cur=S.months[V.month]?.b||{};const add=Object.entries(p).filter(([c])=>!cur[c]);if(!add.length){toast('Nothing to copy — every category already has an amount or last month was empty.');return}mut([mid(V.month)],()=>{const M=ensureM(V.month);add.forEach(([c,v])=>M.b[c]=v)},'Copied '+add.length+' amounts from last month')}
+  else if(a==='copylast')copyLast();
   else if(a==='newtx')txDialog();
   else if(a==='edittx'){if(e.target.closest('[data-act=clr]'))return;txDialog(id)}
   else if(a==='clr'){e.stopPropagation();const m=TXI.get(id);if(!m)return;mut([mid(m)],()=>{const t=S.months[m].t[id];t.cl=t.cl?0:1})}
   else if(a==='more'){V.limit+=300;render()}
   else if(a==='addacct')acctDialog();
   else if(a==='openacct')acctDialog(id);
+  else if(a==='vacct')openAcctReg(id);
+  else if(a==='sbtog'){V.sbc=V.sbc||{cls:true};V.sbc[el.dataset.k]=!V.sbc[el.dataset.k];render()}
+  else if(a==='showclosed'){V.showClosed=true;render()}
   else if(a==='rmonth'){V.rmonth=el.dataset.m;V.rg=V.rc=null;render()}
   else if(a==='rwin'){const k=+el.dataset.k,cur=V.rend&&V.rend<curM()?V.rend:curM();V.rend=k?addM(cur,k):null;if(V.rend&&V.rend>=curM())V.rend=null;V.rmonth=null;V.rg=V.rc=null;V.nwm=null;render()}
   else if(a==='rgroup'){V.rg=el.dataset.k;V.rc=null;render()}
@@ -1361,6 +1619,7 @@ view.addEventListener('click',async e=>{
   else if(a==='pstale'){const cutoff=addM(curM(),-12)+'-01',last=new Map();for(const m of Object.values(S.months))for(const t of Object.values(m.t||{}))if(t.p&&!t.x&&(!last.has(t.p)||t.d>last.get(t.p)))last.set(t.p,t.d);const hp=new Set(S.meta.hp||[]);const add=[...last].filter(([p,d])=>d<cutoff&&!hp.has(p)).map(([p])=>p);mut(['meta'],()=>{S.meta.hp=[...hp,...add]},'Hid '+add.length+' payees (you can show them again any time)')}
   else if(a==='pmore'){V.plimit=(V.plimit||300)+500;render()}
   else if(a==='recon')reconcileDialog(id);
+  else if(a==='dbxmove')moveDialog();
   else if(a==='dirpick')chooseFolder();
   else if(a==='dirstop')confirmDlg('Stop using the Dropbox folder?','This computer stops syncing through the folder. Your budget stays here and in Dropbox.','Stop',stopFolder);
   else if(a==='dirallow'){dirPerm=await folderPerm(true);render();if(dirPerm==='granted')sync();else toast('Folder access wasn’t allowed.')}
@@ -1384,7 +1643,7 @@ view.addEventListener('change',async e=>{
   if(t.id==='rsFile'&&t.files?.[0]){try{const j=JSON.parse(await t.files[0].text());if(j.docs&&!j.months){j.meta=j.docs.meta;j.months={};for(const [k,d] of Object.entries(j.docs))if(k.startsWith('m_')&&d)j.months[k.slice(2)]=d}if(!j.meta||!j.months)throw 0;confirmDlg('Restore this backup?','Backup from '+(j.exported?new Date(j.exported).toLocaleString():'an earlier date')+'. '+'It replaces the budget on this device'+(AUTH?' and in Dropbox':'')+'.','Restore',()=>commitImport({meta:j.meta,months:j.months},'Backup restored'))}catch{toast('That isn’t a backup file from this app.')}t.value='';return}
 });
 let qT=0;
-view.addEventListener('input',e=>{if(e.target.id==='pQ'){clearTimeout(qT);const v=e.target.value;qT=setTimeout(()=>{V.pq=v;const pos=e.target.selectionStart;render();const n=$('#pQ');if(n){n.focus();n.setSelectionRange(pos,pos)}},250);return}if(e.target.id==='fQ'){clearTimeout(qT);const v=e.target.value;qT=setTimeout(()=>{V.q=v;V.limit=200;const pos=e.target.selectionStart;render();const n=$('#fQ');if(n){n.focus();n.setSelectionRange(pos,pos)}},250)}});
+view.addEventListener('input',e=>{if(e.target.id==='cQ'){clearTimeout(qT);const v=e.target.value;qT=setTimeout(()=>{V.cq=v;const pos=e.target.selectionStart;render();const n=$('#cQ');if(n){n.focus();n.setSelectionRange(pos,pos)}},250);return}if(e.target.id==='pQ'){clearTimeout(qT);const v=e.target.value;qT=setTimeout(()=>{V.pq=v;const pos=e.target.selectionStart;render();const n=$('#pQ');if(n){n.focus();n.setSelectionRange(pos,pos)}},250);return}if(e.target.id==='fQ'){clearTimeout(qT);const v=e.target.value;qT=setTimeout(()=>{V.q=v;V.limit=200;const pos=e.target.selectionStart;render();const n=$('#fQ');if(n){n.focus();n.setSelectionRange(pos,pos)}},250)}});
 view.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.cat){e.preventDefault();const ins=[...view.querySelectorAll('input[data-cat]')];const i=ins.indexOf(e.target);e.target.blur();(ins[i+1]&&$('#'+CSS.escape(ins[i+1].id)))?.focus()}});
 addEventListener('beforeunload',e=>{if(localChanged){saveLocal()}});
 
