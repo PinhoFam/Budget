@@ -1,8 +1,8 @@
 // Lets Allot open without a connection. The app files are cached; the
 // page itself is fetched fresh when online so updates arrive.
-const CACHE = "allot-v4";
+const CACHE = "allot-v5";
 const FILES = ['./', 'index.html', 'config.js', 'jszip.min.js', 'manifest.webmanifest',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/logo-96.png', 'icons/favicon-32.png'];
+  'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'logo-96.png', 'favicon-32.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
