@@ -188,6 +188,12 @@ dialog.wide{width:min(900px,calc(100% - 24px))}
 @media(max-width:900px){.rdon{grid-template-columns:1fr}}
 @media(max-width:600px){.rdon-c{grid-template-columns:1fr}.rdon-k{display:none}.rtabs{margin:0 -4px}.rtabs button{padding:10px 12px}.dn{max-width:300px;margin:0 auto;display:block}.rfil{padding:10px}.rfil label{flex:1 1 140px}.rfil select,.rfil input{max-width:none;width:100%}.rfil-r{margin-left:0;flex-basis:100%}.rtabs{width:auto}.rlist{max-height:none}.rlist-b{max-height:420px}}
 /* loans */
+.warn-t{color:#b45309}
+.nw-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;padding:6px 4px;background:var(--card)}
+.nwc{display:block;width:100%;height:auto}.nw-g{stroke:var(--line);stroke-width:1}.nw-z{stroke:var(--mute);stroke-width:1.2}.nw-t{font-size:11px;fill:var(--mute);font-family:inherit}
+.nw-pos{fill:color-mix(in srgb,var(--em) 55%,transparent)}.nw-neg{fill:color-mix(in srgb,var(--pinki) 55%,transparent)}.nw-b{cursor:pointer;outline:none}.nw-b:hover .nw-pos,.nw-b.on .nw-pos{fill:var(--em)}.nw-b:hover .nw-neg,.nw-b.on .nw-neg{fill:var(--pinki)}
+.nw-l{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}.nw-d{fill:var(--bg);stroke:var(--ink);stroke-width:2;pointer-events:none}
+.invc .loanc-g small{display:block}.invc .loanc-g b,.invc .loanc-g>div:first-child b{color:var(--ink);font-size:19px}.invc .loanc-g b.pos{color:var(--emi)}.invc .loanc-g b.neg{color:var(--pinki)}.invc .loanc-g b.warn-t{color:#b45309}
 .loanc{border:2px solid var(--ink);border-radius:12px;padding:12px 14px;margin:0 0 12px;max-width:820px}
 .loanc-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.loanc-g span{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}.loanc-g b{font-size:19px;font-variant-numeric:tabular-nums}.loanc-g small{font-size:12px;font-weight:500;color:var(--mute)}
 .loanc-g>div:first-child b{color:var(--pinki);font-size:24px}
@@ -239,6 +245,14 @@ button.tbb{display:block;width:100%;text-align:left;font:inherit;color:inherit;c
 .hp-flash{outline:3px solid var(--em);outline-offset:6px;border-radius:8px;transition:outline-color 1s}
 .cpr{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 10px}.cpr button{padding:6px 12px;border-radius:99px;border:1px solid var(--line);font-size:14px;font-weight:600;min-height:36px;background:var(--bg)}.cpr button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .cpb{position:relative;display:flex;gap:3px;align-items:flex-end;height:110px;margin:0 0 12px;padding-bottom:18px}.cpb>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}.cpb i{display:block;width:72%;max-width:34px;background:var(--pinki);border-radius:3px 3px 0 0;opacity:.85}.cpb span{position:absolute;bottom:-18px;font-size:10px;color:var(--mute)}.cpb em{position:absolute;left:0;right:0;border-top:2px dashed var(--em);pointer-events:none}
+.nws{border:2px solid var(--ink);border-radius:12px;padding:12px 14px;margin:4px 0 14px;max-width:820px;display:grid;gap:10px}.nws-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}.nws-c>span{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}.nws-c>b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.nws-c>b.pos{color:var(--emi)}.nws-c>b.neg{color:var(--pinki)}
+.nws-bar{display:block;height:8px;border-radius:4px;margin:4px 0 6px;background:var(--em);min-width:2px}.nws-bar.neg{background:var(--pinki)}.nws-r{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}.nws-t{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:8px}.nws-t span{font-weight:700}.nws-t b{font-size:24px;font-variant-numeric:tabular-nums}
+@media (max-width:600px){.nws{margin:4px 12px 12px}.nws-g{grid-template-columns:1fr;gap:12px}.nws-c>b{font-size:20px}}.nws-r span:last-child{white-space:nowrap}.pa-add span{color:var(--emi);font-weight:600}
+.rm-quick{border:2px solid var(--em);border-radius:10px;padding:12px 14px;background:color-mix(in srgb,var(--em) 8%,transparent)}
+.rm-list{display:grid;grid-auto-rows:max-content;max-height:min(46vh,420px);overflow:auto;border:1px solid var(--line);border-radius:10px}
+.rm-r{display:grid;grid-template-columns:minmax(0,1fr) auto 96px;gap:10px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line)}
+.rm-r:last-child{border-bottom:0}.rm-r small{color:var(--mute);display:block}.rm-r .cb{display:flex;gap:8px;align-items:center}.rm-r input[data-rt]{min-height:36px!important;padding:4px 8px!important;text-align:right}
+@media (max-width:600px){.rm-list{max-height:none;overflow:visible}.rm-r{grid-template-columns:minmax(0,1fr) auto}.rm-r input[data-rt]{grid-column:1/-1}}
 .bal2{display:flex;flex-direction:column;gap:2px;margin:0 0 12px;max-width:820px}.bal2>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;background:var(--em);color:#fff;border-radius:12px;padding:10px 16px}.bal2.neg>div{background:var(--pinki)}.bal2 span{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;opacity:.92}.bal2>div b{font-size:28px;font-variant-numeric:tabular-nums}.bal2 p{margin:0;padding:2px 16px 0;font-size:14px;color:var(--mute)}.bal2 p b{color:var(--ink);font-weight:600;font-size:14px}
 .rc-un{display:grid;gap:2px;max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 10px}.rc-un label.cb{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;min-height:36px}.rc-un span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rc-un .rc-old span{white-space:normal}.rc-un .rc-old{background:var(--card);margin:0 -10px;padding:6px 10px;border-bottom:1px solid var(--line)}.rc-un .neg{color:var(--pinki)}.rc-un .pos{color:var(--emi)}
 body:has(.pb-add) .toast{bottom:calc(132px + env(safe-area-inset-bottom))}
@@ -268,7 +282,8 @@ const money=c=>{const cur=S.meta?.cur||'USD';if(cur!==fmCur){try{fm=new Intl.Num
 const plain=c=>((c||0)/100).toFixed(2);
 const parseAmt=s=>{s=String(s||'').replace(/[^\d.+\-]/g,'');const p=s.match(/[+-]?[\d.]+/g)||[];return Math.round(p.reduce((t,x)=>t+(parseFloat(x)||0),0)*100)};
 const CREDIT=new Set(['credit','loc']);
-const TYPES={checking:'Checking',savings:'Savings',cash:'Cash',credit:'Credit card',loc:'Line of credit',asset:'Other asset',liability:'Other liability',invest:'Investment',loan:'Loan / mortgage'};
+const TYPES={checking:'Checking',savings:'Savings',cash:'Cash',credit:'Credit card',loc:'Line of credit',retire:'401(k) / IRA / retirement',invest:'Brokerage / investment',college:'529 / college savings',cd:'CD',hsa:'HSA',asset:'Other asset (house, car)',liability:'Other liability',loan:'Loan / mortgage'};
+const INVEST_TYPES=new Set(['retire','invest','college','cd','hsa']);
 
 /* ---------- state ---------- */
 let S={meta:null,months:{}};
@@ -316,7 +331,7 @@ function recompute(){
   const carry={},conf={},R={};let cumInc=0,cumBud=0,cumOver=0,prevOver=0;
   for(let m=first;m<=last;m=addM(m,1)){
     const mb=S.months[m]?.b||{},mo=S.months[m]?.o||{},rows={};let over=0,bsum=0;
-    for(const v of Object.values(mb))bsum+=v;
+    for(const v of Object.values(mb))bsum+=v;bsum+=S.meta.rtaFix?.[m]||0; // one-time Ready to assign corrections (Match Ready to assign)
     for(const c of cats){
       if(c in mo)conf[c]=!!mo[c];
       const b=mb[c]||0,a=act[m]?.[c]||0,av=(carry[c]||0)+b+a;
@@ -882,11 +897,75 @@ function tbbDialog(m){
   <details ${rows.length?'open':''}><summary><b>Month by month</b></summary><div class="cp-wrap" style="max-height:300px"><table class="cp"><thead><tr><th>Month</th><th style="text-align:right">Not budgeted last month</th><th style="text-align:right">Overspent last month</th><th style="text-align:right">Income</th><th style="text-align:right">Budgeted</th><th style="text-align:right">Ready to assign</th></tr></thead><tbody>${rows.slice().reverse().map(x=>`<tr class="${x.m===m?'now':''}"><td>${esc(mName(x.m))}</td><td style="text-align:right">${esc(money(x.prev))}</td><td style="text-align:right">${esc(money(x.over))}</td><td style="text-align:right">${esc(money(x.inc))}</td><td style="text-align:right">${esc(money(x.bud))}</td><td style="text-align:right" class="${x.tbb<0?'neg':''}"><b>${esc(money(x.tbb))}</b></td></tr>`).join('')}</tbody></table></div></details>
   ${incTx.length?`<details><summary><b>Income for ${esc(mName(m))}</b> (${incTx.length})</summary>${tbl(incTx)}</details>`:''}
   ${checks.length?`<div><b>Worth checking</b><ul class="tb-chk">${checks.join('')}</ul></div>`:''}
-  <div class="acts"><button class="btn" value="xl" style="margin-right:auto">Export to Excel</button><button type="button" class="btn pri" data-close>Close</button></div>`,
-  (fd,act)=>{if(act==='xl'){const L=tbbRows(m,600);exportXlsx(fileBase()+' - Ready to assign by month',[{name:'Ready to assign',title:'Where Ready to assign comes from, through '+mName(m),cols:[['Month','s',16],['Not budgeted last month','$',22],['Overspent last month','$',20],['Income','$',14],['Budgeted','$',14],['Ready to assign','$',16]],rows:L.map(x=>[mName(x.m),x.prev/100,x.over/100,x.inc/100,x.bud/100,x.tbb/100])}]);return false}},
+  ${S.meta.rtaFix?.[m]?`<p class="note" style="margin:0">Budgeted in ${esc(tm)} includes a one-time Ready to assign correction of <b>${esc(money(-S.meta.rtaFix[m]))}</b>.</p>`:''}
+  <div class="acts"><button class="btn" value="xl" style="margin-right:auto">Export to Excel</button><button class="btn" value="match">Match Ready to assign</button><button type="button" class="btn pri" data-close>Close</button></div>`,
+  (fd,act)=>{if(act==='match'){closeDlg();setTimeout(()=>rtaMatch(m),60);return false}if(act==='xl'){const L=tbbRows(m,600);exportXlsx(fileBase()+' - Ready to assign by month',[{name:'Ready to assign',title:'Where Ready to assign comes from, through '+mName(m),cols:[['Month','s',16],['Not budgeted last month','$',22],['Overspent last month','$',20],['Income','$',14],['Budgeted','$',14],['Ready to assign','$',16]],rows:L.map(x=>[mName(x.m),x.prev/100,x.over/100,x.inc/100,x.bud/100,x.tbb/100])}]);return false}},
   f=>{$('#dlg').classList.add('wide');$('#dlg').addEventListener('close',()=>$('#dlg').classList.remove('wide'),{once:true});
     f.querySelectorAll('tr[data-tx]').forEach(r=>{const go=()=>{const id=r.dataset.tx;closeDlg();setTimeout(()=>txDialog(id),60)};r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}}});
     f.querySelector('[data-tbbcat]')?.addEventListener('click',()=>{closeDlg();setTimeout(catSheet,60)})});
+}
+/* ---------- Match Ready to assign: every dollar in a budget account is in a category or in Ready to assign ---------- */
+function rtaCheck(m){
+  const R=C.R[m];if(!R)return null;let X=0;for(const a of S.meta.accounts)if(!a.off)X+=C.bal[a.id]||0;
+  let Y=0;for(const c of catMap().keys())Y+=R.rows[c]?.av||0;
+  // what happens after m (later income, spending, budgeting) isn't part of m's Ready to assign
+  let fut=0;for(const [k,M] of Object.entries(S.months))if(k>m){for(const v of Object.values(M.b||{}))fut+=v;fut+=S.meta.rtaFix?.[k]||0}
+  let later=0;for(const [k,v] of Object.entries(C.inc))if(k>m)later+=v;
+  for(const [k,o] of Object.entries(C.act))if(k>m)for(const v of Object.values(o))later+=v;
+  for(const [k,v] of Object.entries(C.uncv||{}))if(k>m)later+=v;
+  const should=X-later-Y-fut;
+  return{X:X-later,Y,tbb:R.tbb,fut,should,gap:should-R.tbb}
+}
+function rtaMatch(m){
+  m=m||V.month;const R=C.R[m];if(!R)return;const K=rtaCheck(m),cats=catMap(),last={};
+  for(const M of Object.values(S.months))for(const t of Object.values(M.t||{})){const parts=t.sp?.length?t.sp:[{c:t.c}];for(const p of parts)if(p.c&&(!last[p.c]||t.d>last[p.c]))last[p.c]=t.d}
+  const old=addDays(today(),-365);
+  const L=[...cats.values()].map(c=>({c,av:R.rows[c.id]?.av||0})).filter(x=>x.av).sort((a,b)=>Math.abs(b.av)-Math.abs(a.av));
+  let uncAll=0;for(const v of Object.values(C.uncv||{}))uncAll+=v;let orAll=0;for(const v of Object.values(C.orph||{}))orAll+=v;
+  const gapWhy=[uncAll?`${C.uncat} transaction${C.uncat>1?'s':''} with no category (${money(uncAll)})`:'',orAll?`activity in deleted categories (${money(orAll)})`:'',
+    'credit card spending that went over budget in earlier months','old YNAB 4 history'].filter(Boolean);
+  const pos=L.filter(x=>x.av>0).reduce((s,x)=>s+x.av,0),neg=L.filter(x=>x.av<0).reduce((s,x)=>s+x.av,0),gapOn=Math.abs(K.gap)>=1;
+  const pickable=[...cats.values()].filter(c=>!c.g.debt),guess=(pickable.find(c=>!c.hidden&&/rainy|emergency|cushion|buffer|long.?term|savings/i.test(c.name))||pickable.find(c=>!c.hidden&&/rainy|savings|goals/i.test(c.g.name))||pickable.find(c=>!c.hidden))?.id;
+  const rest=K.should;
+  openDlg(`<h3>Match Ready to assign: ${esc(mName(m))}</h3>
+  <p style="margin:0">Every dollar in your budget accounts should be either <b>in a category</b> or <b>in Ready to assign</b>. Here’s how that adds up:</p>
+  <div class="tb-sum"><div><span>Money in your budget accounts</span><b>${esc(money(K.X))}</b></div><div><span>Held in categories</span><b>${esc(money(-K.Y))}</b></div>${K.fut?`<div><span>Assigned in later months</span><b>${esc(money(-K.fut))}</b></div>`:''}<div class="tb-eq"><span>= What Ready to assign should be</span><b class="${K.should<0?'neg':''}">${esc(money(K.should))}</b></div><div><span>Ready to assign shows</span><b class="${K.tbb<0?'neg':''}">${esc(money(K.tbb))}</b></div></div>
+  ${rest||gapOn?`<div class="rm-quick"><b>Quick clean up: make Ready to assign $0</b>
+    <p style="margin:4px 0 8px">${gapOn?`Fixes the ${esc(money(Math.abs(K.gap)))} difference, then `:''}${rest>0?`puts the <b>${esc(money(rest))}</b> with no job into`:rest<0?`takes the <b>${esc(money(-rest))}</b> shortage out of`:'leaves everything else as it is.'}</p>
+    ${rest?`<label style="max-width:420px">Category<select id="rm-qc">${pickable.map(c=>`<option value="${esc(c.id)}" ${c.id===guess?'selected':''}>${esc(c.g.name)}: ${esc(c.name)} (${esc(money(R.rows[c.id]?.av||0))})</option>`).join('')}</select></label>`:''}
+    <p class="note" id="rm-qn" style="margin:6px 0 0"></p>
+    <div class="tools" style="margin-top:8px"><button class="btn pri" value="clean">Clean up</button><span class="note">or adjust it yourself below</span></div></div>`:''}
+  ${gapOn?`<div class="warn" style="margin:0"><b>Step 1: Ready to assign is off by ${esc(money(Math.abs(K.gap)))}.</b> That money ${K.gap>0?'is in your accounts but isn’t counted anywhere':'is counted but isn’t in your accounts'}. Usually from: ${esc(gapWhy.join('; '))}.
+    <label class="cb" style="display:flex;gap:10px;align-items:flex-start;margin-top:8px"><input type="checkbox" id="rm-gap" checked><span>Fix it: correct Ready to assign by <b>${esc(money(K.gap))}</b> (a one-time correction, like the bank adjustment)</span></label></div>`
+   :`<p class="warn" style="background:color-mix(in srgb,var(--em) 15%,transparent);color:var(--emi);margin:0"><b>✓ Ready to assign adds up.</b> Every dollar in your accounts is accounted for.</p>`}
+  <div><b>${gapOn?'Step 2: ':''}Money sitting in categories</b> <span class="note">(${L.length} categor${L.length===1?'y':'ies'}: ${esc(money(pos))} held${neg?`, ${esc(money(neg))} overspent`:''})</span>
+  <p class="note" style="margin:4px 0">Tick a category to move its money back to Ready to assign (or cover its overspending), or type what it should hold. Old leftovers are the usual reason Ready to assign looks too low.</p>
+  <div class="tools" style="margin:4px 0"><button type="button" class="btn sm" id="rm-old">Tick ones not used in a year</button><button type="button" class="btn sm" id="rm-hid">Tick hidden ones</button><button type="button" class="btn sm" id="rm-none">Untick all</button></div>
+  <div class="rm-list">${L.map(({c,av})=>`<div class="rm-r"><label class="cb"><input type="checkbox" data-rc="${esc(c.id)}" data-old="${!last[c.id]||last[c.id]<old?1:0}" data-hid="${c.hidden||c.g.hidden?1:0}"><span><b>${esc(c.name)}</b> <small>${esc(c.g.name)}${c.hidden||c.g.hidden?' · hidden':''} · ${last[c.id]?'last used '+esc(fDate(last[c.id])):'never used'}</small></span></label><b class="${av<0?'neg':'pos'}">${esc(money(av))}</b><input inputmode="decimal" data-rt="${esc(c.id)}" placeholder="0.00" aria-label="New amount for ${esc(c.name)}"></div>`).join('')||'<p class="note" style="padding:8px">No categories are holding money.</p>'}</div></div>
+  <div class="tb-sum" style="margin-top:4px"><div class="tb-eq"><span>Ready to assign after this</span><b id="rm-after">${esc(money(K.tbb+(gapOn?K.gap:0)))}</b></div></div>
+  <p class="note" style="margin:0">Nothing is deleted. Changes go into ${esc(mName(m))}’s budget as one step you can undo.</p>
+  <div class="acts"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri" value="apply">Apply</button></div>`,
+  (fd,act)=>{
+    if(act==='clean'){const qc=document.querySelector('#rm-qc')?.value,moves=rest&&qc?[[qc,rest]]:[];
+      if(Math.abs(rest)>=100000||Math.abs(K.gap)>=100000){if(!confirm(`Clean up ${esc(mName(m))}: ${gapOn?`fix ${money(K.gap)}, `:''}${rest?`${rest>0?'put':'take'} ${money(Math.abs(rest))} ${rest>0?'into':'out of'} ${catNameOf(qc)}`:''}. Ready to assign becomes $0.00. Go ahead?`.replace(/&amp;/g,'&')))return false}
+      mut([mid(m),'meta'],()=>{const M=ensureM(m);for(const [c,d] of moves){const nb=(M.b[c]||0)+d;if(nb)M.b[c]=nb;else delete M.b[c]}
+        if(gapOn){S.meta.rtaFix=S.meta.rtaFix||{};const nf=(S.meta.rtaFix[m]||0)-K.gap;if(nf)S.meta.rtaFix[m]=nf;else delete S.meta.rtaFix[m]}},
+        `Cleaned up: Ready to assign is $0.00${rest&&qc?` (${money(rest)} ${rest>0?'to':'from'} ${catNameOf(qc)})`:''}`);return}
+    if(act!=='apply')return;const ch=rmChanges();if(!ch.n&&!ch.gap){toast('Nothing to change');return false}
+    if(Math.abs(ch.delta)>=100000&&!confirm(`This changes Ready to assign by ${money(ch.delta)}. Go ahead?`))return false;
+    mut([mid(m),'meta'],()=>{const M=ensureM(m);for(const [c,d] of ch.moves){const nb=(M.b[c]||0)+d;if(nb)M.b[c]=nb;else delete M.b[c]}
+      if(ch.gap){S.meta.rtaFix=S.meta.rtaFix||{};const nf=(S.meta.rtaFix[m]||0)-ch.gap;if(nf)S.meta.rtaFix[m]=nf;else delete S.meta.rtaFix[m]}},
+      `Ready to assign matched: now ${money(K.tbb+ch.delta)}`);},
+  f=>{$('#dlg').classList.add('wide');$('#dlg').addEventListener('close',()=>$('#dlg').classList.remove('wide'),{once:true});
+    const upd=()=>{const ch=rmChanges(),el=$('#rm-after');el.textContent=money(K.tbb+ch.delta);el.className=K.tbb+ch.delta<0?'neg':''};
+    const qs=f.querySelector('#rm-qc'),qn=f.querySelector('#rm-qn'),qu=()=>{if(!qs||!qn)return;const av=R.rows[qs.value]?.av||0,after=av+rest;qn.innerHTML=`${esc(catNameOf(qs.value))} goes from ${esc(money(av))} to <b class="${after<0?'neg':''}">${esc(money(after))}</b>.${after<0?' That leaves it negative. Taking money from old leftovers in Step 2 may fit better.':''}`};
+    qs?.addEventListener('change',qu);qu();
+    f.addEventListener('input',e=>{const t=e.target;if(t.dataset.rt!==undefined){const cb=f.querySelector(`[data-rc="${CSS.escape(t.dataset.rt)}"]`);if(cb&&t.value.trim())cb.checked=true}upd()});f.addEventListener('change',upd);
+    const tick=sel=>{f.querySelectorAll('[data-rc]').forEach(cb=>cb.checked=sel(cb));upd()};
+    f.querySelector('#rm-old').onclick=()=>tick(cb=>cb.checked||cb.dataset.old==='1');f.querySelector('#rm-hid').onclick=()=>tick(cb=>cb.checked||cb.dataset.hid==='1');f.querySelector('#rm-none').onclick=()=>tick(()=>false)});
+  function rmChanges(){const moves=[];let delta=0;
+    document.querySelectorAll('#dlg [data-rc]:checked').forEach(cb=>{const id=cb.dataset.rc,av=R.rows[id]?.av||0,tx=document.querySelector(`#dlg [data-rt="${CSS.escape(id)}"]`)?.value.trim(),target=tx?parseAmt(tx):0;if(isNaN(target))return;const d=target-av;if(d){moves.push([id,d]);delta-=d}});
+    const gap=document.querySelector('#rm-gap')?.checked?K.gap:0;delta+=gap;return{moves,n:moves.length,gap,delta}}
 }
 /* ---------- Possible duplicates ---------- */
 const dupDays=()=>{const v=S.meta?.dupDays;return v===0?0:(v||3)};
@@ -966,6 +1045,9 @@ const HELP=[
  {id:'bank',t:'How do I import transactions from my bank?',k:'import bank file download ofx qfx qif csv statement chase capital one amex venmo',b:`<ol><li>On your bank’s website, choose <b>Download transactions</b> or <b>Export</b>, as Quicken (QFX), Money (OFX) or CSV.</li><li>In the app, go to <b>Import</b>, pick the account, and choose the file.</li><li>Check the list and press <b>Add transactions</b>.</li></ol><p>Transactions you already have are skipped, and payees you’ve used get their usual category.</p>`,go:[['Import','import']]},
  {id:'recon',t:'How do I match an account to my bank?',k:'reconcile match bank card statement balance off wrong cleared pending adjustment fix misbalanced adjust correct',b:`<p>Open the account and press <b>Match my bank</b> (for a credit card, <b>Match my card</b>). Look at your bank’s website or app and type the <b>current balance</b> it shows. For a card, type what you owe as a normal number, like 450.00.</p><p>Then press <b>Check</b>:</p><ul><li><b>✓ It matches:</b> press <b>Done, lock it in</b>. Everything up to today is marked as matched.</li><li><b>Off by some amount:</b> the app counts every transaction as already at the bank. Untick any your bank <b>doesn’t</b> show yet (usually something from the last day or two), then press Check again. If one transaction explains the gap, the app tells you which.</li><li><b>Still off and you can’t find why:</b> press <b>Add a one-time adjustment</b>. The account then equals your bank. See “How do I fix a balance that’s been wrong for years?”</li></ul><p>Under the big balance you’ll see a small line: <b>Cleared</b> is what the bank has processed, and <b>pending</b> is what you’ve entered that may not be there yet. You don’t have to keep it up. Match sorts it out.</p>`,go:[['Accounts','accounts']]},
  {id:'cents',t:'How do I type cents on my phone?',k:'decimal point cents dot period type amount keypad phone keyboard change money dollars',b:`<p>On a phone you don’t need the decimal point. Just type the digits and the cents fill in, like a calculator: <b>4 2 5 0</b> becomes <b>$42.50</b>, and <b>5 0 0 0</b> becomes <b>$50.00</b>. Press ⌫ to take off the last digit.</p><p>Prefer typing the point yourself? Turn off <b>Type money without the decimal point</b> in Settings. It’s set separately on each phone or computer.</p>`,go:[['Settings','settings']]},
+ {id:'rtamatch',t:'How do I fix Ready to assign when it’s way off?',k:'ready to assign wrong off match fix too high too low negative every dollar job leftovers categories correct reset tbb to be budgeted',b:`<p>Every dollar in your budget accounts should be either <b>in a category</b> or <b>in Ready to assign</b>. When years of history leave the number looking wrong, use <b>Match Ready to assign</b>:</p><ol><li><b>Match your accounts to the bank first</b> (Match my bank on each account), so the starting point is right.</li><li>On the Budget page press <b>Clean up Ready to assign</b> (or tap Ready to assign, then <b>Match Ready to assign</b>).</li><li><b>Quick clean up:</b> pick a category such as Rainy Day or Emergency Fund and press <b>Clean up</b>. The app fixes any difference and puts the money with no job there (or takes a shortage out of it), so Ready to assign becomes $0.00. Or do it by hand with the steps below.</li><li><b>Step 1:</b> if the money doesn’t add up, the app shows the difference and offers a one-time correction. Leave it ticked to fix it.</li><li><b>Step 2:</b> you see every category still holding money, biggest first, with when it was last used. Tick old leftovers to move that money back to Ready to assign, or type what a category should really hold. <b>Tick ones not used in a year</b> is a quick start.</li><li>Watch <b>Ready to assign after this</b>, then press <b>Apply</b>.</li></ol><p>Nothing is deleted and your history stays. It all goes into this month’s budget as one step you can <b>Undo</b>. Then give the money in Ready to assign a job.</p>`,go:[['Budget','budget']]},
+ {id:'register',t:'How do I add a rental property or a business account kept in another app?',k:'rental property business ledger register spreadsheet excel csv import llc owner draw separate account hickory plank landlord rent',b:`<p>Export the account’s transactions from the other app as an Excel or CSV file with <b>Date</b>, <b>Category</b>, <b>Payee</b> and <b>Expense</b>/<b>Income</b> (or <b>Amount</b>) columns. Then go to <b>Import › Register or ledger spreadsheet</b> and choose the file.</p><ul><li>The app makes a <b>new account</b> and a <b>category group</b> with the spreadsheet’s categories, plus <b>Owner draw</b>.</li><li>Income such as rent goes to <b>Ready to assign</b>. Expenses go to their categories.</li><li><b>Cover past spending</b> (ticked) budgets the old months so they don’t show as overspent, and Ready to assign comes out even.</li><li>Type what the bank shows today. Money moved out to you that isn’t in the spreadsheet is recorded as one <b>Owner draw</b>, so the account matches the bank.</li></ul><p>From then on, enter the account like any other: rent as income, bills from its categories, and money you take out as Owner draw.</p>`,go:[['Import','import']]},
+ {id:'invest',t:'How do I track a 401(k), IRA, CD or 529 college savings?',k:'401k 401(k) ira roth retirement investment brokerage cd certificate deposit 529 college savings hsa net worth value update balance stocks',b:`<ol><li><b>+ Add account</b> and choose the type: <b>401(k) / IRA / retirement</b>, <b>Brokerage / investment</b>, <b>529 / college savings</b>, <b>CD</b> or <b>HSA</b>. Type today’s value. It’s set to tracking only, so it doesn’t change your budget.</li><li>It shows under <b>Investments & savings plans</b> and counts in your <b>net worth</b>. The Accounts page shows <b>what you own</b> (cash plus investments) against <b>what you owe</b> (credit cards, mortgage and loans), and Reports › Net Worth charts it month by month.</li><li>When a statement comes, open the account and press <b>Update value</b>. Type the new balance and its date. The change is recorded as a market gain or loss (interest for a CD), and the card shows when you last updated it.</li></ol><p><b>Paying from it:</b> paying a school straight from a 529 (or using a CD) is a transaction in that account. As tracking only, it doesn’t touch your budget. If you want those payments in budget categories like College, turn off <b>Tracking only</b> in Edit account; then Update value asks which category a gain or loss goes to. Moving money from it into checking is a transfer; give the money a category, or put it in Ready to assign, when it arrives.</p><p>For a CD, Update value also keeps the maturity date and rate.</p>`,go:[['Accounts','accounts']]},
  {id:'adjust',t:'How do I fix a balance that’s been wrong for years?',k:'adjustment one time journal entry fix wrong balance missed transactions years off drift correct misbalanced start over fresh budget',b:`<p>You don’t need to start a fresh budget. Use <b>Match my bank</b> and, when it’s still off, <b>Add a one-time adjustment</b>. It adds one transaction named <b>Balance adjustment</b>, dated today, for the difference, like a journal entry. Your history stays as it is, and the account equals the bank from today on.</p><ol><li>Make a backup first: Settings › Backups › <b>Back up now</b>.</li><li>Do one account at a time: checking, savings, then each card.</li><li>Check the amount looks sensible. If it’s close to the size of one recent transaction, that transaction is probably ticked or unticked by mistake. The app asks you to double-check any adjustment of $1,000 or more.</li></ol><p><b>Your budget:</b> the adjustment goes into <b>Ready to assign</b> this month. If the bank had less than the app, Ready to assign goes down and can go negative. That money was never really there, so move some from categories that have extra. Tracking accounts don’t touch the budget.</p><p>Made a mistake? Press <b>Undo</b>, or delete the Balance adjustment row and match again.</p>`,go:[['Accounts','accounts']]},
  {id:'catedit',t:'How do I add, rename, hide or delete categories?',k:'add category new rename hide delete remove edit group',b:`<p>On the <b>desktop</b> Budget page: <b>+ Category</b> adds one; <b>Edit categories</b> shows Rename, Hide and Delete for every category and group. Hidden categories can be brought back with <b>Show hidden</b>. Deleting a category that’s been used asks where to move its money and transactions.</p><p>On the phone, <b>Budget tools › Edit categories</b> lets you hide, rename or delete.</p>`,go:[['Budget','budget']]},
  {id:'payee',t:'How do I hide payees I rarely use?',k:'payee hide remove one time restaurant vendor list',b:`<p>On the desktop, open <b>Payees</b>. Hide any you don’t need, or hide all not used in 12 months. Hidden payees stay out of the type-ahead list. If you type one in full, the app asks before using it.</p>`,go:[['Payees','payees']]},
@@ -1054,6 +1136,7 @@ function render(){
   const sb=!isPhone()&&S.meta&&S.meta.accounts.length&&['budget','tx','accounts','reports'].includes(V.v)?sidebar():'';
   el.classList.toggle('has-sb',!!sb);el.innerHTML=sb?`<div class="dlay">${sb}<div class="dmain">${body}</div></div>`:body;
   status();applyPics();if(V.v==='settings'&&S.meta)bkFill();
+  el.querySelectorAll('.nw-wrap').forEach(w=>{w.scrollLeft=w.scrollWidth}); // newest months in view
 }
 function welcome(){
   return `<style>.wel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:2px solid var(--ink);border-radius:10px;overflow:hidden}.wel>div{padding:28px}.wel .a{background:var(--em);color:#fff}.wel .b{background:var(--pink);color:var(--pinki)}.wel .c{background:var(--card);border-left:2px solid var(--ink)}@media(max-width:640px){.wel .c{border-left:0;border-top:2px solid var(--ink)}}.wel h2{margin-bottom:12px}.wel p{max-width:46ch}@media(max-width:640px){.wel{grid-template-columns:1fr}}</style>
@@ -1063,18 +1146,27 @@ function welcome(){
 function copyLast(){const p=S.months[addM(V.month,-1)]?.b||{};const cur=S.months[V.month]?.b||{};const add=Object.entries(p).filter(([c])=>!cur[c]);if(!add.length){toast('Nothing to copy — every category already has an amount or last month was empty.');return}mut([mid(V.month)],()=>{const M=ensureM(V.month);add.forEach(([c,v])=>M.b[c]=v)},'Copied '+add.length+' amounts from last month')}
 /* ---------- Account lists (YNAB 4 style sidebar + phone accounts) ---------- */
 const DEBT_TYPES=new Set(['loan','liability','loc','credit']);
-function acctSections(){
+function acctSections(keep){
   const A=S.meta.accounts,bal=a=>C.bal[a.id]||0;
   const secs=[
     {k:'bud',t:'Budget accounts',L:A.filter(a=>!a.off&&!a.closed)},
+    {k:'inv',t:'Investments & savings plans',sub:'401(k), IRA, CDs, 529',L:A.filter(a=>a.off&&!a.closed&&INVEST_TYPES.has(a.type))},
     {k:'debt',t:'Loans & long-term debt',L:A.filter(a=>a.off&&!a.closed&&DEBT_TYPES.has(a.type))},
-    {k:'trk',t:'Tracking accounts',sub:'investments & other assets',L:A.filter(a=>a.off&&!a.closed&&!DEBT_TYPES.has(a.type))},
+    {k:'trk',t:'Tracking accounts',sub:'other assets',L:A.filter(a=>a.off&&!a.closed&&!DEBT_TYPES.has(a.type)&&!INVEST_TYPES.has(a.type))},
     {k:'cls',t:'Closed accounts',L:A.filter(a=>a.closed)}
   ];
   secs.forEach(s=>s.tot=s.L.reduce((n,a)=>n+bal(a),0));
-  return secs.filter(s=>s.L.length);
+  return secs.filter(s=>s.L.length||(keep&&(s.k==='inv'||s.k==='debt')));
 }
 const netWorthNow=()=>S.meta.accounts.reduce((n,a)=>n+(C.bal[a.id]||0),0);
+function nwSummary(){
+  const L=S.meta.accounts.filter(a=>!a.closed),bal=a=>C.bal[a.id]||0,sum=f=>L.filter(f).reduce((n,a)=>n+bal(a),0);
+  const own=[['Cash & bank accounts',sum(a=>!INVEST_TYPES.has(a.type)&&!DEBT_TYPES.has(a.type)&&a.type!=='asset'&&bal(a)>0)],['Investments & savings plans',sum(a=>INVEST_TYPES.has(a.type))],['Home, car & other assets',sum(a=>a.type==='asset'&&bal(a)>0)]];
+  const owe=[['Credit cards',-sum(a=>CREDIT.has(a.type)&&bal(a)<0)],['Mortgage & loans',-sum(a=>(LOAN_TYPES.has(a.type)||a.type==='liability')&&bal(a)<0)],['Other',-sum(a=>!CREDIT.has(a.type)&&!LOAN_TYPES.has(a.type)&&a.type!=='liability'&&!INVEST_TYPES.has(a.type)&&bal(a)<0)]];
+  const O=own.reduce((n,x)=>n+x[1],0),W=owe.reduce((n,x)=>n+x[1],0),nw=O-W,mx=Math.max(1,O,W);
+  const col=(t,rows,tot,cls)=>`<div class="nws-c"><span>${t}</span><b class="${cls}">${esc(money(tot))}</b><i class="nws-bar ${cls}" style="width:${(tot/mx*100).toFixed(1)}%"></i>${rows.filter(x=>x[1]).map(x=>`<div class="nws-r"><span>${esc(x[0])}</span><span>${esc(money(x[1]))}</span></div>`).join('')}</div>`;
+  return `<div class="nws"><div class="nws-g">${col('What you own',own,O,'pos')}${col('What you owe',owe,W,'neg')}</div><div class="nws-t"><span>Net worth</span><b class="${nw<0?'neg':''}">${esc(money(nw))}</b></div></div>`;
+}
 function openAcctReg(id){Object.assign(V,{v:'tx',acct:id||'',cat:null,onlyUncat:false,payee:null,catMonth:null,q:'',back:null,limit:100});recompute();render();scrollTo(0,0)}
 function sidebar(){
   V.sbc=V.sbc||{cls:true};
@@ -1094,10 +1186,12 @@ function vAccountsPhone(){
   const nw=netWorthNow();
   let h=`<div class="pa-top"><h2>Accounts</h2><button class="btn sm" data-act="addacct">+ Account</button></div>
   <button class="pa-row pa-all" data-act="vacct" data-id=""><span>All accounts</span><b class="pill2 ${nw<0?'neg':''}">${esc(money(nw))}</b><i>›</i></button>`;
-  for(const s of acctSections()){const shut=s.k==='cls'&&!V.showClosed;
+  if(S.meta.accounts.length)h+=nwSummary();
+  for(const s of acctSections(true)){const shut=s.k==='cls'&&!V.showClosed;
     h+=`<div class="pa-h"><span>${esc(s.t)}${s.sub?`<small>${esc(s.sub)}</small>`:''}</span><b class="${s.tot<0?'neg':''}">${esc(money(s.tot))}</b></div>`;
     if(shut){h+=`<button class="pa-row" data-act="showclosed"><span class="note">Show ${s.L.length} closed account${s.L.length>1?'s':''}</span><i>›</i></button>`;continue}
-    h+=s.L.map(a=>`<button class="pa-row" data-act="vacct" data-id="${esc(a.id)}"><span>${esc(a.name)}${a.loan?`<small class="note" style="display:block;font-weight:500;font-size:13px">≈ ${esc(money(loanNow(a).left))} principal left (estimate)</small>`:''}</span><b class="pill2 ${(C.bal[a.id]||0)<0?'neg':''}">${esc(money(C.bal[a.id]))}</b><i>›</i></button>`).join('')}
+    h+=s.L.map(a=>`<button class="pa-row" data-act="vacct" data-id="${esc(a.id)}"><span>${esc(a.name)}${a.loan?`<small class="note" style="display:block;font-weight:500;font-size:13px">≈ ${esc(money(loanNow(a).left))} principal left (estimate)</small>`:''}</span><b class="pill2 ${(C.bal[a.id]||0)<0?'neg':''}">${esc(money(C.bal[a.id]))}</b><i>›</i></button>`).join('');
+    if(s.k==='inv'||s.k==='debt')h+=`<button class="pa-row pa-add" data-act="addacct" data-k="${s.k==='inv'?'retire':'loan'}"><span>${s.k==='inv'?'+ Add a 401(k), IRA, CD or 529':'+ Add a mortgage or loan'}</span><i>›</i></button>`;}
   if(!S.meta.accounts.length)h+='<p class="note" style="padding:12px">Add your checking, savings, cash and credit card accounts to get started.</p>';
   h+=`<p class="note" style="padding:10px 14px">Tap an account to see its transactions and add the ones you missed from a statement. Loans and mortgages go under <b>Loans & long-term debt</b>: add an account with type “Loan / mortgage” or “Other liability” and check “Tracking only”.</p>`;
   return h;
@@ -1106,14 +1200,15 @@ function balStrip(aid){
   const A=aid?acctMap().get(aid):null,loan=A&&(A.loan||LOAN_TYPES.has(A.type)),card=A&&CREDIT.has(A.type);
   const bal=aid?(C.bal[aid]||0):netWorthNow(),clr=aid?(C.clr[aid]||0):S.meta.accounts.reduce((n,a)=>n+(C.clr[a.id]||0),0),un=bal-clr;
   const n=aid&&!loan?[...TXI.keys()].filter(id=>{const t=getTx(id);return t&&t.a===aid&&!t.cl}).length:0;
-  const label=!aid?'All accounts':loan?'Balance owed':card?'Card balance':'Working balance';
-  const sub=loan||!aid?'':(un?`Cleared ${esc(money(clr))} · <b>${esc(money(un))}</b> pending${n?` in ${n} transaction${n>1?'s':''}`:''}`:`All cleared${A?.rec?` · matched ${esc(fDate(A.rec.d))}`:''}`);
+  const inv=A&&INVEST_TYPES.has(A.type);
+  const label=!aid?'Net worth · all accounts':loan?'Balance owed':card?'Card balance':inv?'Value':'Working balance';
+  const sub=loan||inv||!aid?'':(un?`Cleared ${esc(money(clr))} · <b>${esc(money(un))}</b> pending${n?` in ${n} transaction${n>1?'s':''}`:''}`:`All cleared${A?.rec?` · matched ${esc(fDate(A.rec.d))}`:''}`);
   return `<div class="bal2 ${bal<0?'neg':''}"><div><span>${label}</span><b>${esc(money(loan||card?(bal<0?bal:bal):bal))}</b></div>${sub?`<p>${sub}</p>`:''}</div>`;
 }
 function vTxPhone(){
   const A=acctMap(),list=filteredTx();txRows=list;const AA=V.acct?A.get(V.acct):null,site=AA?bankSite(AA):null;
   let h=`<div class="pr-top"><button class="btn sm" data-act="go" data-v="accounts">‹ Accounts</button><h2>${esc(AA?AA.name:'All accounts')}</h2>${AA?`<button class="btn sm" data-act="openacct" data-id="${esc(AA.id)}">Edit</button>`:'<span></span>'}</div>
-  ${balStrip(V.acct)}${AA?loanCard(AA):''}
+  ${balStrip(V.acct)}${AA?loanCard(AA)+invCard(AA):''}
   <div class="pr-tools"><input id="fQ" type="search" placeholder="Search" value="${esc(V.q)}" aria-label="Search transactions"><label class="btn sm" style="position:relative;overflow:hidden">Scan receipt<input type="file" id="scanIn" accept="image/*" style="position:absolute;inset:0;opacity:0"></label>${AA?`<button class="btn sm" data-act="recon" data-id="${esc(AA.id)}">${esc(matchLabel(AA))}</button>`:''}${site?`<a class="btn sm" href="${esc(site)}" target="_blank" rel="noopener" style="text-decoration:none">Bank</a>`:''}</div>
   ${V.cat||V.onlyUncat||V.payee||V.catMonth?`<div class="pr-tools"><button class="btn sm" data-act="clearf">Clear filter ×</button>${V.back==='reports'?`<button class="btn sm" data-act="go" data-v="reports">‹ Reports</button>`:''}</div>`:''}`;
   if(!list.length)h+='<p class="note" style="padding:12px">No transactions yet. Tap Add Transaction to enter one.</p>';
@@ -1273,7 +1368,7 @@ function vBudget(){
   let h=`<div class="mnav"><button class="btn" data-act="mon" data-k="-1" aria-label="Previous month">‹</button><h2>${esc(mName(V.month))}</h2><button class="btn" data-act="mon" data-k="1" aria-label="Next month">›</button></div>
   <div style="text-align:center;margin-bottom:12px">${V.month!==curM()?'<button class="btn sm" data-act="mon" data-k="0">Back to this month</button>':''}</div>
   <section class="hero"><button class="tbb ${tbbNeg?'neg':''}" data-act="tbbwhy" title="See where this number comes from"><div>${tbbNeg?'Over-assigned':'Ready to assign'} <span class="tb-why">What’s in this? ›</span></div><div class="big" id="tbbBig">${esc(money(r.tbb))}</div><div style="opacity:.9;font-size:14px">${tbbNeg?'You’ve assigned more than you have. Take money back from a category.':'Give each of these dollars a job.'}</div></button>
-  <div class="det"><div><span>Income this month</span><b>${esc(money(r.inc))}</b></div><div><span>Assigned this month</span><b>${esc(money(-r.bud))}</b></div><div><span>Overspent last month</span><b>${esc(money(-r.overPrev))}</b></div></div></section>`;
+  <div class="det"><div><span>Income this month</span><b>${esc(money(r.inc))}</b></div><div><span>Assigned this month</span><b>${esc(money(-r.bud))}</b></div><div><span>Overspent last month</span><b>${esc(money(-r.overPrev))}</b></div>${r.tbb?`<div><button class="btn sm" data-act="rtaclean" style="margin-top:4px">Clean up Ready to assign</button></div>`:''}</div></section>`;
   if(DIR&&dirPerm!=='granted')h+=`<div class="warn" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>To sync, your browser needs your OK to use your Dropbox folder again.</span><button class="btn sm pri" data-act="dirallow">Allow folder access</button></div>`;
   const vis=shownCatIds(),dc=debtCats();const overs=Object.entries(r.rows).filter(([c,x])=>x.av<0&&vis.has(c)&&!dc.has(c));
   if(overs.length){const cm=catMap();h+=`<div class="warn" style="display:flex;gap:12px;align-items:center;overflow-wrap:anywhere"><img src="cat-mini.png" alt="" width="44" height="44" class="zoom lc" style="border-radius:50%;flex:none"><span><b>${overs.length===1?'1 category is':overs.length+' categories are'} over budget</b> this month: ${overs.slice(0,3).map(([c,x])=>esc(cm.get(c)?.name||'?')+' ('+esc(money(-x.av))+')').join(', ')}${overs.length>3?' and '+(overs.length-3)+' more':''}. Tap its red amount to cover it.</span></div>`}
@@ -1332,7 +1427,7 @@ function vTx(){
   let h=`<style>.txt{width:100%;border-collapse:collapse}.txt th{text-align:left;font-size:13px;color:var(--mute);font-weight:500;padding:6px 8px}.txt td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.txt td.dk:first-child{white-space:nowrap}.txt tr{cursor:pointer}.txt tr:hover td{background:var(--card)}.txt .amt{text-align:right;font-weight:600;white-space:nowrap}.txt .in{color:var(--emi)}.txt .nc{color:var(--pinki)}.cl{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}.cl.on{background:var(--em);border-color:var(--em)}.cl.rec{background:var(--ink);border-color:var(--ink)}.fl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.fl select,.fl input{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}.fl input{flex:1 1 200px}.txt .meta{display:none}.rtag{font-size:12px;font-weight:600;color:var(--emi);background:color-mix(in srgb,var(--em) 14%,transparent);padding:1px 7px;border-radius:99px;vertical-align:1px}
   @media(max-width:600px){.txt thead{display:none}.txt tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"p a c" "m m c";column-gap:12px;row-gap:2px;padding:10px 4px;border-bottom:1px solid var(--line)}.txt td{border:0;padding:0}.txt .dk{display:none}.txt .py{grid-area:p;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.txt .amt{grid-area:a}.txt .clc{grid-area:c;align-self:center}.txt .meta{grid-area:m;display:grid;font-size:13px;color:var(--mute)}.txt .meta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.txt .cl{width:28px;height:28px}}</style>
   <div class="mnav" style="justify-content:space-between"><h2 style="text-align:left">${V.acct?esc(A.get(V.acct)?.name||'Account'):'All transactions'}</h2></div>`;
-  h+=balStrip(V.acct);if(V.acct){const LA=A.get(V.acct);if(LA)h+=loanCard(LA)}
+  h+=balStrip(V.acct);if(V.acct){const LA=A.get(V.acct);if(LA)h+=loanCard(LA)+invCard(LA)}
   {const AA=V.acct?A.get(V.acct):null,site=AA?bankSite(AA):null;h+=`<div class="tools rtools" style="align-items:center;margin:4px 0 12px"><button class="btn pri" data-act="newtx">+ Add transaction${AA?` <span class="sub">to ${esc(AA.name)}</span>`:''}</button>${AA?`<button class="btn sm" data-act="openacct" data-id="${esc(V.acct)}">Edit account</button>`:''}${site?`<a class="btn sm" href="${esc(site)}" target="_blank" rel="noopener" style="text-decoration:none">Check at bank</a>`:''}${C.uncat?`<button class="btn sm" data-act="catsheet">⚑ ${C.uncat} to categorize</button>`:''}${findDups().length?`<button class="btn sm" data-act="dupsheet">⧉ ${findDups().length} possible duplicate${findDups().length>1?'s':''}</button>`:''}<span style="flex:1"></span>${AA?`<button class="btn sm quiet" data-act="recon" data-id="${esc(V.acct)}">${esc(matchLabel(AA))}</button>`:''}</div>`}
   h+=`<div class="fl"><select id="fAcct" aria-label="Account"><option value="">All accounts</option>${accts.map(a=>`<option value="${esc(a.id)}" ${a.id===V.acct?'selected':''}>${esc(a.name)}</option>`).join('')}</select><input id="fQ" type="search" placeholder="Search payee, memo, category, amount" value="${esc(V.q)}" aria-label="Search">${V.cat||V.catGroup||V.onlyUncat||V.payee||V.catMonth||V.dfrom?`<button class="btn sm" data-act="clearf">Clear filter ×</button>`:''}${V.back==='reports'?`<button class="btn sm" data-act="go" data-v="reports">‹ Back to Reports</button>`:''}${V.back==='budget'?`<button class="btn sm" data-act="go" data-v="budget">‹ Back to Budget</button>`:''}</div>${V.cat||V.catGroup||V.payee||V.catMonth||V.dfrom?`<p class="note" style="margin:-4px 0 10px">Showing ${esc([V.cat==='__income'?'income':V.cat==='__spend'?'spending':V.cat?cleanName(catMap().get(V.cat)?.name||''):'',V.catGroup?cleanName(S.meta.groups.find(g=>g.cats.some(c=>c.id===V.catGroup[0]))?.name||'')+' (whole group)':'',V.payee||'',V.catMonth?mName(V.catMonth):'',V.dfrom?rangeLabel([V.dfrom,V.dto||V.dfrom]):''].filter(Boolean).join(' · '))}</p>`:''}`;
   if(!list.length)return h+'<p class="note">No transactions yet.</p>';
@@ -1344,13 +1439,14 @@ function vTx(){
 }
 function vAccounts(){
   if(isPhone())return vAccountsPhone();
-  const groups=acctSections().map(s=>[s.t+(s.sub?' ('+s.sub+')':'')+' · '+money(s.tot),a=>s.L.includes(a)]);
+  const groups=acctSections(true).map(s=>[s.t+(s.sub?' ('+s.sub+')':'')+' · '+money(s.tot),a=>s.L.includes(a),s.k]);
   let net=0;S.meta.accounts.forEach(a=>net+=C.bal[a.id]||0);
-  let h=`<style>.ac{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin:10px 0 24px}.ac button{text-align:left;border:2px solid var(--ink);border-radius:10px;padding:14px;display:grid;gap:2px;background:var(--bg)}.ac .bal{font-size:24px;font-weight:800}.ac .neg{color:var(--pinki)}</style>
+  let h=`<style>.ac{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin:10px 0 24px}.ac button{text-align:left;border:2px solid var(--ink);border-radius:10px;padding:14px;display:grid;gap:2px;background:var(--bg)}.ac .bal{font-size:24px;font-weight:800}.ac .neg{color:var(--pinki)}.ac .ac-add{border-style:dashed;background:var(--card);order:99}</style>
   <p class="note" style="margin:0 0 8px">Click an account to see its transactions. Use Edit on its page to rename it, set its bank website, or close it. Loans and mortgages show under Loans & long-term debt (account type “Loan / mortgage” or “Other liability”, tracking only).</p>
-  <div class="mnav" style="justify-content:space-between"><h2 style="text-align:left">Accounts</h2><button class="btn pri" data-act="addacct">+ Account</button></div><p>Net worth <b style="font-size:22px">${esc(money(net))}</b></p>`;
-  for(const [title,f] of groups){const L=S.meta.accounts.filter(f);if(!L.length)continue;
-    h+=`<h3>${title}</h3><div class="ac">${L.map(a=>`<button data-act="vacct" data-id="${esc(a.id)}"><span class="note">${esc(TYPES[a.type]||a.type)}</span><b>${esc(a.name)}</b><span class="bal ${(C.bal[a.id]||0)<0?'neg':''}">${esc(money(C.bal[a.id]))}</span><span class="note">${a.loan?`≈ ${esc(money(loanNow(a).left))} principal left (estimate)`:`Cleared ${esc(money(C.clr[a.id]))}${a.rec?' · reconciled '+esc(fDate(a.rec.d)):''}`}</span></button>`).join('')}</div>`}
+  <div class="mnav" style="justify-content:space-between"><h2 style="text-align:left">Accounts</h2><button class="btn pri" data-act="addacct">+ Account</button></div>${S.meta.accounts.length?nwSummary():''}`;
+  for(const [title,f,k] of groups){const L=S.meta.accounts.filter(f);if(!L.length&&k!=='inv'&&k!=='debt')continue;
+    const add=k==='inv'?`<button data-act="addacct" data-k="retire" class="ac-add"><b>+ Add an investment</b><span class="note">401(k), IRA, CD, 529 college savings, brokerage or HSA. Update the value from each statement.</span></button>`:k==='debt'?`<button data-act="addacct" data-k="loan" class="ac-add"><b>+ Add a mortgage or loan</b><span class="note">The app estimates the principal left and how to pay it off sooner.</span></button>`:'';
+    h+=`<h3>${title}</h3><div class="ac">${add}${L.map(a=>`<button data-act="vacct" data-id="${esc(a.id)}"><span class="note">${esc(TYPES[a.type]||a.type)}</span><b>${esc(a.name)}</b><span class="bal ${(C.bal[a.id]||0)<0?'neg':''}">${esc(money(C.bal[a.id]))}</span><span class="note">${a.loan?`≈ ${esc(money(loanNow(a).left))} principal left (estimate)`:`Cleared ${esc(money(C.clr[a.id]))}${a.rec?' · reconciled '+esc(fDate(a.rec.d)):''}`}</span></button>`).join('')}</div>`}
   if(!S.meta.accounts.length)h+='<p class="note">Add your checking, savings, cash and credit card accounts to get started.</p>';
   return h;
 }
@@ -1503,6 +1599,39 @@ function lcResult(a,monthly,lump){
   ${!same&&s.saved?`<div class="lc-big ${s.saved>0?'win':''}"><span>${s.saved>0?'Interest you’d save':'Extra interest'}</span><b>${esc(money(Math.abs(s.saved)))}</b><small>over the rest of the loan</small></div>`:''}
   <div class="lc-bars" aria-hidden="true"><div><span>Now</span><i style="width:100%"></i><em>${esc(ymText(total))}</em></div><div><span>With extra</span><i class="g" style="width:${Math.max(3,nw/total*100)}%"></i><em>${esc(ymText(nw))}</em></div></div>`;
 }
+/* ---------- Investments: values typed in from statements, with the date they were last updated ---------- */
+function invLast(a){if(a.inv?.upd)return a.inv.upd;let d=null;for(const id of TXI.keys()){const t=getTx(id);if(t?.a===a.id&&(!d||t.d>d.d))d={d:t.d}}return d}
+function invCard(a){
+  if(!INVEST_TYPES.has(a.type)&&!(a.off&&a.type==='asset'))return '';
+  const bal=C.bal[a.id]||0,u=invLast(a),days=u?daysBetween(u.d,today()):null,stale=days==null||days>90;
+  let gain=0;for(const id of TXI.keys()){const t=getTx(id);if(t?.a===a.id&&t.mk&&t.d>=today().slice(0,4)+'-01-01')gain+=t.v}
+  const I=a.inv||{};
+  return `<div class="loanc invc"><div class="loanc-g"><div><span>Last updated</span><b class="${stale?'warn-t':''}">${u?esc(fDate(u.d)):'Never'}</b><small>${days==null?'':days===0?'today':days+' day'+(days>1?'s':'')+' ago'}</small></div><div><span>Gain this year</span><b class="${gain<0?'neg':'pos'}">${esc(money(gain))}</b><small>from value updates</small></div>${a.type==='cd'&&I.mat?`<div><span>Matures</span><b>${esc(fDate(I.mat))}</b>${I.rate?`<small>${esc(String(I.rate))}% APY</small>`:''}</div>`:''}</div>
+  ${stale?`<p class="note" style="margin:8px 0 0">${u?'It’s been a while.':'No value yet.'} Look at your latest statement or the website and update the value.</p>`:''}
+  <div class="tools" style="margin-top:8px"><button class="btn pri sm" data-act="invupd" data-id="${esc(a.id)}">Update value</button>${a.type==='college'||a.type==='cd'?`<span class="note">${a.off?'Tracking only: payments from here don’t touch your budget. To plan college costs in your budget, turn off Tracking only in Edit account.':'In your budget: give payments from here a category, like College.'}</span>`:''}</div></div>`;
+}
+function invDialog(aid){
+  const a=acctMap().get(aid);if(!a)return;const I=a.inv||{};
+  openDlg(`<h3>Update value: ${esc(a.name)}</h3>
+  <p style="margin:0">Type the balance from your latest statement or the account’s website. The change since last time is recorded as <b>${a.type==='cd'?'interest':'gain or loss'}</b>.${a.off?' It doesn’t touch your budget.':''}</p>
+  <div class="row"><label>Value<input name="v" id="iv-v" inputmode="decimal" required placeholder="${esc(plain(C.bal[aid]||0))}"></label><label>As of <span class="note">(blank = today)</span><input type="date" name="d" id="iv-d" value="${today()}"></label></div>
+  ${a.off?'':(()=>{const cs=[...catMap().values()].filter(c=>!c.g.debt&&!c.hidden),g=I.cat||cs.find(c=>/college|529|tuition|school/i.test(c.name+' '+a.name)&&/college|529|tuition|school/i.test(c.name))?.id||cs.find(c=>c.name.toLowerCase()===a.name.toLowerCase())?.id||'inc';
+    return `<label>This account is in your budget, so put the gain or loss in<select name="cat"><option value="inc" ${g==='inc'?'selected':''}>Ready to assign</option>${cs.map(c=>`<option value="${esc(c.id)}" ${c.id===g?'selected':''}>${esc(c.g.name)}: ${esc(c.name)}</option>`).join('')}</select></label>`})()}
+  ${a.type==='cd'?`<div class="row"><label>Matures on <span class="note">(optional)</span><input type="date" name="mat" value="${esc(I.mat||'')}"></label><label>Rate, APY % <span class="note">(optional)</span><input name="rate" inputmode="decimal" value="${esc(I.rate!=null?String(I.rate):'')}"></label></div>`:''}
+  <p class="note" id="iv-pv" style="margin:0"></p>
+  <div class="acts"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri" value="save">Save</button></div>`,
+  (fd,act)=>{if(act!=='save')return;const v=parseAmt(fd.get('v')),d=fd.get('d')||today();if(isNaN(v)){toast('Enter the value');return false}
+    const before=balAsOf(aid,d),diff=v-before;
+    mut(['meta',mid(d.slice(0,7))],()=>{const x=S.meta.accounts.find(y=>y.id===aid);x.inv=x.inv||{};x.inv.upd={d,v};
+      if(a.type==='cd'){const mat=fd.get('mat'),rt=String(fd.get('rate')||'').trim();if(mat)x.inv.mat=mat;else delete x.inv.mat;if(rt&&!isNaN(+rt))x.inv.rate=+rt;else delete x.inv.rate}
+      const cat=a.off?null:(fd.get('cat')||'inc');if(!a.off)x.inv.cat=cat;
+      if(diff)ensureM(d.slice(0,7)).t[uid()]={d,a:aid,p:a.type==='cd'?'Interest':diff>0?'Market gain':'Market loss',c:cat,m:'Value updated from statement',v:diff,cl:2,mk:1}},
+      diff?`${a.name}: ${diff>0?'up':'down'} ${money(Math.abs(diff))}, now ${money(v)}`:`${a.name}: value confirmed`)},
+  f=>{const vi=f.querySelector('#iv-v'),di=f.querySelector('#iv-d'),pv=f.querySelector('#iv-pv');
+    const up=()=>{const v=parseAmt(vi.value);if(!vi.value.trim()||isNaN(v)){pv.textContent='';return}const df=v-balAsOf(aid,di.value||today());pv.innerHTML=df?`That’s <b class="${df<0?'neg':'pos'}">${esc(money(df))}</b> since the value the app has for ${esc(fDate(di.value||today()))}.`:'Same as the app already has.'};
+    vi.addEventListener('input',up);di.addEventListener('input',up)});
+}
+function balAsOf(aid,d){let b=0;for(const id of TXI.keys()){const t=getTx(id);if(t?.a===aid&&t.d<=d)b+=t.v}return b}
 function loanCard(a){
   const L=loanNow(a);if(!L)return LOAN_TYPES.has(a.type)?`<div class="loanc"><b>Track this loan’s principal</b><p class="note" style="margin:4px 0 8px">Enter the amount, rate and term — from the original loan or your latest statement — and the app estimates what you still owe, and how much sooner extra payments get you debt-free.</p><button class="btn sm pri" data-act="openacct" data-id="${esc(a.id)}">Add loan details</button></div>`:'';
   const bal=-(C.bal[a.id]||0),diff=bal-L.left,W=loanWins(a),st=a.loan.mode==='stmt',xs=[...(a.loan.extras||[])].sort((x,y)=>x.d<y.d?1:-1);
@@ -1929,8 +2058,23 @@ function balancesAt(m){const out={};for(const k of Object.keys(S.months))if(k<=m
 function netWorthSection(nwS,nmx){
   const pick=V.nwm;let detail='';
   if(pick){const b=balancesAt(pick),A=S.meta.accounts.filter(a=>b[a.id]);const mx=Math.max(1,...A.map(a=>Math.abs(b[a.id])));
-    detail=`<div style="margin:10px 0 4px;padding:12px;border-radius:10px;background:var(--card)"><h3 style="margin-bottom:8px">Accounts at the end of ${esc(mName(pick))}</h3><div class="bars">${A.length?'':'<p class="note" style="margin:0">No account balances yet at this point.</p>'}${A.map(a=>`<button class="br dr" data-act="racct" data-k="${esc(a.id)}" style="grid-template-columns:minmax(0,190px) minmax(0,1fr) auto;text-align:left"><span>${esc(a.name)}${a.off?' <span class="note">tracking</span>':''}</span><span class="tr"><i class="${b[a.id]<0?'s':'n'}" style="width:${Math.abs(b[a.id])/mx*100}%"></i></span><span>${esc(money(b[a.id]))} <span class="note">›</span></span></button>`).join('')}</div></div>`}
-  return `<section><h3 style="margin-bottom:4px">Net worth, ${esc(mName(nwS[0].m,1))} – ${esc(mName(nwS[nwS.length-1].m,1))}</h3><p class="note" style="margin:0 0 8px">Tap a month to see each account.</p><div class="bars">${nwS.filter((x,j)=>j%2===1||j===nwS.length-1).map(x=>`<button class="br dr" data-act="rnw" data-k="${x.m}" style="text-align:left;${x.m===pick?'background:var(--card)':''}"><span>${esc(mName(x.m,1))}</span><span class="tr"><i class="${x.v<0?'s':'n'}" style="width:${Math.abs(x.v)/nmx*100}%"></i></span><span>${esc(money(x.v))}</span></button>${x.m===pick?detail:''}`).join('')}</div></section>`;
+    const tot=A.reduce((n,a)=>n+b[a.id],0);
+    detail=`<div style="margin:6px 0 10px;padding:12px;border-radius:10px;background:var(--card)"><h3 style="margin-bottom:8px">Accounts at the end of ${esc(mName(pick))}</h3>${A.length?`<table class="cp"><tbody>${A.map(a=>`<tr data-act="racct" data-k="${esc(a.id)}" style="cursor:pointer"><td>${esc(a.name)}${a.off?' <span class="note">tracking</span>':''}</td><td style="text-align:right" class="${b[a.id]<0?'neg':''}">${esc(money(b[a.id]))} <span class="note">›</span></td></tr>`).join('')}<tr><td><b>Net worth</b></td><td style="text-align:right"><b class="${tot<0?'neg':''}">${esc(money(tot))}</b></td></tr></tbody></table>`:'<p class="note" style="margin:0">No account balances yet at this point.</p>'}</div>`}
+  const n=nwS.length,ph=isPhone(),W=ph?Math.max(300,n*25+60):Math.max(320,n*46),H=ph?200:230,pl=ph?50:64,pr=12,pt=14,pb=34,vals=nwS.map(x=>x.v),hi=Math.max(0,...vals),lo=Math.min(0,...vals),span=(hi-lo)||1;
+  const nice=v=>{const a=Math.abs(v);return a>=1e6?(v/1e6).toFixed(a>=1e7?0:1)+'M':a>=1e3?(v/1e3).toFixed(a>=1e5?0:1)+'k':String(Math.round(v))};
+  const y=v=>pt+(hi-v)/span*(H-pt-pb),bw=(W-pl-pr)/n,x=k=>pl+bw*k+bw/2,z=y(0);
+  const ticks=[hi,(hi+lo)/2,lo].filter((v,k,a)=>a.indexOf(v)===k).concat(lo<0&&hi>0?[0]:[]);
+  const first=nwS[0].v,lastV=nwS[n-1].v,chg=lastV-first;
+  const svg=`<svg class="nwc" viewBox="0 0 ${W} ${H}" role="img" aria-label="Net worth by month" style="min-width:${n>12?(ph?n*25+60:n*34):0}px">
+    ${ticks.map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" class="${v===0?'nw-z':'nw-g'}"/><text x="${pl-6}" y="${(y(v)+4).toFixed(1)}" text-anchor="end" class="nw-t">${v<0?'-':''}$${nice(Math.abs(v)/100)}</text>`).join('')}
+    ${nwS.map((p,k)=>{const top=Math.min(y(p.v),z),h=Math.max(1,Math.abs(y(p.v)-z));return `<g class="nw-b ${p.m===pick?'on':''}" data-act="rnw" data-k="${p.m}" tabindex="0"><title>${esc(mName(p.m))}: ${esc(money(p.v))}</title><rect x="${(x(k)-bw/2).toFixed(1)}" y="${pt}" width="${bw.toFixed(1)}" height="${H-pt-pb}" fill="transparent"/><rect x="${(x(k)-bw*0.32).toFixed(1)}" y="${top.toFixed(1)}" width="${(bw*0.64).toFixed(1)}" height="${h.toFixed(1)}" rx="3" class="${p.v<0?'nw-neg':'nw-pos'}"/><text x="${x(k).toFixed(1)}" y="${H-pb+16}" text-anchor="middle" class="nw-t">${esc(mName(p.m,1).split(' ')[0].slice(0,3))}</text>${k===0||p.m.endsWith('-01')?`<text x="${x(k).toFixed(1)}" y="${H-pb+29}" text-anchor="middle" class="nw-t">${p.m.slice(0,4)}</text>`:''}</g>`}).join('')}
+    <polyline points="${nwS.map((p,k)=>x(k).toFixed(1)+','+y(p.v).toFixed(1)).join(' ')}" class="nw-l"/>
+    ${nwS.map((p,k)=>`<circle cx="${x(k).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="3.5" class="nw-d"/>`).join('')}</svg>`;
+  return `<section><h3 style="margin-bottom:4px">Net worth, ${esc(mName(nwS[0].m,1))} – ${esc(mName(nwS[n-1].m,1))}</h3>
+  <p style="margin:0 0 6px">Now <b class="${lastV<0?'neg':''}">${esc(money(lastV))}</b> · <span class="${chg<0?'neg':'pos'}">${chg<0?'down':'up'} ${esc(money(Math.abs(chg)))}</span> since ${esc(mName(nwS[0].m,1))}</p>
+  <div class="nw-wrap">${svg}</div><p class="note" style="margin:4px 0 8px">Tap a month to see each account.</p>
+  ${pick?detail:''}
+  <div class="cp-wrap" style="max-height:320px"><table class="cp"><thead><tr><th>Month</th><th style="text-align:right">Net worth</th><th style="text-align:right">Change</th></tr></thead><tbody>${nwS.map((p,k)=>{const d=k?p.v-nwS[k-1].v:0;return `<tr data-act="rnw" data-k="${p.m}" class="${p.m===pick?'now':''}" style="cursor:pointer"><td>${esc(mName(p.m))}</td><td style="text-align:right" class="${p.v<0?'neg':''}">${esc(money(p.v))}</td><td style="text-align:right" class="${d<0?'neg':d>0?'pos':''}">${k?(d>0?'+':'')+esc(money(d)):''}</td></tr>`}).slice().reverse().join('')}</tbody></table></div></section>`;
 }
 let pending=null,csvPending=null;
 function vImport(){
@@ -1944,10 +2088,11 @@ function vImport(){
   const bank=`
   <section class="box"><h3>Bank file (OFX, QFX, QIF or CSV)</h3><p class="note" style="margin:0">On your bank’s website, look for <b>Download transactions</b> or <b>Export</b> (Capital One, American Express and Chase all have it) and choose <b>Quicken (QFX)</b>, <b>Money (OFX)</b> or <b>CSV</b>. Venmo: <b>Statements › Download CSV</b>. The app skips transactions you already have, matches payees you’ve used, and fills in their usual category.</p>
   ${accts.length?`<label style="display:grid;gap:4px;max-width:360px">Into account<select id="csvAcct" style="min-height:44px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg)">${accts.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('')}</select></label><span class="btn fbtn" style="justify-self:start">Choose bank file<input type="file" id="csvFile" accept=".csv,.ofx,.qfx,.qif,.qbo,text/csv,application/x-ofx,application/vnd.intu.qfx"></span><div id="csvOut">${csvPending?bankPreview():''}</div>`:'<p class="note">Add an account first.</p>'}</section>`;
+  const reg=S.meta?`<section class="box"><h3>Register or ledger spreadsheet (Excel or CSV)</h3><p class="note" style="margin:0">For a separate account kept in another app, like a rental property. The spreadsheet needs columns for <b>Date</b>, <b>Category</b>, <b>Payee</b> and either <b>Expense</b> and <b>Income</b> or one <b>Amount</b>. The app makes a new account and a category group for it.</p><span class="btn fbtn" style="justify-self:start">Choose spreadsheet<input type="file" id="regFile" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"></span></section>`:'';
   const own=`<section class="box"><h3>Your own backup</h3><p class="note" style="margin:0">Backups are also made automatically every day; see <b>Settings › Backups</b>. Use these to keep an extra copy somewhere else.</p>
   <div class="tools"><button class="btn" data-act="dlbackup" ${S.meta?'':'disabled'}>Download backup</button><button class="btn" data-act="cpbackup" ${S.meta?'':'disabled'}>Copy backup text</button><span class="btn fbtn">Restore from backup<input type="file" id="rsFile" accept=".json,application/json"></span></div></section>`;
   // with a budget in place, YNAB 4 import is rarely needed: fold it away at the bottom
-  return `<div class="imp">${yn}${bank+own}</div>`})()}`;
+  return `<div class="imp">${yn}${bank+reg+own}</div>`})()}`;
 }
 function folderSection(){
   if(!FOLDER_OK)return '';
@@ -2145,21 +2290,21 @@ function txDialog(id,pre){
     py&&payeeAhead(f,py,cs,PST,PSTx,!!tx);
   });
 }
-function acctDialog(id){
+function acctDialog(id,preset){
   const a=id?S.meta.accounts.find(x=>x.id===id):null;
   const used=a&&[...TXI.keys()].some(t=>getTx(t)?.a===id);
   openDlg(`<h3>${a?'Edit account':'New account'}</h3>
   <label>Name<input name="n" id="a-name" required value="${esc(a?.name||'')}" placeholder="e.g. Everyday checking"></label>
-  <label>Type<select name="t" id="a-type">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${a?.type===k?'selected':''}>${v}</option>`).join('')}</select></label>
+  <label>Type<select name="t" id="a-type">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${(a?.type||preset)===k?'selected':''}>${v}</option>`).join('')}</select></label>
   ${a?'':`<div class="row"><label>Current balance<input name="b" id="a-bal" inputmode="decimal" placeholder="0.00"></label><label>As of<input type="date" name="d" id="a-date" value="${today()}"></label></div><p class="note" style="margin:0">For a credit card, enter what you owe as a negative number, like -450.</p>`}
   <label>Bank website <span class="note">(for the “Check at bank” button)</span><input name="url" id="a-url" type="url" inputmode="url" value="${esc(a?.url||'')}" placeholder="${esc(guessBankSite(a?.name)||'https://')}"></label>
-  <label class="cb"><input type="checkbox" name="off" id="a-off" ${a?.off?'checked':''}> Tracking only (off budget, e.g. investments, mortgage)</label>
+  <label class="cb"><input type="checkbox" name="off" id="a-off" ${a?.off||(!a&&preset&&(INVEST_TYPES.has(preset)||LOAN_TYPES.has(preset)))?'checked':''}> Tracking only (off budget, e.g. investments, mortgage)</label><p class="note" id="a-offn" style="margin:-6px 0 0" ${INVEST_TYPES.has(a?.type||preset)?'':'hidden'}>Pay bills straight out of this account (like tuition from a 529)? It still works as tracking only. Turn tracking off only if you want those payments in your budget categories.</p>
   ${loanFields(a)}
   ${a?`<label class="cb"><input type="checkbox" name="closed" id="a-closed" ${a.closed?'checked':''}> Closed</label>`:''}
   <div class="acts">${a?`<button class="btn" value="rec" formnovalidate>${esc(matchLabel(a))}</button><button class="btn" value="view" formnovalidate style="margin-right:auto">View transactions</button>${used?'':'<button class="btn dang" value="del" formnovalidate>Delete</button>'}`:''}<button type="button" class="btn" data-close>Cancel</button><button class="btn pri" value="save">Save</button></div>`,
   (fd,act)=>{
     if(act==='view'){V.v='tx';V.acct=id;V.cat=null;V.onlyUncat=false;render();return}
-    if(act==='rec'){setTimeout(()=>reconcileDialog(id),50);return}
+    if(act==='rec'){setTimeout(()=>INVEST_TYPES.has(a.type)?invDialog(id):reconcileDialog(id),50);return}
     const url=String(fd.get('url')||'').trim();if(url&&!/^https:\/\//i.test(url)){toast('The bank website should start with https://');return false}
     if(act==='del'){mut(['meta'],()=>{S.meta.accounts=S.meta.accounts.filter(x=>x.id!==id)},'Account deleted');return}
     const n=String(fd.get('n')).trim();if(!n)return false;
@@ -2175,7 +2320,7 @@ function acctDialog(id){
     f.querySelectorAll('input[name=ltrack]').forEach(x=>x.addEventListener('change',()=>{f.querySelector('#l-link').hidden=f.querySelector('input[name=ltrack]:checked')?.value!=='link'}));
     const lc=f.querySelector('#lcat');let lcTouched=!!a?.loan?.link;lc?.addEventListener('change',()=>{lcTouched=true});
     f.querySelector('#a-name')?.addEventListener('input',e=>{if(lcTouched||!lc)return;const g=guessLoanCat({name:e.target.value});if(g){lc.value=g;if(!a?.loan){const rl=f.querySelector('input[name=ltrack][value=link]');if(rl&&!rl.checked){rl.checked=true;rl.dispatchEvent(new Event('change',{bubbles:true}))}}}});
-    const upd=()=>{lf.hidden=!LOAN_TYPES.has(ty.value);if(!lf.hidden&&!a)off.checked=true};ty.addEventListener('change',upd);
+    const upd=()=>{const on=f.querySelector('#a-offn');if(on)on.hidden=!INVEST_TYPES.has(ty.value);lf.hidden=!LOAN_TYPES.has(ty.value);if((!lf.hidden||INVEST_TYPES.has(ty.value))&&!a)off.checked=true};ty.addEventListener('change',upd);
     f.querySelector('#a-bal')?.addEventListener('input',e=>{delete e.target.dataset.auto});
     const setMode=()=>{const st=f.querySelector('input[name=lm]:checked')?.value==='stmt';f.querySelector('#l-al').textContent=st?'Principal balance now':'Original amount';f.querySelector('#l-tl').textContent=st?'Time left':'Term';f.querySelector('#l-dl').textContent=st?'Next payment due':'First payment date';f.querySelector('#l-help').textContent=st?'Use the numbers on your most recent statement. Good for loans you’re already partway through.':'Use the numbers from when the loan started.';if(st&&!f.querySelector('#lt').value)f.querySelector('#lu').value='m'};
     f.querySelectorAll('input[name=lm]').forEach(x=>x.addEventListener('change',()=>{setMode();loanPreview(f)}));
@@ -2372,6 +2517,74 @@ async function commitImport(data,label){
 }
 
 /* ---------- CSV import ---------- */
+/* ---------- Register spreadsheet import (e.g. a rental property kept in another app) ---------- */
+async function sheetRows(file){
+  if(/\.csv$/i.test(file.name))return parseCSV(await file.text());
+  if(!window.JSZip)throw new Error('Reading Excel files needs jszip.min.js next to index.html.');
+  const z=await JSZip.loadAsync(await file.arrayBuffer()),P=new DOMParser(),get=async n=>{const f=z.file(n);return f?P.parseFromString(await f.async('string'),'application/xml'):null};
+  const ss=await get('xl/sharedStrings.xml'),shared=ss?[...ss.getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join('')):[];
+  const wb=await get('xl/workbook.xml'),rels=await get('xl/_rels/workbook.xml.rels');let path='xl/worksheets/sheet1.xml';
+  const first=wb?.getElementsByTagName('sheet')[0],rid=first?.getAttribute('r:id')||first?.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+  if(rels&&rid){const rel=[...rels.getElementsByTagName('Relationship')].find(x=>x.getAttribute('Id')===rid);if(rel){const tg=rel.getAttribute('Target');path=tg.startsWith('/')?tg.slice(1):'xl/'+tg.replace(/^\.\//,'')}}
+  const sh=await get(path);if(!sh)throw new Error('That Excel file has no sheet the app can read.');
+  const col=ref=>{let n=0;for(const ch of ref.replace(/\d+/g,''))n=n*26+ch.charCodeAt(0)-64;return n-1};
+  return [...sh.getElementsByTagName('row')].map(row=>{const out=[];for(const c of row.getElementsByTagName('c')){const t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0]?.textContent;
+    let val=t==='s'?shared[+v]:t==='inlineStr'?[...c.getElementsByTagName('t')].map(x=>x.textContent).join(''):t==='str'||t==='b'?v:v!=null?Number(v):'';
+    if(typeof val==='number'&&c.getAttribute('s'))val={n:val}; // number with a style: may be a date
+    out[col(c.getAttribute('r')||'A')]=val}return out})}
+async function readRegister(file){
+  const rows=await sheetRows(file);const low=x=>String(x??'').trim().toLowerCase();
+  const hi=rows.findIndex(r=>r&&r.some(x=>low(x)==='date')&&r.some(x=>/^(expense|income|amount|debit|credit|outflow|inflow)/.test(low(x))));
+  if(hi<0)throw new Error('Couldn’t find a header row with Date and Expense/Income or Amount columns.');
+  const H=rows[hi].map(low),ix=re=>H.findIndex(h=>re.test(h));
+  const ci={d:ix(/^date/),ty:ix(/^type/),c:ix(/^categ/),p:ix(/^(payee|vendor|description|name)/),me:ix(/^(account|method)/),n:ix(/^(notes?|memo)/),ex:ix(/^(expense|debit|outflow)/),in:ix(/^(income|credit|inflow)/),am:ix(/^amount/)};
+  const title=rows.slice(0,hi).map(r=>r?.find(x=>typeof x==='string'&&x.trim()&&!/:$/.test(x.trim()))).find(Boolean)||'';
+  const toD=v=>{if(v&&typeof v==='object')v=v.n;if(typeof v==='number'&&v>20000&&v<80000){const d=new Date(Date.UTC(1899,11,30)+v*864e5);return d.toISOString().slice(0,10)}
+    const s=String(v||'').trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+    m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);if(m){const y=m[3].length===2?'20'+m[3]:m[3];return `${y}-${m[1].padStart(2,'0')}-${m[2].padStart(2,'0')}`}return null};
+  const amt=v=>{if(v&&typeof v==='object')v=v.n;if(v===''||v==null)return 0;if(typeof v==='number')return Math.round(v*100);const c=parseAmt(String(v));return isNaN(c)?0:c};
+  const g=(r,k)=>ci[k]>=0?r[ci[k]]:'';const L=[];
+  for(const r of rows.slice(hi+1)){if(!r)continue;const d=toD(g(r,'d'));if(!d)continue;
+    let v=ci.am>=0?amt(g(r,'am')):amt(g(r,'in'))-Math.abs(amt(g(r,'ex')));if(!v)continue;
+    const ty=low(g(r,'ty')),cat=String(g(r,'c')||'').trim();
+    if(ci.am>=0&&/expense|debit|withdraw/.test(ty)&&v>0)v=-v;
+    L.push({d,v,cat,ty,p:String(g(r,'p')||'').trim(),m:[String(g(r,'n')||'').trim(),String(g(r,'me')||'').trim()].filter(Boolean).join(' · ')})}
+  if(!L.length)throw new Error('No transactions found under the header row.');
+  // a category counts as income when nothing in it is spending (e.g. Rental Income)
+  const spend=new Set(L.filter(x=>x.v<0&&x.cat).map(x=>x.cat));
+  for(const x of L)x.inc=!x.cat?x.v>0:!spend.has(x.cat)&&(x.v>0);
+  const name=title.replace(/\s*[—–-]\s*(income|expense|register|ledger).*$/i,'').trim();
+  return{L:L.sort((a,b)=>a.d<b.d?-1:1),name,cats:[...spend].sort()}
+}
+function regDialog(Rg,fname){
+  const tot=Rg.L.reduce((s,x)=>s+x.v,0),inc=Rg.L.filter(x=>x.v>0).reduce((s,x)=>s+x.v,0),out=tot-inc,nm=Rg.name||fname.replace(/\.[^.]+$/,'').replace(/_/g,' ');
+  const dup=(S.meta.accounts||[]).find(a=>a.name.toLowerCase()===nm.toLowerCase());
+  openDlg(`<h3>Bring in ${esc(nm)}</h3>
+  <p style="margin:0"><b>${Rg.L.length}</b> transactions, ${esc(fDate(Rg.L[0].d))} to ${esc(fDate(Rg.L.at(-1).d))}: income <b class="pos">${esc(money(inc))}</b>, expenses <b class="neg">${esc(money(out))}</b>, net <b>${esc(money(tot))}</b>.</p>
+  ${dup?`<p class="warn" style="margin:0">You already have an account called <b>${esc(dup.name)}</b>. This makes a new, separate account.</p>`:''}
+  <div class="row"><label>New account name<input name="an" value="${esc(nm)}" required></label><label>Category group<input name="gn" value="${esc(nm)}" required></label></div>
+  <p class="note" style="margin:0">Categories: ${Rg.cats.map(c=>`<b>${esc(c)}</b>`).join(', ')}, plus <b>Owner draw</b>. Income like rent goes to Ready to assign.</p>
+  <label class="cb" style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" name="cover" checked><span>Cover past spending in the budget, so earlier months don’t show as overspent (Ready to assign comes out even)</span></label>
+  <label>What the bank shows for this account today <span class="note">(optional: the difference is recorded as <b>Owner draw</b>, money moved out that isn’t in the spreadsheet)</span><input name="bb" id="rg-bb" inputmode="decimal" placeholder="0.00"></label>
+  <p class="note" id="rg-dr" style="margin:0"></p>
+  <div class="acts"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri" value="go">Bring it in</button></div>`,
+  (fd,act)=>{if(act!=='go')return;const an=String(fd.get('an')).trim(),gn=String(fd.get('gn')).trim(),cover=!!fd.get('cover'),bbs=String(fd.get('bb')||'').trim(),bb=bbs?parseAmt(bbs):null;
+    if(!an||!gn)return false;if(bbs&&isNaN(bb)){toast('Check the bank balance');return false}
+    BK.pre('spreadsheet import');
+    const aid=uid(),gid=uid(),cm={},drawId=uid(),months=new Set(Rg.L.map(x=>x.d.slice(0,7)));months.add(curM());
+    mut(['meta',...[...months].map(mid)],()=>{
+      S.meta.accounts.push({id:aid,name:an,type:'checking',off:false});
+      const g={id:gid,name:gn,cats:Rg.cats.map(c=>{const id=uid();cm[c]=id;return{id,name:c}})};g.cats.push({id:drawId,name:'Owner draw'});S.meta.groups.push(g);
+      const need={};
+      for(const x of Rg.L){const c=x.inc?'inc':cm[x.cat]||null;const M=ensureM(x.d.slice(0,7));M.t[uid()]={d:x.d,a:aid,p:x.p||(x.inc?'Income':'Expense'),c,m:x.m,v:x.v,cl:bb!=null?2:1,ob:'register'};
+        if(c&&c!=='inc'){const k=x.d.slice(0,7);(need[k]||(need[k]={}))[c]=(need[k][c]||0)+x.v}}
+      if(bb!=null){const diff=bb-tot;if(diff){const M=ensureM(curM());M.t[uid()]={d:today(),a:aid,p:'Owner draw (moved out, not in the spreadsheet)',c:drawId,m:'Makes the account match the bank',v:diff,cl:2};const k=curM();(need[k]||(need[k]={}))[drawId]=(need[k][drawId]||0)+diff}
+        S.meta.accounts.at(-1).rec={d:today(),bal:bb}}
+      if(cover)for(const [k,o] of Object.entries(need))for(const [c,v] of Object.entries(o))if(v<0){const M=ensureM(k);M.b[c]=(M.b[c]||0)-v}
+    },`${an}: ${Rg.L.length} transactions brought in`);
+    setTimeout(()=>{V.v='tx';V.acct=aid;V.cat=null;render()},50)},
+  f=>{const bbi=f.querySelector('#rg-bb'),dr=f.querySelector('#rg-dr');bbi.addEventListener('input',()=>{const s2=bbi.value.trim(),b2=s2?parseAmt(s2):NaN;dr.innerHTML=isNaN(b2)?'':`The spreadsheet adds up to <b>${esc(money(tot))}</b>, so an <b>Owner draw of ${esc(money(b2-tot))}</b> is added today to match the bank.`})});
+}
 function parseCSV(text){
   const rows=[];let row=[],f='',q=false;
   for(let i=0;i<text.length;i++){const ch=text[i];
@@ -2485,7 +2698,7 @@ function bankPreview(){
 const BANK_SITES=[[/capital\s*one|cap\s*1|venture|quicksilver|savor/i,'https://myaccounts.capitalone.com/'],[/amex|american\s*express|blue cash|platinum|gold card/i,'https://global.americanexpress.com/login'],[/chase|sapphire|freedom|saphire/i,'https://secure.chase.com/'],[/venmo/i,'https://account.venmo.com/'],[/citi/i,'https://online.citi.com/'],[/discover/i,'https://portal.discover.com/customersvcs/universalLogin/ac_main'],[/bank of america|bofa|boa\b/i,'https://www.bankofamerica.com/'],[/wells\s*fargo/i,'https://connect.secure.wellsfargo.com/'],[/paypal/i,'https://www.paypal.com/myaccount/summary'],[/us\s*bank/i,'https://onlinebanking.usbank.com/'],[/pnc/i,'https://www.pnc.com/en/personal-banking/banking/online-and-mobile-banking.html'],[/ally/i,'https://secure.ally.com/']];
 const guessBankSite=n=>{for(const [re,u] of BANK_SITES)if(re.test(n||''))return u;return ''};
 const bankSite=a=>/^https:\/\//.test(a?.url||'')?a.url:guessBankSite(a?.name);
-const matchLabel=a=>!a?'Match':a.loan||LOAN_TYPES.has(a.type)?'Match my lender':CREDIT.has(a.type)?'Match my card':'Match my bank';
+const matchLabel=a=>!a?'Match':INVEST_TYPES.has(a.type)?'Update value':a.loan||LOAN_TYPES.has(a.type)?'Match my lender':CREDIT.has(a.type)?'Match my card':'Match my bank';
 function reconcileDialog(aid){
   const A=acctMap().get(aid);if(!A)return;const cc=CREDIT.has(A.type)||LOAN_TYPES.has(A.type);
   const cleared=C.clr[aid]||0,uncl=[...TXI.keys()].map(id=>({id,t:getTx(id)})).filter(x=>x.t&&x.t.a===aid&&!x.t.cl).sort((x,y)=>x.t.d<y.t.d?1:-1);
@@ -2670,6 +2883,8 @@ view.addEventListener('click',async e=>{
   else if(a==='bknow'){(async()=>{try{const d=today(),n=new Date(),t=String(n.getHours()).padStart(2,'0')+String(n.getMinutes()).padStart(2,'0');await BK.put(`Your Budget ${d} ${t} before manual.json`,backupJSON());toast('Backup saved.');bkFill()}catch(e){toast(e.message||'Couldn’t save a backup right now.')}})()}
   else if(a==='dupsheet')dupSheet();
   else if(a==='tbbwhy')tbbDialog(V.month);
+  else if(a==='invupd')invDialog(id);
+  else if(a==='rtaclean')rtaMatch(V.month);
   else if(a==='uncat'){V.v='tx';V.acct='';V.cat=null;V.onlyUncat=true;render()}
   else if(a==='clearf'){V.dfrom=V.dto=null;V.catGroup=null;V.cat=null;V.onlyUncat=false;V.catMonth=null;V.payee=null;V.back=null;render()}
   else if(a==='copylast')copyLast();
@@ -2677,7 +2892,7 @@ view.addEventListener('click',async e=>{
   else if(a==='edittx'){if(e.target.closest('[data-act=clr]'))return;txDialog(id)}
   else if(a==='clr'){e.stopPropagation();const m=TXI.get(id);if(!m)return;mut([mid(m)],()=>{const t=S.months[m].t[id];t.cl=t.cl?0:1})}
   else if(a==='more'){V.limit+=300;render()}
-  else if(a==='addacct')acctDialog();
+  else if(a==='addacct')acctDialog(null,el.dataset.k||undefined);
   else if(a==='openacct')acctDialog(id);
   else if(a==='vacct')openAcctReg(id);
   else if(a==='sbtog'){V.sbc=V.sbc||{cls:true};V.sbc[el.dataset.k]=!V.sbc[el.dataset.k];render()}
@@ -2718,6 +2933,7 @@ view.addEventListener('click',async e=>{
   else if(a==='pstale'){const cutoff=addM(curM(),-12)+'-01',last=new Map();for(const m of Object.values(S.months))for(const t of Object.values(m.t||{}))if(t.p&&!t.x&&(!last.has(t.p)||t.d>last.get(t.p)))last.set(t.p,t.d);const hp=new Set(S.meta.hp||[]);const add=[...last].filter(([p,d])=>d<cutoff&&!hp.has(p)).map(([p])=>p);mut(['meta'],()=>{S.meta.hp=[...hp,...add]},'Hid '+add.length+' payees (you can show them again any time)')}
   else if(a==='pmore'){V.plimit=(V.plimit||300)+500;render()}
   else if(a==='recon'&&S.meta.accounts.find(x=>x.id===id)?.loan)loanRecon(id);
+  else if(a==='recon'&&INVEST_TYPES.has(acctMap().get(id)?.type))invDialog(id);
   else if(a==='recon')reconcileDialog(id);
   else if(a==='dbxmove')moveDialog();
   else if(a==='dirpick')chooseFolder();
@@ -2740,6 +2956,7 @@ view.addEventListener('change',async e=>{
   if(t.id==='fAcct'){V.acct=t.value;V.limit=200;render();return}
   if(t.id==='curSel'){mut(['meta'],()=>S.meta.cur=t.value,'Currency changed');return}
   if(t.id==='ynFiles'||t.id==='ynDir'){$('#ynBox')?.removeAttribute('hidden');if(t.files?.length)await readYnabFiles(t.files);t.value='';return}
+  if(t.id==='regFile'&&t.files?.[0]){const f=t.files[0];t.value='';try{regDialog(await readRegister(f),f.name)}catch(err){toast(err.message||'Couldn’t read that spreadsheet')}return}
   if(t.id==='csvFile'&&t.files?.[0]){const f=t.files[0],acct=$('#csvAcct').value;const txt=await f.text();csvPending=readBankFile(f.name,txt,acct)||{err:'That file looks empty.'};csvPending.acct=acct;$('#csvOut').innerHTML=bankPreview();t.value='';return}
   if(t.dataset?.pic&&t.files?.[0]){const k=t.dataset.pic,sl=PIC_SLOTS.find(x=>x.k===k),fl=t.files[0];t.value='';try{const d=await squarePic(fl,sl.size);mut(['meta'],()=>{S.meta.pics={...(S.meta.pics||{}),[k]:d}},sl.t+' updated');applyPics()}catch(e){toast(e.message||'Couldn’t use that picture.')}return}
   if(t.id==='rsFile'&&t.files?.[0]){try{const j=JSON.parse(await t.files[0].text());if(j.docs&&!j.months){j.meta=j.docs.meta;j.months={};for(const [k,d] of Object.entries(j.docs))if(k.startsWith('m_')&&d)j.months[k.slice(2)]=d}if(!j.meta||!j.months)throw 0;confirmDlg('Restore this backup?','Backup from '+(j.exported?new Date(j.exported).toLocaleString():'an earlier date')+'. '+'It replaces the budget on this device'+(AUTH?' and in Dropbox':'')+'.','Restore',()=>{BK.pre('restore');commitImport({meta:j.meta,months:j.months},'Backup restored')})}catch{toast('That isn’t a backup file from this app.')}t.value='';return}
